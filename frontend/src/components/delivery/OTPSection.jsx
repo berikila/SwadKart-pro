@@ -4,7 +4,7 @@ import { Lock } from "lucide-react";
 const OTPSection = ({ orderId, otpValue, setOtpInputs, onVerify }) => (
   <div className="bg-black/30 p-4 rounded-xl border border-gray-700 mt-4">
     <p className="text-[10px] text-gray-400 font-bold uppercase mb-2 flex items-center gap-1">
-      <Lock size={10} /> Customer OTP Required
+      <Lock size={10} /> {t("otp_section_otp_required")}
     </p>
     <div className="flex gap-2">
       <input

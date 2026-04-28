@@ -1,13 +1,15 @@
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const CheckoutSteps = ({ step1, step2, step3, step4 }) => {
+  const { t } = useTranslation();
   const steps = [
-    { name: "Sign In", active: step1, link: "/login" },
-    { name: "Shipping", active: step2, link: "/shipping" },
-    { name: "Payment", active: step3, link: "/payment" },
-    { name: "Place Order", active: step4, link: "/placeorder" },
-  ];
+    { name: t("checkout_steps_sign_in"), active: step1, link: "/login" },
+    { name: t("checkout_steps_shipping"), active: step2, link: "/shipping" },
+    { name: t("checkout_steps_payment"), active: step3, link: "/payment" },
+    { name: t("checkout_steps_place_order"), active: step4, link: "/placeorder" },
+   ];
 
   return (
     <div className="flex justify-center items-center mb-8 w-full max-w-3xl mx-auto">

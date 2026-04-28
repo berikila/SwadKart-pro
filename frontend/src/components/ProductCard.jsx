@@ -3,17 +3,19 @@ import { Plus } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "../redux/cartSlice";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import Rating from "./Rating"; // 👈 Rating component import kiya
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const handleAddToCart = () => {
     if (product.countInStock > 0) {
       dispatch(addToCart({ ...product, qty: 1 }));
-      toast.success(`${product.name} added to cart! 🛒`);
+      toast.success(t("product_card_added_to_cart", { name: product.name }) + " 🛒");
     } else {
-      toast.error("Item is currently out of stock");
+      toast.error(t("product_card_out_of_stock"));
     }
   };
 
@@ -32,8 +34,8 @@ const ProductCard = ({ product }) => {
         {/* 🚫 SOLD OUT OVERLAY */}
         {product.countInStock === 0 && (
           <div className="absolute inset-0 bg-black/60 flex items-center justify-center z-10">
-            <span className="text-red-500 font-black text-xl border-4 border-red-500 px-4 py-1 -rotate-12 uppercase tracking-widest shadow-xl backdrop-blur-sm">
-              Sold Out
+            <span className="text-[#fe5000] font-black text-xl border-4 border-red-500 px-4 py-1 -rotate-12 uppercase tracking-widest shadow-xl backdrop-blur-sm">
+              {t("product_card_sold_out")}
             </span>
           </div>
         )}
@@ -44,7 +46,7 @@ const ProductCard = ({ product }) => {
             product.isVeg ? "bg-green-600 text-white" : "bg-red-600 text-white"
           }`}
         >
-          {product.isVeg ? "VEG" : "NON-VEG"}
+          {product.isVeg ? t("product_card_veg_label") : t("product_card_nonveg_label")}
         </span>
       </div>
 
@@ -53,14 +55,14 @@ const ProductCard = ({ product }) => {
           <h3 className="text-lg font-bold text-white truncate w-3/4">
             {product.name}
           </h3>
-          <span className="text-primary font-bold">₹{product.price}</span>
+          <span className="text-primary font-bold">Br{product.price}</span>
         </div>
 
         {/* ⭐ RATINGS SECTION (Updated with Stars) */}
         <div className="mb-3">
-          <Rating
+         <Rating
             value={product.rating}
-            text={`(${product.numReviews || 0})`}
+            text={t("product_card_review_count", { count: product.numReviews || 0 })}
           />
         </div>
 
@@ -77,15 +79,15 @@ const ProductCard = ({ product }) => {
               : "bg-gray-800 hover:bg-primary text-white group-hover:bg-primary cursor-pointer active:scale-95 shadow-md"
           }`}
         >
-          {product.countInStock === 0 ? (
-            <span className="font-bold uppercase tracking-widest text-xs">
-              Out of Stock
-            </span>
-          ) : (
-            <>
-              Add to Cart <Plus size={18} />
-            </>
-          )}
+             {product.countInStock === 0 ? (
+              <span className="font-bold uppercase tracking-widest text-xs">
+                {t("product_card_out_of_stock")}
+              </span>
+            ) : (
+             <>
+               {t("product_card_add_to_cart")} <Plus size={18} />
+             </>
+           )}
         </button>
       </div>
     </div>

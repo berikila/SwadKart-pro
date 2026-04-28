@@ -159,7 +159,7 @@ const Profile = () => {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
           <User className="text-primary" size={32} />
-          <h1 className="text-3xl font-bold">User Profile</h1>
+          <h1 className="text-3xl font-bold">{t("profile_page_title")}</h1>
         </div>
 
         {/* 👇 Messages Display Area */}
@@ -283,7 +283,7 @@ const Profile = () => {
                   "Updating..."
                 ) : (
                   <>
-                    <Save size={20} /> Update Profile
+                    <Save size={20} /> {t("profile_update_profile")}
                   </>
                 )}
               </button>

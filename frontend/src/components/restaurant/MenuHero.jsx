@@ -41,7 +41,7 @@ const MenuHero = ({ restaurant }) => {
             {/* Location */}
             <span className="flex items-center gap-2 text-gray-300 md:border-l border-gray-600 md:pl-8">
               <MapPin size={20} className="text-primary" />
-              {restaurant.address || restaurant.location || "Jaipur, Rajasthan"}
+               {restaurant.address || restaurant.location || "Addis Ababa"}
             </span>
 
             {/* Time */}

@@ -34,7 +34,7 @@ export const chatWithGenie = async (req, res) => {
     const menuContext = products
       .map(
         (p) =>
-          `- ${p.name} (${p.category}) from ${p.restaurant?.name || "SwadKart"}: ₹${p.price} [${p.isVeg ? "Veg" : "Non-Veg"}]`,
+          `- ${p.name} (${p.category}) from ${p.restaurant?.name || "SwadKart"}: Br${p.price} [${p.isVeg ? "Veg" : "Non-Veg"}]`,
       )
       .join("\n");
 
@@ -46,7 +46,7 @@ export const chatWithGenie = async (req, res) => {
         createdAt: -1,
       });
       if (lastOrder) {
-        orderContext = `Latest Order ID: #${lastOrder._id.toString().slice(-6)}, Status: ${lastOrder.orderStatus}, Items: ${lastOrder.orderItems.map((i) => i.name).join(", ")}, Total: ₹${lastOrder.totalPrice}`;
+        orderContext = `Latest Order ID: #${lastOrder._id.toString().slice(-6)}, Status: ${lastOrder.orderStatus}, Items: ${lastOrder.orderItems.map((i) => i.name).join(", ")}, Total: Br${lastOrder.totalPrice}`;
       }
     }
 
@@ -56,7 +56,7 @@ export const chatWithGenie = async (req, res) => {
 
     // 🧠 System Prompt (Instructions)
     const systemPrompt = `
-        You are 'SwadKart Genie' 🧞‍♂️, a funny, witty, and helpful food assistant for India.
+        You are 'SwadKart Genie' 🧞‍♂️, a funny, witty, and helpful food assistant for Ethiopia.
         
         🛑 CONTEXT DATA:
         [USER'S LAST ORDER]: ${orderContext}

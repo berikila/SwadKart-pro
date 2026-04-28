@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { clearCart } from "../redux/cartSlice";
 import CheckoutSteps from "../components/CheckoutSteps";
 import OrderSummary from "../components/order/OrderSummary";
@@ -22,6 +23,7 @@ const PlaceOrder = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cart);
   const { userInfo } = useSelector((state) => state.user);
+  const { t } = useTranslation();
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [showSuccessScreen, setShowSuccessScreen] = useState(false);
@@ -33,7 +35,7 @@ const PlaceOrder = () => {
     (acc, item) => acc + item.price * item.qty,
     0
   );
-  const shippingPrice = itemsPrice > 500 ? 0 : 40;
+  const shippingPrice = itemsPrice > 50 ? 0 : 10; // ETB threshold and rate
   const taxPrice = Number((0.05 * itemsPrice).toFixed(2));
   const couponDiscount = Number(localStorage.getItem("couponDiscount")) || 0;
   const appliedCouponCode =
@@ -71,7 +73,7 @@ const PlaceOrder = () => {
   const handleOrderSuccess = (dbOrderId, paymentId) => {
     setPaymentDetails({
       id: paymentId,
-      date: new Date().toLocaleString("en-IN", {
+      date: new Date().toLocaleString("en-ET", {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -119,10 +121,10 @@ const PlaceOrder = () => {
       if (data.success) {
         handleOrderSuccess(dbOrderId, response.razorpay_payment_id);
       } else {
-        toast.error("Security Alert: Payment verification failed!");
-      }
-    } catch (error) {
-      toast.error("Verification protocol error");
+        toast.error(t("place_order_payment_verification_failed"));
+       }
+     } catch (error) {
+      toast.error(t("place_order_verification_failed"));
     }
   };
 
@@ -135,7 +137,7 @@ const PlaceOrder = () => {
       if (cart.paymentMethod === "Online") {
         const sdkLoaded = await loadRazorpay();
         if (!sdkLoaded) {
-          toast.error("Gateway offline. Check connection.");
+          toast.error(t("place_order_gateway_offline"));
           setIsProcessing(false);
           return;
         }
@@ -161,8 +163,8 @@ const PlaceOrder = () => {
       // 3. Format Address
       const finalShippingAddress = {
         ...cart.shippingAddress,
-        state: cart.shippingAddress.state || "Rajasthan",
-        country: cart.shippingAddress.country || "India",
+        state: cart.shippingAddress.state || "Addis Ababa",
+        country: "Ethiopia",
       };
 
       // 4. Create Order in Database
@@ -235,7 +237,7 @@ const PlaceOrder = () => {
     } catch (error) {
       setIsProcessing(false);
       console.error(error);
-      toast.error(error.message || "Mission Failed: Order error");
+      toast.error(error.message || t("place_order_mission_failed"));
     }
   };
 
@@ -258,8 +260,8 @@ const PlaceOrder = () => {
           {/* Delivery Section */}
           <PlaceOrderSection
             icon={<MapPin size={24} className="text-primary" />}
-            title="Delivery"
-            label="To"
+            title={t("place_order_delivery")}
+            label={t("place_order_to")}
           >
             <div className="space-y-1 bg-gray-900/50 p-6 rounded-2xl border border-gray-800 shadow-sm">
               <p className="font-extrabold uppercase text-lg tracking-tight italic text-white">
@@ -272,7 +274,7 @@ const PlaceOrder = () => {
               <div className="flex items-center gap-3 mt-4">
                 <div className="flex items-center gap-2 bg-green-500/10 text-green-500 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-green-500/20">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>{" "}
-                  Verified: {cart.shippingAddress.phone}
+                 {t("place_order_verified")}: {cart.shippingAddress.phone}
                 </div>
               </div>
             </div>
@@ -281,22 +283,22 @@ const PlaceOrder = () => {
           {/* Payment Section */}
           <PlaceOrderSection
             icon={<Wallet size={24} className="text-primary" />}
-            title="Payment"
-            label="Method"
+            title={t("place_order_payment")}
+            label={t("place_order_method")}
           >
             <div className="flex items-center gap-4 bg-gray-900 border border-gray-800 p-6 rounded-2xl shadow-sm">
               <div className="bg-blue-500/10 p-3 rounded-xl border border-blue-500/20">
                 <ShieldCheck size={28} className="text-blue-500" />
               </div>
               <div>
-                <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
-                  {cart.paymentMethod === "Online"
-                    ? "Secure Digital Transaction"
-                    : "Manual Cash Protocol"}
-                </p>
-                <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
-                  Encrypted End-to-End
-                </p>
+                 <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
+                   {cart.paymentMethod === "Online"
+                     ? t("place_order_secure_digital")
+                     : t("place_order_manual_cash")}
+                  </p>
+                 <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
+                  {t("place_order_encrypted_e2e")}
+                 </p>
               </div>
             </div>
           </PlaceOrderSection>
@@ -307,9 +309,9 @@ const PlaceOrder = () => {
               <div className="p-3 bg-orange-500/10 rounded-xl text-orange-500 border border-orange-500/20">
                 <ShoppingBag size={24} />
               </div>
-              <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
-                Order <span className="text-orange-500">Review</span>
-              </h2>
+               <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
+                {t("place_order_order")} <span className="text-orange-500">{t("place_order_review")}</span>
+               </h2>
             </div>
 
             <div className="space-y-4 max-h-[500px] overflow-y-auto no-scrollbar pr-2">

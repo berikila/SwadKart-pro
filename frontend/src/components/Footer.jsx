@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 import {
   Facebook,
   Twitter,
@@ -17,6 +18,7 @@ import { BASE_URL } from "../config";
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   // 👇 CONFIGURATION: Change these to update footer info centrally
   // In Vite/React, frontend env vars usually need 'VITE_' prefix.
@@ -30,31 +32,31 @@ const Footer = () => {
       Icon: Facebook,
       url: "https://www.facebook.com/gautam.theunstopabble",
       color: "hover:bg-[#1877F2]",
-      label: "Facebook",
+      label: t("footer_facebook"),
     },
     {
       Icon: Twitter,
       url: "https://x.com/_unstopabble",
       color: "hover:bg-[#1DA1F2]",
-      label: "Twitter",
+      label: t("footer_twitter"),
     },
     {
       Icon: Instagram,
       url: "https://www.instagram.com/theunstopabble/",
       color: "hover:bg-[#E4405F]",
-      label: "Instagram",
+      label: t("footer_instagram"),
     },
     {
       Icon: Linkedin,
       url: "https://www.linkedin.com/in/gautamkr62/",
       color: "hover:bg-[#0A66C2]",
-      label: "LinkedIn",
+      label: t("footer_linkedin"),
     },
   ];
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (!email) return toast.error("Please enter your email 📧");
+    if (!email) return toast.error(t("footer_enter_email_error"));
 
     setLoading(true);
     try {
@@ -69,13 +71,13 @@ const Footer = () => {
       const data = await res.json();
 
       if (res.ok) {
-        toast.success("Subscribed successfully! Admin Notified 🚀");
+        toast.success(t("footer_subscribed_success"));
         setEmail("");
       } else {
-        toast.error(data.message || "Something went wrong");
+        toast.error(data.message || t("footer_something_went_wrong"));
       }
     } catch {
-      toast.error("Network Error 😔");
+      toast.error(t("footer_network_error"));
     } finally {
       setLoading(false);
     }
@@ -92,11 +94,12 @@ const Footer = () => {
         <div className="flex flex-col items-center bg-[#0d1117] p-8 md:p-12 rounded-[2.5rem] border border-gray-800 mb-16 shadow-2xl relative overflow-hidden">
           <div className="text-center max-w-2xl mb-10">
             <h3 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-4 leading-tight">
-              SUBSCRIBE TO <span className="text-primary">SWAD</span> NEWS 📰
+              {t("footer_subscribe_start")}{" "}
+              <span className="text-primary">SWAD</span>{" "}
+              {t("footer_subscribe_end")} 📰
             </h3>
             <p className="text-gray-400 text-sm font-medium">
-              Get the latest updates, secret menu offers, and special promos
-              delivered to your inbox.
+              {t("footer_subscribe_desc")}
             </p>
           </div>
 
@@ -106,7 +109,7 @@ const Footer = () => {
           >
             <input
               type="email"
-              placeholder="Enter your email address..."
+              placeholder={t("footer_email_placeholder")}
               className="flex-1 bg-transparent px-4 py-3 text-gray-300 outline-none min-w-0"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -114,9 +117,9 @@ const Footer = () => {
             <button
               type="submit"
               disabled={loading}
-              className="bg-[#ef4444] hover:bg-red-600 text-white font-bold px-4 py-3 h-full transition-all shrink-0 disabled:opacity-50"
+              className="bg-[#ef4444] hover:bg-[#fe5000] text-white font-bold px-4 py-3 h-full transition-all shrink-0 disabled:opacity-50"
             >
-              {loading ? "..." : "Subscribe"}
+              {loading ? "..." : t("footer_subscribe_btn")}
             </button>
           </form>
         </div>
@@ -136,8 +139,7 @@ const Footer = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-primary mt-4 animate-bounce"></span>
             </Link>
             <p className="text-gray-400 text-sm leading-7 font-medium pr-4">
-              Experience the best food delivery service in town. Fresh, hot, and
-              tasty meals delivered right to your doorstep within minutes. ⚡
+              {t("footer_about_text")} ⚡
             </p>
 
             <div className="flex gap-3 pt-2">
@@ -159,15 +161,15 @@ const Footer = () => {
           {/* Column 2: Quick Links */}
           <div>
             <h3 className="text-white font-black uppercase tracking-widest text-xs mb-8 border-b border-gray-800 pb-3 w-fit">
-              Quick Links
+              {t("footer_quick_links")}
             </h3>
             <ul className="space-y-4">
               {[
-                { name: "Home", path: "/" },
-                { name: "Menu", path: "/search" },
-                { name: "About Us", path: "/page/about-us" },
-                { name: "Contact", path: "/contact" },
-                { name: "Blog", path: "/page/blog" },
+                { name: t("navbar_home"), path: "/" },
+                { name: t("navbar_menu"), path: "/search" },
+                { name: t("footer_about_label"), path: "/page/about-us" },
+                { name: t("footer_contact_label"), path: "/contact" },
+                { name: t("footer_blog"), path: "/page/blog" },
               ].map((item) => (
                 <li key={item.name}>
                   <Link
@@ -190,15 +192,15 @@ const Footer = () => {
           {/* Column 3: Support Links */}
           <div>
             <h3 className="text-white font-black uppercase tracking-widest text-xs mb-8 border-b border-gray-800 pb-3 w-fit">
-              Support
+              {t("footer_support")}
             </h3>
             <ul className="space-y-4">
               {[
-                { name: "FAQ", path: "/page/faq" },
-                { name: "Help Center", path: "/page/help" },
-                { name: "Terms of Service", path: "/page/terms" },
-                { name: "Privacy Policy", path: "/page/privacy" },
-                { name: "Cookie Policy", path: "/page/privacy" },
+                { name: t("footer_faq"), path: "/page/faq" },
+                { name: t("footer_help_center"), path: "/page/help" },
+                { name: t("footer_terms"), path: "/page/terms" },
+                { name: t("footer_privacy_policy"), path: "/page/privacy" },
+                { name: t("footer_cookie_policy"), path: "/page/privacy" },
               ].map((item) => (
                 <li key={item.name}>
                   <Link
@@ -221,7 +223,7 @@ const Footer = () => {
           {/* Column 4: Contact Info */}
           <div>
             <h3 className="text-white font-black uppercase tracking-widest text-xs mb-8 border-b border-gray-800 pb-3 w-fit">
-              Contact Us
+              {t("footer_contact_us")}
             </h3>
             <ul className="space-y-6">
               <li className="group">
@@ -235,9 +237,9 @@ const Footer = () => {
                     <MapPin size={18} />
                   </div>
                   <span className="leading-relaxed group-hover:text-gray-300 transition-colors">
-                    Jagannath University
+                    {t("footer_address_name")}
                     <br />
-                    Jaipur, Rajasthan, India
+                    {t("footer_address_city")}
                   </span>
                 </a>
               </li>
@@ -270,27 +272,22 @@ const Footer = () => {
 
         <div className="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium gap-4">
           <p className="text-center md:text-left hover:text-gray-400 transition-colors cursor-default flex items-center gap-1">
-            © {new Date().getFullYear()}
+            © {new Date().getFullYear()}{" "}
             <span className="font-extrabold tracking-tighter ml-1">
               <span className="text-primary">Swad</span>
               <span className="text-white">Kart</span>
-            </span>
-            . All rights reserved.
+            </span>{" "}
+            . {t("footer_rights_reserved")}
           </p>
 
           <div className="flex items-center gap-1.5 bg-gray-900/50 hover:bg-gray-900 px-4 py-2 rounded-full border border-gray-800 transition-all group">
-            Made with
+            {t("footer_made_with")}
             <Heart
               size={12}
-              className="text-red-500 fill-red-500 animate-pulse group-hover:scale-125 transition-transform"
+              className="text-[#fe5000] fill-[#fe5000] animate-pulse group-hover:scale-125 transition-transform"
             />
-            by
-            <a
-              href="#"
-              className="text-white font-bold group-hover:text-primary transition-colors"
-            >
-              Gautam Kumar
-            </a>
+            {t("footer_by")}{" "}
+            Berikila & Hermes
           </div>
         </div>
       </div>

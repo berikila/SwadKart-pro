@@ -1,5 +1,5 @@
-import express from "express";
 import dotenv from "dotenv";
+import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import compression from "compression";
@@ -9,6 +9,22 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { createServer } from "http";
 import { Server } from "socket.io";
+
+dotenv.config();
+
+// DEBUG: Environmental Check
+console.log('=== DEBUG: Environment Variables ===');
+console.log('MONGO_URI:', process.env.MONGO_URI ? 'SET' : 'NOT SET');
+
+if (!process.env.MONGO_URI) {
+  console.log('❌ ERROR: MONGO_URI is NOT SET!');
+  process.exit(1);
+}
+
+if (!process.env.MONGO_URI.startsWith('mongodb://') && !process.env.MONGO_URI.startsWith('mongodb+srv://')) {
+  console.log('❌ ERROR: Invalid MONGO_URI format!');
+  process.exit(1);
+}
 
 import connectDB from "./config/db.js";
 
@@ -26,7 +42,7 @@ import uploadRoutes from "./routes/uploadRoutes.js";
 import restaurantRoutes from "./routes/restaurantRoutes.js";
 import biometricRoutes from "./routes/biometricRoutes.js"; // 🔐 NEW IMPORT
 
-dotenv.config();
+// dotenv.config(); // Moved to top
 connectDB(); // 🗄️ Database Connection
 
 const app = express();
@@ -35,11 +51,13 @@ const httpServer = createServer(app);
 // --- 🌐 Configuration ---
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://localhost:5173", // 🔒 Added for Secure-Context local testing (Biometrics)
+  "https://localhost:5173",
+  "http://localhost:5174",
+  "https://localhost:5174",
   "https://swadkart.vercel.app",
-  process.env.FRONTEND_URL, // Ab ye Northflank se uthayega
+  process.env.FRONTEND_URL,
   "https://swadkart-5wtf.onrender.com",
-];
+].filter(Boolean);
 
 // --- 🔌 Socket.io Setup (Fixed for Vercel & Northflank) ---
 const io = new Server(httpServer, {
@@ -113,10 +131,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Rate Limiting (100 requests per 15 mins per IP)
+// Rate Limiting (100 requests per 15 mins per IP in production; disabled in dev)
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: process.env.NODE_ENV === "production" ? 100 : 10000,
   message: "Too many requests from this IP, please try again later",
 });
 app.use("/api", apiLimiter);

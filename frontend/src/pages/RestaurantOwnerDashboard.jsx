@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Loader2,
   Bell,
@@ -24,6 +25,7 @@ const socket = io(BASE_URL, { autoConnect: false });
 const RestaurantOwnerDashboard = () => {
   const { userInfo } = useSelector((state) => state.user);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [activeTab, setActiveTab] = useState("overview");
   const [orders, setOrders] = useState([]);
@@ -58,7 +60,7 @@ const RestaurantOwnerDashboard = () => {
   // 🛡️ Security Check
   useEffect(() => {
     if (userInfo && userInfo.role !== "restaurant_owner") {
-      toast.error("Access Denied: Restaurant Owners Only");
+      toast.error(t("restaurant_access_denied"));
       navigate("/");
     }
   }, [userInfo, navigate]);
@@ -194,13 +196,13 @@ const RestaurantOwnerDashboard = () => {
     );
     if (res.ok) {
       fetchData();
-      toast.success("Stock status updated");
+      toast.success(t("restaurant_stock_updated"));
     }
   };
 
   const handleAssignPartner = async (orderId) => {
     const pId = selectedPartner[orderId];
-    if (!pId) return toast.error("Please select a partner");
+    if (!pId) return toast.error(t("restaurant_select_partner"));
 
     try {
       const res = await fetch(
@@ -210,12 +212,12 @@ const RestaurantOwnerDashboard = () => {
 
       if (res.ok) {
         fetchData();
-        toast.success("Pilot Assigned 🛵");
+      toast.success(t("restaurant_pilot_assigned"));
       } else {
-        toast.error("Assignment failed");
+        toast.error(t("restaurant_assignment_failed"));
       }
     } catch (e) {
-      toast.error("Network error");
+      toast.error(t("restaurant_network_error"));
     }
   };
 
@@ -223,9 +225,9 @@ const RestaurantOwnerDashboard = () => {
     const res = await fetch(
       `${BASE_URL}/api/v1/orders/${orderId}/status`,
       getFetchOptions("PUT", { status: newStatus })
-    );
+     );
     if (res.ok) {
-      toast.success(`Order set to ${newStatus}`);
+      toast.success(t("restaurant_status_set", { status: newStatus }));
       fetchData();
     }
   };
@@ -256,11 +258,11 @@ const RestaurantOwnerDashboard = () => {
     if (res.ok) {
       setShowModal(false);
       fetchData();
-      toast.success("Kitchen Menu Updated!");
-    } else {
-      toast.error("Update failed");
-    }
-  };
+      toast.success(t("restaurant_menu_updated"));
+     } else {
+      toast.error(t("restaurant_update_failed"));
+     }
+   };
 
   return (
     <div className="min-h-screen bg-black text-white pt-24 pb-12 px-4 md:px-8 font-sans">
@@ -273,11 +275,11 @@ const RestaurantOwnerDashboard = () => {
               <span className="bg-primary text-white p-3 rounded-2xl shadow-lg shadow-primary/25 rotate-2">
                 🍳
               </span>
-              Kitchen <span className="text-primary">Control</span>
+              {t("restaurant_kitchen")} <span className="text-primary">{t("restaurant_control")}</span>
             </h1>
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.5em] mt-3 pl-2">
-              Manage your orders & culinary lab
-            </p>
+               <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.5em] mt-3 pl-2">
+                 {t("restaurant_manage_orders")}
+               </p>
           </div>
 
           <div className="flex items-center gap-3 bg-gray-900 border border-gray-800 px-6 py-3 rounded-xl shadow-lg">
@@ -289,7 +291,7 @@ const RestaurantOwnerDashboard = () => {
             >
               {isSoundEnabled ? <Bell size={18} /> : <BellOff size={18} />}
               <span className="text-[11px] font-extrabold uppercase tracking-widest">
-                {isSoundEnabled ? "Alerts On" : "Muted"}
+                {isSoundEnabled ? t("restaurant_alerts_on") : t("restaurant_muted")}
               </span>
             </button>
           </div>
@@ -298,10 +300,10 @@ const RestaurantOwnerDashboard = () => {
         {/* --- TABS --- */}
         <div className="flex bg-gray-900/50 p-1.5 rounded-2xl mb-12 border border-gray-800 shadow-inner max-w-md">
           {[
-            { id: "overview", label: "Analytics", icon: LayoutDashboard },
-            { id: "menu", label: "Menu Lab", icon: Utensils },
-          ].map((tab) => (
-            <button
+              { id: "overview", label: t("restaurant_analytics_tab"), icon: LayoutDashboard },
+              { id: "menu", label: t("restaurant_menu_lab_tab"), icon: Utensils },
+            ].map((tab) => (
+              <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex-1 flex items-center justify-center gap-3 py-4 rounded-xl font-extrabold text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
@@ -318,9 +320,9 @@ const RestaurantOwnerDashboard = () => {
         {loading ? (
           <div className="flex flex-col items-center justify-center py-32">
             <Loader2 className="animate-spin text-primary h-12 w-12" />
-            <p className="text-gray-500 font-bold uppercase tracking-[0.3em] text-[10px] mt-6 animate-pulse">
-              Heating up the stoves...
-            </p>
+               <p className="text-gray-500 font-bold uppercase tracking-[0.3em] text-[10px] mt-6 animate-pulse">
+                 {t("restaurant_heating_stoves")}
+                </p>
           </div>
         ) : activeTab === "overview" ? (
           <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 space-y-12">
@@ -342,14 +344,14 @@ const RestaurantOwnerDashboard = () => {
               menuItems={menuItems}
               handleToggleStock={handleToggleStock}
               handleDeleteItem={async (id) => {
-                if (window.confirm("Permanent removal from menu?")) {
+                if (window.confirm(t("restaurant_remove_item_confirm"))) {
                   await fetch(
                     `${BASE_URL}/api/v1/products/${id}`,
                     getFetchOptions("DELETE")
-                  );
+                   );
                   fetchData();
-                  toast.success("Item removed");
-                }
+                  toast.success(t("restaurant_item_removed"));
+                 }
               }}
               openAddModal={() => {
                 setIsEditing(false);

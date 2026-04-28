@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState, useEffect } from "react";
 import {
   Store,
@@ -18,6 +19,7 @@ import { io } from "socket.io-client";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
 
 const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
+const { t } = useTranslation();
   const [showAddShopModal, setShowAddShopModal] = useState(false);
   const [showShopModal, setShowShopModal] = useState(false);
   const [showDummyModal, setShowDummyModal] = useState(false);
@@ -73,14 +75,14 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
       const data = await res.json();
 
       if (res.ok) {
-        toast.success("Merchant Verified: Shop is now LIVE! 🚀");
+        toast.success(t("shops_verified_live"));
         if (fetchAllData) fetchAllData();
       } else {
-        toast.error(data.message || "Approval failed.");
+        toast.error(data.message || t("shops_approval_failed"));
       }
     } catch (err) {
       console.error(err);
-      toast.error("Handshake failed with server");
+        toast.error(data.message || t("shops_handshake_failed"));
     } finally {
       setIsProcessing(false);
     }
@@ -101,14 +103,14 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
         getFetchOptions("DELETE"),
       );
       if (res.ok) {
-        toast.success("Merchant decommissioned successfully");
+        toast.success(t("shops_decommissioned"));
         if (fetchAllData) fetchAllData();
       } else {
         const err = await res.json();
-        toast.error(err.message || "Delete failed");
+        toast.error(err.message || t("shops_delete_failed"));
       }
     } catch (error) {
-      toast.error("Destruction sequence failed");
+        toast.error(t("shops_destruction_failed"));
     }
   };
 
@@ -125,13 +127,13 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
         setShowAddShopModal(false);
         setNewShop({ name: "", email: "", password: "", image: "" });
         if (fetchAllData) fetchAllData();
-        toast.success("Identity Created: Merchant onboarded!");
+        toast.success(t("shops_onboarded_success"));
       } else {
         const err = await res.json();
-        toast.error(err.message || "Failed to create shop");
+        toast.error(err.message || t("shops_create_failed"));
       }
     } catch (error) {
-      toast.error("Network error");
+       toast.error(t("shops_network_error"));
     }
   };
 
@@ -151,13 +153,13 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
       if (res.ok) {
         setShowShopModal(false);
         if (fetchAllData) fetchAllData();
-        toast.success("Merchant parameters updated! ✨");
+        toast.success(t("shops_parameters_updated"));
       } else {
         const errData = await res.json();
-        toast.error(errData.message || "Update sequence failed");
+         toast.error(errData.message || t("shops_update_failed"));
       }
     } catch (error) {
-      toast.error("Update failed: Server unreachable");
+       toast.error(t("shops_server_unreachable"));
     }
   };
 
@@ -177,12 +179,12 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
         setShowDummyModal(false);
         setDummyShopData({ name: "", image: "" });
         if (fetchAllData) fetchAllData();
-        toast.success("Synthetic merchant deployed to production");
+        toast.success(t("shops_mock_deployed"));
       } else {
-        toast.error("Failed to create dummy");
+         toast.error(t("shops_mock_create_failed"));
       }
     } catch (error) {
-      toast.error("Failed to create dummy");
+         toast.error(t("shops_mock_create_failed"));
     }
   };
 
@@ -218,13 +220,13 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
             onClick={() => setShowDummyModal(true)}
             className="bg-orange-600/5 hover:bg-orange-600/10 text-orange-500 border border-orange-500/20 font-black py-4 px-8 rounded-2xl flex items-center gap-3 transition-all active:scale-95 text-[10px] uppercase tracking-widest shadow-xl"
           >
-            <PlusCircle size={18} /> Add Synthetic Data
+            <PlusCircle size={18} /> {t("shops_tab_add_synthetic_data")}
           </button>
           <button
             onClick={() => setShowAddShopModal(true)}
-            className="bg-primary hover:bg-red-600 text-white font-black py-4 px-10 rounded-2xl flex items-center gap-3 transition-all active:scale-95 text-[10px] uppercase tracking-widest shadow-2xl shadow-primary/20"
+            className="bg-primary hover:bg-[#fe5000] text-white font-black py-4 px-10 rounded-2xl flex items-center gap-3 transition-all active:scale-95 text-[10px] uppercase tracking-widest shadow-2xl shadow-primary/20"
           >
-            <Plus size={20} /> Deploy New Partner
+            <Plus size={20} /> {t("shops_tab_deploy_partner")}
           </button>
         </div>
       </div>
@@ -263,7 +265,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
                 <button
                   onClick={() => handleApprove(shop._id)}
                   disabled={isProcessing}
-                  className="bg-primary hover:bg-red-600 text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-primary/10 flex items-center gap-2 active:scale-90 disabled:opacity-50"
+                  className="bg-primary hover:bg-[#fe5000] text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-primary/10 flex items-center gap-2 active:scale-90 disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -346,7 +348,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
       {/* MODALS */}
       {showAddShopModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(225,29,72,0.1)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
             <button
               onClick={() => setShowAddShopModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -359,7 +361,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
             <form onSubmit={handleAddShop} className="space-y-5">
               <input
                 type="text"
-                placeholder="Establishment Name"
+                placeholder={t("shops_tab_establishment_name" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.name}
                 onChange={(e) =>
@@ -369,7 +371,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
               />
               <input
                 type="email"
-                placeholder="Login Email"
+                placeholder={t("shops_tab_login_email" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.email}
                 onChange={(e) =>
@@ -379,7 +381,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
               />
               <input
                 type="password"
-                placeholder="Secure Password"
+                placeholder={t("shops_tab_secure_password" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.password}
                 onChange={(e) =>
@@ -400,7 +402,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
 
       {showShopModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(225,29,72,0.1)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
             <button
               onClick={() => setShowShopModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -422,7 +424,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
               />
               <input
                 type="text"
-                placeholder="Visual Asset URL"
+                placeholder={t("shops_tab_visual_asset_url" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={editingShop?.image || ""}
                 onChange={(e) =>
@@ -442,7 +444,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
 
       {showDummyModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(225,29,72,0.1)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
             <button
               onClick={() => setShowDummyModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -455,7 +457,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
             <form onSubmit={handleCreateDummyShop} className="space-y-5">
               <input
                 type="text"
-                placeholder="Synthetic Shop Name"
+                placeholder={t("shops_tab_synthetic_shop_name" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={dummyShopData.name}
                 onChange={(e) =>
@@ -465,7 +467,7 @@ const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
               />
               <input
                 type="text"
-                placeholder="Visual Placeholder URL"
+                placeholder={t("shops_tab_visual_placeholder_url" )}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={dummyShopData.image}
                 onChange={(e) =>

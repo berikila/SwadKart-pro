@@ -1,18 +1,11 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
-import {
-  Trash2,
-  ShieldCheck,
-  User,
-  Search,
-  Mail,
-  ShieldAlert,
-  Loader2,
-  ChevronDown,
-} from "lucide-react";
+import { DollarSign, ShieldCheck, User, Search, Mail, ShieldAlert, Loader2, ChevronDown } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { BASE_URL } from "../../config";
 
 const UsersTab = ({ userInfo }) => {
+const { t } = useTranslation();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -28,7 +21,7 @@ const UsersTab = ({ userInfo }) => {
         setUsers(data);
       }
     } catch (err) {
-      toast.error("Failed to sync user database");
+      toast.error(t("users_sync_failed"));
     } finally {
       setLoading(false);
     }
@@ -58,10 +51,10 @@ const UsersTab = ({ userInfo }) => {
         fetchUsers(); // Refresh list
       } else {
         const err = await res.json();
-        toast.error(err.message || "Protocol Failure: Role update failed");
+        toast.error(err.message || t("users_protocol_failure"));
       }
     } catch (err) {
-      toast.error("Radar interference while updating role");
+      toast.error(t("users_role_update_failed"));
     }
   };
 
@@ -78,14 +71,14 @@ const UsersTab = ({ userInfo }) => {
         headers: { Authorization: `Bearer ${userInfo.token}` },
       });
       if (res.ok) {
-        toast.success("Identity scrubbed from database");
+        toast.success(t("users_identity_scrubbed"));
         setUsers(users.filter((u) => u._id !== id));
       } else {
         const error = await res.json();
-        toast.error(error.message || "Scrub failed");
+        toast.error(error.message || t("users_scrub_failed"));
       }
     } catch (err) {
-      toast.error("System connection error");
+      toast.error(t("users_system_connection_error"));
     }
   };
 
@@ -108,7 +101,7 @@ const UsersTab = ({ userInfo }) => {
           />
           <input
             type="text"
-            placeholder="Search by Identity (Name or Email)..."
+            placeholder={t("users_tab_search_by_identity__name_or_email" )}
             className="w-full bg-black/60 border border-gray-800 rounded-2xl py-4 pl-14 pr-6 text-sm text-white focus:border-primary focus:ring-1 focus:ring-primary/20 outline-none transition-all placeholder:text-gray-700 font-medium"
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -176,8 +169,8 @@ const UsersTab = ({ userInfo }) => {
                   <td className="p-8">
                     <div className="flex flex-col items-center gap-3">
                       {user.role === "admin" ? (
-                        <div className="flex items-center gap-2 px-6 py-2 rounded-2xl text-[9px] font-black uppercase italic border-2 bg-red-500/10 text-red-500 border-red-500/20 shadow-lg shadow-red-500/10">
-                          <ShieldCheck size={14} /> System Command
+                        <div className="flex items-center gap-2 px-6 py-2 rounded-2xl text-[9px] font-black uppercase italic border-2 bg-red-500/10 text-[#fe5000] border-red-500/20 shadow-lg shadow-red-500/10">
+                          <ShieldCheck size={14} /> {t("users_tab_system_command")}
                         </div>
                       ) : (
                         <div className="relative w-full max-w-[200px]">
@@ -188,9 +181,9 @@ const UsersTab = ({ userInfo }) => {
                             }
                             className="w-full bg-black border border-gray-800 text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] px-4 py-3 rounded-2xl focus:border-primary outline-none cursor-pointer hover:text-white transition-all appearance-none text-center italic shadow-inner"
                           >
-                            <option value="user">Customer</option>
-                            <option value="delivery_partner">Logistics</option>
-                            <option value="restaurant_owner">Merchant</option>
+                            <option value="user">{t("users_tab_customer")}</option>
+                            <option value="delivery_partner">{t("users_tab_logistics")}</option>
+                            <option value="restaurant_owner">{t("users_tab_merchant")}</option>
                           </select>
                           <ChevronDown
                             size={14}
@@ -205,7 +198,7 @@ const UsersTab = ({ userInfo }) => {
                       {user.role !== "admin" ? (
                         <button
                           onClick={() => handleDelete(user._id)}
-                          className="p-5 bg-red-500/5 text-red-500/40 hover:bg-red-500 hover:text-white rounded-[1.5rem] border border-red-500/10 hover:border-red-500 transition-all shadow-xl active:scale-90 group/del"
+                          className="p-5 bg-red-500/5 text-[#fe5000]/40 hover:bg-red-500 hover:text-white rounded-[1.5rem] border border-red-500/10 hover:border-red-500 transition-all shadow-xl active:scale-90 group/del"
                         >
                           <Trash2
                             size={20}

@@ -3,6 +3,7 @@ import { ChefHat, Bell, BellOff, Clock, Save, Settings } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { BASE_URL } from "../../config";
+import { useTranslation } from "react-i18next";
 
 const DashboardHeader = ({
   isSoundEnabled,
@@ -11,6 +12,7 @@ const DashboardHeader = ({
   setActiveTab,
 }) => {
   const { userInfo } = useSelector((state) => state.user);
+  const { t } = useTranslation();
   const [showSettings, setShowSettings] = useState(false);
 
   // Default timings (You can fetch these from backend on load if needed)
@@ -31,15 +33,15 @@ const DashboardHeader = ({
       });
 
       if (res.ok) {
-        toast.success("Store Timings Updated! ⏰");
+        toast.success(t("settings_updated"));
         setShowSettings(false);
       } else {
         const data = await res.json();
-        toast.error(data.message || "Failed to update settings");
+        toast.error(t("settings_update_failed"));
       }
     } catch (e) {
       console.error("Settings Error:", e);
-      toast.error("Network Error: Could not save settings");
+      toast.error(t("dashboard_settings_save_failed"));
     }
   };
 
@@ -62,7 +64,7 @@ const DashboardHeader = ({
                 ? "bg-primary text-white border-primary"
                 : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white"
             }`}
-            title="Restaurant Settings"
+            title={t("restaurant_settings")}
           >
             <Settings
               size={22}
@@ -80,7 +82,7 @@ const DashboardHeader = ({
                 ? "bg-primary/10 border-primary text-primary"
                 : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white"
             }`}
-            title={isSoundEnabled ? "Mute Alerts" : "Enable Alerts"}
+            title={isSoundEnabled ? t("sound_mute_alerts") : t("sound_enable_alerts")}
           >
             {isSoundEnabled ? (
               <Bell size={22} className="animate-pulse" />
@@ -91,10 +93,7 @@ const DashboardHeader = ({
 
           {/* 📊 Tab Switcher (Analytics / Menu) */}
           <div className="flex bg-gray-900 rounded-full p-1 border border-gray-800 shadow-2xl">
-            {[
-              { id: "overview", label: "Analytics" },
-              { id: "menu", label: "Menu Lab" },
-            ].map((tab) => (
+            {[{ id: "overview", label: t("tab_analytics") },{ id: "menu", label: t("tab_menu_lab") }].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -160,7 +159,7 @@ const DashboardHeader = ({
             onClick={handleSaveSettings}
             className="w-full md:w-auto bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 text-xs uppercase tracking-widest shadow-lg shadow-green-600/20 transition-all active:scale-95"
           >
-            <Save size={16} /> Save Changes
+            <Save size={16} /> {t("dashboard_save_changes")}
           </button>
         </div>
       )}

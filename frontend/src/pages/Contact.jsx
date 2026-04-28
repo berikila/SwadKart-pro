@@ -2,9 +2,11 @@ import React, { useState } from "react";
 import { Mail, MapPin, Send, Clock, Headphones, Phone } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { BASE_URL } from "../config";
+import { useTranslation } from "react-i18next";
 
 const Contact = () => {
-  // ✅ Environment variables for Email & Phone
+  const { t } = useTranslation();
+    // ✅ Environment variables for Email & Phone
   const supportEmail =
     import.meta.env.VITE_SUPPORT_EMAIL || "support@swadkart.com";
   const supportPhone = "+91 98765 43210";
@@ -27,7 +29,7 @@ const Contact = () => {
     e.preventDefault();
 
     if (!formData.name || !formData.subject || !formData.message) {
-      return toast.error("Please fill all fields! ✍️");
+      return toast.error(t("contact_fields_required"));
     }
 
     setLoading(true);
@@ -43,13 +45,13 @@ const Contact = () => {
       const data = await res.json();
 
       if (res.ok) {
-        toast.success(data.message || "Message dispatched successfully! 🚀");
+        toast.success(data.message || t("contact_dispatch_success"));
         setFormData({ name: "", subject: "", message: "" }); // Reset form
       } else {
-        toast.error(data.message || "Failed to send message ❌");
+        toast.error(data.message || t("contact_send_failed"));
       }
     } catch (error) {
-      toast.error("Network Error: Could not reach the server 🌐");
+      toast.error(t("contact_network_error"));
     } finally {
       setLoading(false);
     }
@@ -61,14 +63,14 @@ const Contact = () => {
         {/* Header Section */}
         <div className="text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-700">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-[10px] font-black uppercase tracking-[0.3em] mb-6">
-            <Headphones size={14} /> 24/7 Live Support
+            <Headphones size={14} /> {t("contact_live_support")}
           </div>
           <h1 className="text-5xl md:text-7xl font-extrabold italic uppercase tracking-tighter mb-4">
-            Get In <span className="text-primary">Touch</span>
+            {t("contact_get_in_touch")}{" "}
+            <span className="text-primary">{t("contact_touch")}</span>
           </h1>
           <p className="text-gray-500 max-w-2xl mx-auto font-medium text-sm md:text-base leading-relaxed italic">
-            Facing an issue with your delivery or want to partner with us? Our
-            team is just a message away.
+            {t("contact_how_can_we_help")}
           </p>
         </div>
 
@@ -83,7 +85,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
-                    Email Inquiry
+                    {t("contact_email_label")}
                   </p>
                   <a
                     href={`mailto:${supportEmail}`}
@@ -101,7 +103,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
-                    Support Line
+                    {t("contact_support_line")}
                   </p>
                   <a
                     href={`tel:${supportPhone}`}
@@ -119,10 +121,10 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
-                    Service Hours
+                    {t("contact_service_hours")}
                   </p>
-                  <p className="text-sm font-bold text-gray-300">
-                    10:00 AM - 11:00 PM
+                   <p className="text-sm font-bold text-gray-300">
+                    {t("contact_hours") || "10:00 AM - 11:00 PM"}
                   </p>
                 </div>
               </div>
@@ -134,11 +136,11 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
-                    Headquarters
+                    {t("contact_hq_label")}
                   </p>
-                  <p className="text-sm font-bold text-gray-300">
-                    Jaipur, Rajasthan, IN
-                  </p>
+                   <p className="text-sm font-bold text-gray-300">
+                    {t("contact_hq_address", "Addis Ababa, Ethiopia")}
+                   </p>
                 </div>
               </div>
             </div>
@@ -149,8 +151,8 @@ const Contact = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
 
             <h2 className="text-3xl font-extrabold italic uppercase tracking-tighter mb-8 flex items-center gap-3">
-              <div className="h-8 w-1.5 bg-primary rounded-full"></div> Send a
-              Message
+              <div className="h-8 w-1.5 bg-primary rounded-full"></div>{" "}
+              {t("contact_send_message")}
             </h2>
 
             <form
@@ -160,27 +162,27 @@ const Contact = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">
-                    Full Name
+                    {t("contact_name_label")}
                   </label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="John Doe"
+                    placeholder={t("contact_name_placeholder")}
                     className="w-full bg-black/50 border border-gray-700 rounded-xl p-4 text-sm font-bold text-white focus:border-primary focus:outline-none transition-all"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">
-                    Subject
+                    {t("contact_subject_label")}
                   </label>
                   <input
                     type="text"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Order Issue"
+                    placeholder={t("contact_subject_placeholder")}
                     className="w-full bg-black/50 border border-gray-700 rounded-xl p-4 text-sm font-bold text-white focus:border-primary focus:outline-none transition-all"
                   />
                 </div>
@@ -188,14 +190,14 @@ const Contact = () => {
 
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] ml-2">
-                  Detailed Message
+                  {t("contact_message_label")}
                 </label>
                 <textarea
                   rows="5"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="How can we help you today?"
+                  placeholder={t("contact_msg_placeholder")}
                   className="w-full bg-black/50 border border-gray-700 rounded-[1.5rem] p-6 text-sm font-bold text-white focus:border-primary focus:outline-none transition-all resize-none"
                 ></textarea>
               </div>
@@ -203,9 +205,9 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group w-full bg-primary hover:bg-red-600 text-white py-4 rounded-xl font-extrabold text-xs uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 shadow-lg shadow-primary/20 transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group w-full bg-primary hover:bg-[#fe5000] text-white py-4 rounded-xl font-extrabold text-xs uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 shadow-lg shadow-primary/20 transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Dispatching..." : "Dispatch Message"}
+                {loading ? t("contact_dispatching") : t("contact_send_btn")}
                 <Send
                   size={18}
                   className={`${

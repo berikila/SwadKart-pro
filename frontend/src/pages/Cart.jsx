@@ -11,6 +11,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 // Config & Components
 import { BASE_URL } from "../config";
@@ -79,18 +80,18 @@ const Cart = () => {
   // --- 5. Handlers ---
 
   const addToCartHandler = (item, qty) => {
-    if (qty > 10) return toast.error("Max limit reached (10 items)");
+    if (qty > 10) return toast.error(t("cart_max_limit_reached"));
     if (qty < 1) return; // Prevent going below 1 via this handler
     dispatch(addToCart({ ...item, qty }));
   };
 
   const removeFromCartHandler = (cartUniqueId) => {
     dispatch(removeFromCart(cartUniqueId));
-    toast.success("Item removed from bag");
+    toast.success(t("cart_item_removed_from_bag"));
   };
 
   const checkoutHandler = () => {
-    if (cartItems.length === 0) return toast.error("Cart is empty");
+    if (cartItems.length === 0) return toast.error(t("cart_is_empty_error"));
     // Redirect logic
     navigate(userInfo ? "/shipping" : "/login?redirect=/shipping");
   };
@@ -98,9 +99,9 @@ const Cart = () => {
   const applyCouponHandler = async (codeOverride) => {
     const codeToApply = codeOverride || couponCode;
 
-    if (!codeToApply) return toast.error("Enter a coupon code");
+    if (!codeToApply) return toast.error(t("cart_enter_coupon_code"));
     if (!userInfo) {
-      toast.error("Please login to verify coupon eligibility");
+      toast.error(t("cart_login_to_verify_coupon"));
       return navigate("/login?redirect=/cart");
     }
 
@@ -138,7 +139,7 @@ const Cart = () => {
         setAppliedCoupon("");
         localStorage.removeItem("couponDiscount");
         localStorage.removeItem("appliedCoupon");
-        toast.error(data.message || "Invalid Coupon");
+        toast.error(data.message || t("cart_invalid_coupon"));
       }
     } catch (error) {
       console.error(error);
@@ -154,7 +155,7 @@ const Cart = () => {
     setCouponCode("");
     localStorage.removeItem("couponDiscount");
     localStorage.removeItem("appliedCoupon");
-    toast.success("Coupon Removed");
+    toast.success(t("cart_coupon_removed"));
   };
 
   // --- 6. Render: Empty Cart State ---
@@ -219,7 +220,7 @@ const Cart = () => {
                     {item.name}
                   </Link>
                   <p className="text-primary font-bold text-lg mt-1">
-                    ₹{item.price}
+                    Br{item.price}
                   </p>
 
                   {/* Variants & Addons Display */}
@@ -300,32 +301,32 @@ const Cart = () => {
               <div className="space-y-4 mb-8">
                 {/* Subtotal */}
                 <div className="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
-                  <span>Subtotal</span>
-                  <span className="text-white">₹{itemsPrice.toFixed(2)}</span>
+                  <span>{t("cart_subtotal")}</span>
+                  <span className="text-white">Br{itemsPrice.toFixed(2)}</span>
                 </div>
 
                 {/* GST */}
                 <div className="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
-                  <span>GST (5%)</span>
-                  <span className="text-white">₹{taxPrice.toFixed(2)}</span>
+                  <span>{t("cart_gst_5_pct")}</span>
+                  <span className="text-white">Br{taxPrice.toFixed(2)}</span>
                 </div>
 
                 {/* Delivery Fee */}
                 <div className="flex justify-between text-xs font-bold text-gray-500 uppercase tracking-wider">
-                  <span>Delivery Fee</span>
+                  <span>{t("cart_delivery_fee")}</span>
                   <span
                     className={
                       shippingPrice === 0 ? "text-green-500" : "text-white"
                     }
                   >
-                    {shippingPrice === 0 ? "FREE" : `₹${shippingPrice}`}
+                    {shippingPrice === 0 ? t("cart_free_shipping") : `Br${shippingPrice}`}
                   </span>
                 </div>
 
                 {/* Discount Display */}
                 {discount > 0 && (
                   <div className="flex justify-between text-xs font-black text-green-500 uppercase tracking-wider animate-pulse">
-                    <span>Coupon ({appliedCoupon})</span>
+                    <span>{t("cart_coupon_display", {code: appliedCoupon})}</span>
                     <span>- ₹{discount}</span>
                   </div>
                 )}
@@ -336,7 +337,7 @@ const Cart = () => {
                     To Pay
                   </span>
                   <span className="text-4xl font-extrabold text-primary italic tracking-tighter">
-                    ₹{totalPrice}
+                    Br{totalPrice}
                   </span>
                 </div>
               </div>

@@ -132,7 +132,7 @@ export const validateCoupon = async (req, res) => {
 
     if (orderAmount < coupon.minOrderValue) {
       return res.status(400).json({
-        message: `Minimum order must be ₹${coupon.minOrderValue}`,
+        message: `Minimum order must be Br${coupon.minOrderValue}`,
       });
     }
 

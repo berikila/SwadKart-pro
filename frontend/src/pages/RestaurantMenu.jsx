@@ -378,7 +378,7 @@ const RestaurantMenu = () => {
                 onClick={confirmCustomization}
                 className="w-full bg-primary hover:bg-red-600 text-white py-4 rounded-xl font-extrabold uppercase flex justify-between items-center px-8 transition-all active:scale-[0.98] shadow-lg shadow-primary/25 text-xs tracking-[0.2em]"
               >
-                <span>Add to Cart</span>
+                <span>{t("restaurant_add_to_cart")}</span>
                 <span className="bg-black/30 px-3 py-1 rounded-lg border border-white/10">
                   ₹{finalPrice}
                 </span>

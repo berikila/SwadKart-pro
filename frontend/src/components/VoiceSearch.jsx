@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Mic, MicOff } from "lucide-react";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const VoiceSearch = ({ setSearchTerm }) => {
   const [isListening, setIsListening] = useState(false);
+  const { t } = useTranslation();
 
   const startListening = () => {
     // Check browser support
@@ -11,17 +13,17 @@ const VoiceSearch = ({ setSearchTerm }) => {
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
-      return toast.error("Browser doesn't support Voice Search 😔");
+      return toast.error(t("voice_not_supported"));
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = "en-IN"; // English (India) for better accent support
+    recognition.lang = "en-ET"; // English (Ethiopia) for better accent support
     recognition.continuous = false;
     recognition.interimResults = false;
 
     recognition.onstart = () => {
       setIsListening(true);
-      toast.success("Listening... Speak now! 🎙️");
+      toast.success(t("voice_listening"));
     };
 
     recognition.onend = () => {
@@ -37,7 +39,7 @@ const VoiceSearch = ({ setSearchTerm }) => {
     recognition.onerror = (event) => {
       setIsListening(false);
       console.error(event.error);
-      toast.error("Didn't catch that. Try again?");
+      toast.error(t("voice_not_catch"));
     };
 
     recognition.start();

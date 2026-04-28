@@ -34,6 +34,9 @@ import {
 // Middleware Import
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
 
+// Geocoding controller (Wha3Words)
+import { reverseGeocode, forwardGeocode } from "../controllers/locationController.js";
+
 const router = express.Router();
 
 // =================================================================
@@ -58,6 +61,10 @@ router.post("/newsletter", subscribeToNewsletter);
 
 // Restaurants Public List (For User App)
 router.get("/restaurants", getAllRestaurantsPublic);
+
+// Geocoding - Wha3Words integration (public, no auth needed for address lookup)
+router.get("/location/reverse", reverseGeocode);
+router.get("/location/search", forwardGeocode);
 
 // =================================================================
 // 🔐 PROTECTED & SPECIFIC ROUTES (Must come BEFORE dynamic /:id)

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -27,163 +28,169 @@ import HeatmapTab from "../components/admin/HeatmapTab";
 const AdminDashboard = () => {
   const { userInfo } = useSelector((state) => state.user);
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("overview");
 
-  // --- CENTRALIZED DATA STATES ---
+   // --- CENTRALIZED DATA STATES ---
   const [stats, setStats] = useState({ revenue: 0, orders: 0, users: 0 });
   const [orders, setOrders] = useState([]);
   const [restaurants, setRestaurants] = useState([]);
   const [deliveryPartners, setDeliveryPartners] = useState([]);
   const [coupons, setCoupons] = useState([]);
 
-  // --- FETCH ALL DATA ---
+   // --- FETCH ALL DATA ---
   const fetchAllData = async () => {
     if (!userInfo || !userInfo.token) return;
 
     const headers = {
-      "Content-Type": "application/json",
+       "Content-Type": "application/json",
       Authorization: `Bearer ${userInfo?.token}`,
-    };
+     };
 
     try {
-      // 1. Fetch Restaurants
+       // 1. Fetch Restaurants
       const resRest = await fetch(`${BASE_URL}/api/v1/users/admin/all`, {
         headers,
-      });
+       });
       if (resRest.ok) {
         const dataRest = await resRest.json();
         setRestaurants(dataRest);
         setStats((prev) => ({ ...prev, users: dataRest.length }));
-      }
+       }
 
-      // 2. Fetch Orders & Calculate Revenue
+       // 2. Fetch Orders & Calculate Revenue
       const resOrders = await fetch(`${BASE_URL}/api/v1/orders`, {
         headers,
-      });
+       });
 
       if (resOrders.ok) {
         const dataOrders = await resOrders.json();
         setOrders(dataOrders);
         const totalRev = dataOrders.reduce(
-          (acc, order) => acc + (order.isPaid ? order.totalPrice : 0),
-          0
-        );
+           (acc, order) => acc + (order.isPaid ? order.totalPrice : 0),
+           0
+         );
         setStats((prev) => ({
-          ...prev,
+           ...prev,
           revenue: totalRev,
           orders: dataOrders.length,
-        }));
-      }
+         }));
+       }
 
-      // 3. Delivery Partners
+       // 3. Delivery Partners
       const resPartners = await fetch(
-        `${BASE_URL}/api/v1/users/delivery-partners`,
-        { headers }
-      );
+         `${BASE_URL}/api/v1/users/delivery-partners`,
+         { headers }
+       );
       if (resPartners.ok) setDeliveryPartners(await resPartners.json());
 
-      // 4. Coupons
+       // 4. Coupons
       const resCoupons = await axios.get(`${BASE_URL}/api/v1/coupons`, {
         headers: { Authorization: `Bearer ${userInfo.token}` },
         withCredentials: true,
-      });
+       });
       setCoupons(resCoupons.data || []);
-    } catch (err) {
-      console.error("Dashboard Fetch Error:", err);
-    }
-  };
+     } catch (err) {
+      console.error(t("admin_dashboard_fetch_error"), err);
+     }
+   };
 
   useEffect(() => {
     if (userInfo && (userInfo.isAdmin || userInfo.role === "admin")) {
       fetchAllData();
-    } else {
+     } else {
       navigate("/");
-    }
-  }, [userInfo, activeTab, navigate]);
+     }
+   }, [userInfo, activeTab, navigate]);
+
+  const tabs = [
+     { id: "overview", label: t("admin_tabs_overview"), icon: LayoutDashboard },
+     { id: "heatmap", label: t("admin_tabs_heatmap"), icon: Flame },
+     { id: "orders", label: t("admin_tabs_orders"), icon: ShoppingBag },
+     { id: "users", label: t("admin_tabs_users"), icon: UsersIcon },
+     { id: "shops", label: t("admin_tabs_shops"), icon: Store },
+     { id: "menu", label: t("admin_tabs_menu_lab"), icon: UtensilsCrossed },
+     { id: "coupons", label: t("admin_coupons_btn"), icon: Tag },
+  ];
 
   return (
-    <div className="min-h-screen bg-black text-white pt-28 pb-10 px-4 md:px-10 font-sans">
-      <div className="max-w-7xl mx-auto">
-        <header className="mb-10">
-          <h1 className="text-4xl md:text-5xl font-extrabold italic uppercase tracking-tighter flex items-center gap-4">
-            <span className="bg-primary text-white p-3 rounded-2xl shadow-lg shadow-primary/25 rotate-2">
-              👑
-            </span>
-            Admin <span className="text-primary">Control</span> Center
-          </h1>
-          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.5em] mt-3 pl-2">
-            Platform wide intelligence & oversight
-          </p>
-        </header>
+     <div className="min-h-screen bg-black text-white pt-28 pb-10 px-4 md:px-10 font-sans">
+       <div className="max-w-7xl mx-auto">
+         <header className="mb-10">
+            <h1 className="text-4xl md:text-5xl font-extrabold italic uppercase tracking-tighter flex items-center gap-4">
+               <span className="bg-primary text-white p-3 rounded-2xl shadow-lg shadow-primary/25 rotate-2">
+                 👑
+               </span>
+               <>
+                 {t("admin_dashboard_title")}
+                 <span className="text-primary">{t("admin_dashboard_control_suffix")}</span>
+               </>
+             </h1>
+           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.5em] mt-3 pl-2">
+            {t("admin_dashboard_platform_intel")}
+           </p>
+         </header>
 
-        {/* --- TABS NAVIGATION (Matched with Login Theme) --- */}
-        <div className="flex overflow-x-auto gap-3 mb-10 pb-4 no-scrollbar border-b border-gray-800">
-          {[
-            { id: "overview", label: "Analytics", icon: LayoutDashboard },
-            { id: "heatmap", label: "Heatmap", icon: Flame },
-            { id: "orders", label: "Orders", icon: ShoppingBag },
-            { id: "users", label: "Users", icon: UsersIcon },
-            { id: "shops", label: "Shops", icon: Store },
-            { id: "menu", label: "Menu Lab", icon: UtensilsCrossed },
-            { id: "coupons", label: "Marketing", icon: Tag },
-          ].map((tab) => (
-            <button
+         {/* --- TABS NAVIGATION (Matched with Login Theme) --- */}
+         <div className="flex overflow-x-auto gap-3 mb-10 pb-4 no-scrollbar border-b border-gray-800">
+           {tabs.map((tab) => (
+             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-6 py-4 rounded-xl font-bold text-[10px] uppercase tracking-widest transition-all whitespace-nowrap border ${
                 activeTab === tab.id
-                  ? "bg-primary border-primary text-white shadow-lg shadow-primary/20 scale-105"
-                  : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white hover:border-gray-700"
-              }`}
-            >
-              <tab.icon size={16} /> {tab.label}
-            </button>
-          ))}
-        </div>
+                   ? "bg-primary border-primary text-white shadow-lg shadow-primary/20 scale-105"
+                   : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white hover:border-gray-700"
+               }`}
+             >
+               <tab.icon size={16} /> {tab.label}
+             </button>
+           ))}
+         </div>
 
-        {/* --- RENDER ACTIVE TAB --- */}
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-2xl">
-            {activeTab === "overview" && <OverviewTab userInfo={userInfo} />}
-            {activeTab === "heatmap" && <HeatmapTab userInfo={userInfo} />}
+         {/* --- RENDER ACTIVE TAB --- */}
+         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-2xl">
+             {activeTab === "overview" && <OverviewTab userInfo={userInfo} />}
+             {activeTab === "heatmap" && <HeatmapTab userInfo={userInfo} />}
 
-            {activeTab === "orders" && (
-              <OrdersTab
+             {activeTab === "orders" && (
+               <OrdersTab
                 orders={orders}
                 deliveryPartners={deliveryPartners}
                 userInfo={userInfo}
                 fetchAllData={fetchAllData}
-              />
-            )}
+               />
+             )}
 
-            {activeTab === "users" && (
-              <UsersTab userInfo={userInfo} fetchAllData={fetchAllData} />
-            )}
+             {activeTab === "users" && (
+               <UsersTab userInfo={userInfo} fetchAllData={fetchAllData} />
+             )}
 
-            {activeTab === "shops" && (
-              <ShopsTab
+             {activeTab === "shops" && (
+               <ShopsTab
                 restaurants={restaurants}
                 userInfo={userInfo}
                 fetchAllData={fetchAllData}
-              />
-            )}
+               />
+             )}
 
-            {activeTab === "menu" && (
-              <MenuTab restaurants={restaurants} userInfo={userInfo} />
-            )}
+             {activeTab === "menu" && (
+               <MenuTab restaurants={restaurants} userInfo={userInfo} />
+             )}
 
-            {activeTab === "coupons" && (
-              <CouponsTab
+             {activeTab === "coupons" && (
+               <CouponsTab
                 coupons={coupons}
                 userInfo={userInfo}
                 fetchAllData={fetchAllData}
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+               />
+             )}
+           </div>
+         </div>
+       </div>
+     </div>
+   );
 };
 
 export default AdminDashboard;

@@ -5,6 +5,7 @@ import L from "leaflet";
 import "leaflet.heat";
 import { BASE_URL } from "../../config";
 import { Loader2, Map as MapIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // Helper component to render Heatmap Layer
 const HeatmapLayer = ({ points }) => {
@@ -34,6 +35,7 @@ const HeatmapLayer = ({ points }) => {
 const HeatmapTab = ({ userInfo }) => {
   const [heatmapData, setHeatmapData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchHeatmap = async () => {
@@ -64,21 +66,21 @@ const HeatmapTab = ({ userInfo }) => {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="text-2xl font-black italic uppercase tracking-tighter text-white flex items-center gap-3">
-            <MapIcon className="text-primary" /> Demand Heatmap
+            <MapIcon className="text-primary" /> {t("admin_heatmap_demand_heatmap")}
           </h2>
           <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">
-            Visualizing high-demand zones (Red = Hotspots)
+            {t("admin_heatmap_visualizing_subtitle")}
           </p>
         </div>
         <div className="bg-black px-4 py-2 rounded-xl border border-gray-800 text-xs font-bold text-gray-400">
-          Total Data Points:{" "}
+          {t("admin_heatmap_total_data_points")}{" "}
           <span className="text-white">{heatmapData.length}</span>
         </div>
       </div>
 
       <div className="flex-1 rounded-2xl overflow-hidden border-2 border-gray-800 relative z-0">
         <MapContainer
-          center={[26.9124, 75.7873]} // Jaipur Coordinates (Default)
+          center={[9.02, 38.75]} // Addis Ababa Coordinates (Default)
           zoom={12}
           style={{ height: "100%", width: "100%" }}
           scrollWheelZoom={true}

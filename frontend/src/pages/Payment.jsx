@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { savePaymentMethod } from "../redux/cartSlice";
 import CheckoutSteps from "../components/CheckoutSteps";
 import { CreditCard, Banknote, ArrowRight, ShieldCheck } from "lucide-react";
@@ -9,6 +10,7 @@ const Payment = () => {
   const { shippingAddress } = useSelector((state) => state.cart);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   const [paymentMethod, setPaymentMethod] = useState("Online");
 
@@ -31,20 +33,20 @@ const Payment = () => {
 
       <div className="max-w-xl mx-auto mt-10">
         <header className="mb-10 text-center">
-          <h1 className="text-4xl font-extrabold italic uppercase tracking-tighter flex items-center justify-center gap-3">
-            <CreditCard className="text-primary" size={32} /> Payment{" "}
-            <span className="text-primary">Mode</span>
-          </h1>
-          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.4em] mt-2 pl-2">
-            Choose how you want to pay
-          </p>
+            <h1 className="text-4xl font-extrabold italic uppercase tracking-tighter flex items-center justify-center gap-3">
+              <CreditCard className="text-primary" size={32} /> {t("payment_mode")}{" "}
+              <span className="text-primary">Payment</span>
+            </h1>
+            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.4em] mt-2 pl-2">
+             {t("payment_choose_how_to_pay")}
+            </p>
         </header>
 
         <div className="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-2xl space-y-8 relative overflow-hidden">
           {/* Security Badge - Polished */}
           <div className="flex items-center justify-center gap-2 text-[9px] font-bold uppercase tracking-widest text-green-500/80 mb-2 bg-green-500/5 py-2 rounded-full border border-green-500/10">
-            <ShieldCheck size={14} /> 256-bit Secure Transaction
-          </div>
+             <ShieldCheck size={14} /> {t("payment_secure_transaction")}
+           </div>
 
           <form onSubmit={submitHandler} className="space-y-4">
             {/* Online Payment Option */}
@@ -76,7 +78,7 @@ const Payment = () => {
               </div>
               <div className="flex-1">
                 <span className="block font-extrabold uppercase italic tracking-tight text-lg">
-                  Online Payment
+                  {t("payment_online_payment")}
                 </span>
                 <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
                   Razorpay • UPI • Cards • Wallets
@@ -113,21 +115,21 @@ const Payment = () => {
               </div>
               <div className="flex-1">
                 <span className="block font-extrabold uppercase italic tracking-tight text-lg">
-                  Cash on Delivery
-                </span>
+                   {t("payment_cash_on_delivery")}
+                 </span>
                 <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">
-                  Pay when you receive your food
-                </span>
+                  {t("payment_cod_desc")}
+                 </span>
               </div>
             </label>
 
             <div className="pt-6">
               <button
                 type="submit"
-                className="w-full bg-primary hover:bg-red-600 text-white font-bold uppercase text-xs tracking-[0.2em] py-4 rounded-xl shadow-lg shadow-primary/25 flex justify-center items-center gap-2 transition-all active:scale-[0.98] group"
-              >
-                Next Step: Review Order{" "}
-                <ArrowRight
+                className="w-full bg-primary hover:bg-[#fe5000] text-white font-bold uppercase text-xs tracking-[0.2em] py-4 rounded-xl shadow-lg shadow-primary/25 flex justify-center items-center gap-2 transition-all active:scale-[0.98] group"
+               >
+                {t("payment_next_review_order")}{" "}
+                 <ArrowRight
                   size={18}
                   className="group-hover:translate-x-2 transition-transform"
                 />
@@ -138,7 +140,7 @@ const Payment = () => {
 
         {/* Footer info */}
         <p className="text-center text-[9px] text-gray-600 font-bold uppercase tracking-[0.3em] mt-8 px-10 leading-loose">
-          By continuing, you agree to our terms of service and payment policies.
+         {t("payment_terms")}
         </p>
       </div>
     </div>

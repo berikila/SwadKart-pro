@@ -1,17 +1,17 @@
 import { useState, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { MessageCircle, X, Send, Bot, Sparkles, RefreshCw } from "lucide-react";
 import { useSelector } from "react-redux";
 import { BASE_URL } from "../config";
 
 const ChatBot = () => {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const { userInfo } = useSelector((state) => state.user);
 
   const [messages, setMessages] = useState([
     {
-      text: `Namaste${
-        userInfo ? " " + userInfo.name : ""
-      }! 🙏 I am SwadKart Genie 🧞‍♂️. Looking for a spicy recommendation or need help with an order?`,
+     text: `${t("chatbot_greeting_prefix")}${userInfo ? " " + userInfo.name : ""}! 🙏 ${t("chatbot_greeting_suffix")}`,
       sender: "bot",
     },
   ]);
@@ -57,8 +57,7 @@ const ChatBot = () => {
         ...prev,
         {
           text:
-            data.reply ||
-            "My taste buds are confused! Can you say that again? 🍛",
+            data.reply || t("chatbot_reply_confused"),
           sender: "bot",
         },
       ]);
@@ -66,7 +65,7 @@ const ChatBot = () => {
       setMessages((prev) => [
         ...prev,
         {
-          text: "🧞‍♂️ Genie is out of magic! Please check your internet.",
+          text: "🧞‍♂️ " + t("chatbot_genie_out_of_magic"),
           sender: "bot",
         },
       ]);
@@ -90,15 +89,15 @@ const ChatBot = () => {
               </div>
               <div>
                 <h3 className="font-black italic uppercase tracking-tighter text-sm">
-                  Genie <span className="text-black/60">Pro</span>
+                  {t("chatbot_title")} <span className="text-black/60">{t("chatbot_title_suffix")}</span>
                 </h3>
                 <p className="text-[9px] font-bold text-white/80 flex items-center gap-1.5 uppercase tracking-widest">
                   <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]"></span>
                   AI Online
-                </p>
-              </div>
-            </div>
-            <button
+                 </p>
+               </div>
+             </div>
+             <button
               onClick={() => setIsOpen(false)}
               className="bg-black/20 hover:bg-black/40 p-2 rounded-full text-white transition-all hover:rotate-90 duration-300"
             >
@@ -129,8 +128,8 @@ const ChatBot = () => {
               <div className="flex justify-start">
                 <div className="bg-gray-900 text-primary p-4 rounded-[1.5rem] rounded-bl-none border border-gray-800 text-xs flex items-center gap-3 animate-pulse">
                   <RefreshCw size={14} className="animate-spin" />
-                  <span className="font-black uppercase tracking-widest text-[10px]">
-                    Genie is cooking...
+                   <span className="font-black uppercase tracking-widest text-[10px]">
+                    {t("chatbot_genie_cooking")}
                   </span>
                 </div>
               </div>
@@ -142,7 +141,7 @@ const ChatBot = () => {
             <input
               ref={inputRef}
               type="text"
-              placeholder="Ask for food recommendations..."
+              placeholder={t("chatbot_placeholder")}
               className="flex-1 bg-black border border-gray-800 text-white rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-primary transition-all placeholder:text-gray-600 font-medium shadow-inner"
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -151,7 +150,7 @@ const ChatBot = () => {
             <button
               onClick={handleSend}
               disabled={loading || !input.trim()}
-              className="bg-primary hover:bg-red-600 text-white p-3.5 rounded-2xl transition-all disabled:opacity-50 disabled:grayscale shadow-xl shadow-primary/20 active:scale-90 hover:-translate-y-1"
+              className="bg-primary hover:bg-[#fe5000] text-white p-3.5 rounded-2xl transition-all disabled:opacity-50 disabled:grayscale shadow-xl shadow-primary/20 active:scale-90 hover:-translate-y-1"
             >
               <Send size={20} />
             </button>
@@ -161,7 +160,7 @@ const ChatBot = () => {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-primary hover:bg-red-600 text-white p-5 rounded-[1.8rem] shadow-2xl shadow-primary/40 transition-all hover:scale-110 active:scale-95 group relative z-50 hover:rotate-3"
+        className="bg-primary hover:bg-[#fe5000] text-white p-5 rounded-[1.8rem] shadow-2xl shadow-primary/40 transition-all hover:scale-110 active:scale-95 group relative z-50 hover:rotate-3"
       >
         {isOpen ? (
           <X size={28} />

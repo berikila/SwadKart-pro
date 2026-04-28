@@ -35,7 +35,7 @@ const ReviewModal = ({ isOpen, onClose, orderItems }) => {
   // ==========================================
   const handleSubmitReview = async () => {
     if (!rating || !comment)
-      return toast.error("Please provide both rating and feedback");
+      return toast.error(t("review_rating_feedback_required"));
 
     setIsSubmitting(true);
     try {
@@ -59,14 +59,14 @@ const ReviewModal = ({ isOpen, onClose, orderItems }) => {
       } else {
         // If already reviewed, just move to next item
         if (data.message.toLowerCase().includes("already")) {
-          toast.error("You already reviewed this item");
+          toast.error(t("review_already_submitted"));
           moveToNext();
         } else {
-          toast.error(data.message || "Failed to submit");
+          toast.error(data.message || t("review_submit_failed"));
         }
       }
     } catch (err) {
-      toast.error("Network error while submitting review");
+      toast.error(t("review_network_error"));
     } finally {
       setIsSubmitting(false);
     }
@@ -157,7 +157,7 @@ const ReviewModal = ({ isOpen, onClose, orderItems }) => {
             <button
               disabled={isSubmitting || !rating || !comment}
               onClick={handleSubmitReview}
-              className="w-full bg-primary hover:bg-red-600 disabled:opacity-20 text-white font-black py-5 rounded-[1.5rem] mt-8 transition-all shadow-xl shadow-primary/20 uppercase tracking-widest text-xs flex items-center justify-center gap-2"
+              className="w-full bg-primary hover:bg-[#fe5000] disabled:opacity-20 text-white font-black py-5 rounded-[1.5rem] mt-8 transition-all shadow-xl shadow-primary/20 uppercase tracking-widest text-xs flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

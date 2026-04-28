@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import React from "react";
 import { Trash2, Minus, Plus } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { addToCart, removeFromCart } from "../../redux/cartSlice";
 
 const CartItem = ({ item }) => {
+const { t } = useTranslation();
   const dispatch = useDispatch();
 
   return (
@@ -36,7 +38,7 @@ const CartItem = ({ item }) => {
           ))}
         </div>
 
-        <p className="text-primary font-black text-lg italic">₹{item.price}</p>
+        <p className="text-primary font-black text-lg italic">Br{item.price}</p>
       </div>
 
       <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
@@ -48,7 +50,7 @@ const CartItem = ({ item }) => {
           >
             <Minus size={16} />
           </button>
-          <span className="font-black w-4 text-center text-sm">{item.qty}</span>
+          <span className="font-black w-4 text-center text-sm">{t("cart_item_item_qty")}</span>
           <button
             onClick={() => dispatch(addToCart({ ...item, qty: item.qty + 1 }))}
             className="text-gray-400 hover:text-white transition-colors"
@@ -58,7 +60,7 @@ const CartItem = ({ item }) => {
         </div>
         <button
           onClick={() => dispatch(removeFromCart(item._id))}
-          className="bg-red-500/10 p-2.5 rounded-lg text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-lg shadow-red-500/5"
+          className="bg-red-500/10 p-2.5 rounded-lg text-[#fe5000] hover:bg-red-500 hover:text-white transition-all shadow-lg shadow-red-500/5"
         >
           <Trash2 size={18} />
         </button>

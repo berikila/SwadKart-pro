@@ -30,9 +30,9 @@ const MenuManagement = ({
         </h2>
         <button
           onClick={openAddModal}
-          className="bg-primary hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full flex items-center gap-2 shadow-lg transition-all active:scale-95"
+          className="bg-primary hover:bg-[#fe5000] text-white font-bold py-2 px-6 rounded-full flex items-center gap-2 shadow-lg transition-all active:scale-95"
         >
-          <PlusCircle size={20} /> Add Item
+          <PlusCircle size={20} /> {t("menu_management_add_item")}
         </button>
       </div>
 
@@ -57,7 +57,7 @@ const MenuManagement = ({
                 className={`absolute bottom-2 left-2 p-2 rounded-lg flex items-center gap-2 text-[10px] font-black border z-10 transition-all shadow-lg backdrop-blur-sm ${
                   item.countInStock > 0
                     ? "bg-green-500/20 text-green-400 border-green-500/50"
-                    : "bg-red-500/20 text-red-500 border-red-500/50"
+                    : "bg-red-500/20 text-[#fe5000] border-red-500/50"
                 }`}
               >
                 <Power size={12} />{" "}
@@ -91,7 +91,7 @@ const MenuManagement = ({
                 <h3 className="font-bold text-lg truncate w-3/4 text-white group-hover:text-primary transition-colors">
                   {item.name}
                 </h3>
-                <span className="text-primary font-bold">₹{item.price}</span>
+                <span className="text-primary font-bold">Br{item.price}</span>
               </div>
 
               <p className="text-gray-500 text-xs mb-4 line-clamp-2 min-h-[2.5em]">
@@ -104,11 +104,11 @@ const MenuManagement = ({
                   onClick={() => openEditModal(item)}
                   className="flex-1 bg-gray-800 hover:bg-blue-600 text-gray-300 hover:text-white py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all"
                 >
-                  <Edit2 size={14} /> Edit
+                  <Edit2 size={14} /> {t("menu_management_edit")}
                 </button>
                 <button
                   onClick={() => handleDeleteItem(item._id)}
-                  className="flex-1 bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all"
+                  className="flex-1 bg-gray-800 hover:bg-[#fe5000] text-gray-300 hover:text-white py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all"
                 >
                   <Trash2 size={14} /> Delete
                 </button>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from "react";
 import { Tag, X } from "lucide-react";
 
@@ -11,12 +12,14 @@ const CouponSection = ({
   loading,
   discount,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="mb-6 space-y-4">
       {/* --- Input Field Label --- */}
-      <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-1">
-        Have a Secret Coupon?
-      </label>
+        <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest pl-1">
+           {t("coupon_section_secret_coupon_label")}
+       </label>
 
       {/* --- Coupon Input & Apply/Remove Button --- */}
       <div className="flex gap-2">
@@ -27,7 +30,7 @@ const CouponSection = ({
           />
           <input
             type="text"
-            placeholder="ENTER CODE"
+            placeholder={t("coupon_section_enter_code")}
             className="w-full bg-black text-white pl-10 pr-10 py-3 rounded-xl border border-gray-800 focus:border-primary outline-none uppercase font-black italic tracking-tighter text-sm transition-all placeholder:text-gray-700"
             value={couponCode}
             onChange={(e) => setCouponCode(e.target.value)}
@@ -38,8 +41,8 @@ const CouponSection = ({
           {discount > 0 && (
             <button
               onClick={removeHandler}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-red-500 transition-colors"
-              title="Remove Coupon"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#fe5000] transition-colors"
+              title={t("coupon_remove")}
             >
               <X size={18} />
             </button>
@@ -53,7 +56,7 @@ const CouponSection = ({
             disabled={loading || !couponCode.trim()}
             className="bg-gray-800 hover:bg-white hover:text-black text-white px-6 rounded-xl font-black text-[10px] uppercase transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
           >
-            {loading ? "..." : "Apply"}
+            <>{loading ? t("coupon_applying") : t("coupon_apply")}</>
           </button>
         )}
       </div>
@@ -62,8 +65,8 @@ const CouponSection = ({
       {/* Only show if coupons exist and no coupon is currently applied */}
       {availableCoupons.length > 0 && !appliedCoupon && (
         <div className="bg-black/40 rounded-2xl border border-gray-800 p-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-300">
-          <p className="text-[9px] font-black text-gray-600 uppercase tracking-widest flex items-center gap-2">
-            Best Offers for you
+           <p className="text-[9px] font-black text-gray-600 uppercase tracking-widest flex items-center gap-2">
+            {t("coupon_best_offers")}
           </p>
 
           <div className="space-y-2 max-h-40 overflow-y-auto no-scrollbar pr-1">
@@ -78,17 +81,17 @@ const CouponSection = ({
                     {c.code}
                   </p>
                   <p className="text-[9px] text-gray-500 font-bold mt-0.5">
-                    {c.discountPercentage}% Off up to ₹{c.maxDiscountAmount}
+                    {c.discountPercentage}% Off up to Br{c.maxDiscountAmount}
                   </p>
                   {c.minOrderAmount > 0 && (
                     <p className="text-[8px] text-gray-600 mt-0.5">
-                      Min Order: ₹{c.minOrderAmount}
+                      Min Order: Br{c.minOrderAmount}
                     </p>
                   )}
                 </div>
 
                 <div className="text-[8px] font-black bg-green-500/10 text-green-500 px-2 py-1 rounded-full uppercase italic border border-green-500/20">
-                  Tap to Apply
+                  {t("coupon_tap_to_apply")}
                 </div>
               </div>
             ))}

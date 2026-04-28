@@ -1,7 +1,7 @@
 const OrderItemList = ({ items }) => (
   <div className="bg-gray-900 p-8 rounded-[2.5rem] border border-gray-900">
     <h2 className="text-xl font-black italic uppercase tracking-tighter mb-6 flex items-center gap-3">
-      <div className="h-8 w-1 bg-primary rounded-full"></div> Order Items
+      <div className="h-8 w-1 bg-primary rounded-full"></div> {t("order_items_list")}
     </h2>
     <div className="space-y-4">
       {items.map((item, index) => (
@@ -22,23 +22,23 @@ const OrderItemList = ({ items }) => (
               <div className="text-[10px] text-gray-400 mt-1">
                 {item.selectedVariant && (
                   <p className="text-primary font-bold">
-                    Size: {item.selectedVariant.name}
+                    {t("order_item_size")}:  {item.selectedVariant.name}
                   </p>
                 )}
                 {item.selectedAddons?.length > 0 && (
                   <p className="text-gray-500">
-                    Extras: {item.selectedAddons.map((a) => a.name).join(", ")}
+                    {t("order_item_extras")}:  {item.selectedAddons.map((a) => a.name).join(", ")}
                   </p>
                 )}
                 <p className="text-gray-500 font-bold mt-1 uppercase italic tracking-widest">
-                  {item.qty} units × ₹{item.price}
+                  {item.qty} {item.qty} {t("order_item_units")} × Br{item.price}
                 </p>
               </div>
             </div>
           </div>
           <div className="text-right">
             <p className="text-white font-black italic text-lg tracking-tighter">
-              ₹{item.qty * item.price}
+              Br{item.qty * item.price}
             </p>
           </div>
         </div>

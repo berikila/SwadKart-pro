@@ -5,8 +5,10 @@ import {
   Truck,
   MapPin,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const OrderProgress = ({ currentStatus, statusSteps }) => {
+  const { t } = useTranslation();
   const currentIndex = statusSteps.indexOf(currentStatus);
 
   const getIcon = (index) => {
@@ -35,7 +37,7 @@ const OrderProgress = ({ currentStatus, statusSteps }) => {
                 className={`w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-700 border-2 
                 ${
                   isCompleted
-                    ? "bg-primary border-primary shadow-[0_0_25px_rgba(239,68,68,0.4)] text-white"
+                    ? "bg-primary border-primary shadow-[0_0_25px_rgba(44,163,203,0.3)] text-white"
                     : "bg-gray-900 border-gray-800 text-gray-700"
                 }
                 ${isCurrent ? "animate-pulse scale-110" : ""}`}
@@ -50,8 +52,8 @@ const OrderProgress = ({ currentStatus, statusSteps }) => {
                 {step}
               </p>
               {isCurrent && (
-                <span className="mt-1 text-[9px] font-black text-primary animate-bounce uppercase tracking-widest">
-                  Live Tracking...
+<span className="mt-1 text-[9px] font-black text-primary animate-bounce uppercase tracking-widest">
+                  {t("tracking_live_text")}
                 </span>
               )}
             </div>

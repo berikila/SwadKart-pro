@@ -86,11 +86,11 @@ export default defineConfig(({ mode }) => {
     build: {
       chunkSizeWarningLimit: 2000,
     },
-    // 🌐 DEV SERVER: HTTPS ENABLED 🔒 (Only in Dev)
+    // 🌐 DEV SERVER: HTTP (Changed from HTTPS to fix Service Worker SSL errors)
     server: {
       port: 5173,
       host: isDev, // Listen on all IPs only in dev
-      https: isDev, // Enable HTTPS only in dev
+      https: false, // Disabled HTTPS to avoid self-signed cert errors with Service Workers
       proxy: {
         "/api": {
           target: "http://localhost:8000",

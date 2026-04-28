@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         // 🔥 Your Signature Colors
-        primary: "#ff6b6b", // SwadKart Neon Red
+        primary: "#2ca3cb", // SwadKart Teal
         secondary: "#1a1a1a", // Deep Dark
-        accent: "#ff9f43", // Warm Orange (for ratings/badges)
+        accent: "#fe5000", // Warm Orange (for ratings/badges/hover highlights)
 
         // 🌑 Neutral Palette for Professional Dark Mode
         dark: {
@@ -22,7 +22,7 @@ export default {
         sans: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
       },
       boxShadow: {
-        "neon-primary": "0 0 15px rgba(255, 107, 107, 0.4)",
+        "neon-primary": "0 0 15px rgba(44,163,203,0.4)",
       },
       animation: {
         "fade-in": "fadeIn 0.5s ease-out forwards",

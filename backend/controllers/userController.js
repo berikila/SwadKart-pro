@@ -224,7 +224,7 @@ export const createRestaurantByAdmin = async (req, res, next) => {
         name: `${name} (Shop)`,
         owner: user._id,
         image: user.image,
-        address: "Default Address, India",
+        address: "Default Address, Addis Ababa",
         isVerified: false,
         isActive: true,
       });

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Download, Smartphone } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const InstallPWA = () => {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const { t } = useTranslation();
 
   // ✅ FIX: Default false rakha hai taaki button shuru me na dikhe
   const [isVisible, setIsVisible] = useState(false);
@@ -53,7 +55,7 @@ const InstallPWA = () => {
       "
     >
       <Smartphone size={14} className="md:w-4 md:h-4" />
-      <span className="whitespace-nowrap">Install</span>
+       <span className="whitespace-nowrap">{t("pwa_install_app")}</span>
       <Download size={12} className="animate-bounce md:w-3.5 md:h-3.5" />
     </button>
   );

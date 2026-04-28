@@ -5,6 +5,7 @@ import L from "leaflet";
 import { io } from "socket.io-client";
 import { BASE_URL } from "../../config";
 import { Truck, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // 🛵 Custom Driver Icon (SVG string for high quality)
 const driverIcon = new L.Icon({
@@ -28,9 +29,10 @@ function ChangeView({ center }) {
 }
 
 const LiveTrackingMap = ({ orderId, restaurantCoords, userCoords }) => {
-  // Default position agar signal na mile (Jaipur example)
+   const { t } = useTranslation();
+  // Default position if signal lost (Addis Ababa example)
   const [driverPos, setDriverPos] = useState(
-    restaurantCoords || [26.9124, 75.7873]
+    restaurantCoords || [9.02, 38.75]
   );
 
   useEffect(() => {
@@ -53,7 +55,7 @@ const LiveTrackingMap = ({ orderId, restaurantCoords, userCoords }) => {
       <div className="absolute top-6 left-6 z-[1000] bg-black/80 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-primary/20 flex items-center gap-3">
         <div className="w-2 h-2 bg-green-500 rounded-full animate-ping"></div>
         <span className="text-[10px] font-black uppercase tracking-widest text-white italic">
-          Live Tracking Active
+          {t("tracking_active")}
         </span>
       </div>
 
@@ -72,13 +74,13 @@ const LiveTrackingMap = ({ orderId, restaurantCoords, userCoords }) => {
 
         {/* 🛵 Driver Position */}
         <Marker position={driverPos} icon={driverIcon}>
-          <Popup className="font-black">आपका खाना यहाँ है! 🚀</Popup>
+           <Popup className="font-black">{t("map_driver_popup")}</Popup>
         </Marker>
 
         {/* 🏠 Customer/User Home */}
         {userCoords && (
           <Marker position={userCoords} icon={homeIcon}>
-            <Popup>आपका घर 🏠</Popup>
+            <Popup>{t("map_home_popup")}</Popup>
           </Marker>
         )}
       </MapContainer>

@@ -10,14 +10,16 @@ import {
   Eye,
   X,
   Calendar,
-  IndianRupee,
+  DollarSign,
   ShieldCheck,
   Loader2,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { BASE_URL } from "../../config";
+import { useTranslation } from "react-i18next";
 
 const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
+  const { t } = useTranslation();
   const [selectedPartner, setSelectedPartner] = useState({});
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [isAssigning, setIsAssigning] = useState(false);
@@ -38,7 +40,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
   // Assign Partner Logic
   const handleAssignPartner = async (orderId) => {
     const partnerId = selectedPartner[orderId];
-    if (!partnerId) return toast.error("Choose a driver first! 🛵");
+    if (!partnerId) return toast.error(t("admin_orders_choose_driver_hint"));
 
     try {
       setIsAssigning(true);
@@ -47,14 +49,14 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
         getFetchOptions("PUT", { deliveryPartnerId: partnerId })
       );
       if (res.ok) {
-        toast.success("Pilot assigned to mission! 🚀");
+          toast.success(t("admin_orders_pilot_assigned"));
         fetchAllData();
       } else {
         const error = await res.json();
-        toast.error(error.message || "Assignment failed");
+        toast.error(error.message || t("order_assignment_failed"));
       }
     } catch (error) {
-      toast.error("Network radar lost");
+      toast.error(t("admin_network_radar_lost"));
     } finally {
       setIsAssigning(false);
     }
@@ -66,7 +68,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
       Delivered: "bg-green-500/10 text-green-500 border-green-500/20",
       "Out for Delivery":
         "bg-blue-500/10 text-blue-500 border-blue-500/20 animate-pulse",
-      Cancelled: "bg-red-500/10 text-red-500 border-red-500/20",
+      Cancelled: "bg-red-500/10 text-[#fe5000] border-red-500/20",
       default:
         "bg-yellow-500/10 text-yellow-500 border-yellow-500/20 animate-pulse",
     };
@@ -126,7 +128,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                 </td>
                 <td className="p-8">
                   <div className="text-lg font-black text-white italic tracking-tighter">
-                    ₹{o.totalPrice.toLocaleString("en-IN")}
+                    Br{o.totalPrice.toLocaleString("en-ET")}
                   </div>
                 </td>
                 <td className="p-8">{getStatusBadge(o)}</td>
@@ -151,7 +153,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                         }
                         value={selectedPartner[o._id] || ""}
                       >
-                        <option value="">Scan Drivers</option>
+                        <option value="">{t('orders_tab_scan_drivers')}</option>
                         {deliveryPartners.map((p) => (
                           <option key={p._id} value={p._id}>
                             {p.name}
@@ -161,7 +163,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                       <button
                         onClick={() => handleAssignPartner(o._id)}
                         disabled={isAssigning}
-                        className="bg-primary hover:bg-red-600 text-white p-3 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-90 disabled:opacity-50"
+                        className="bg-primary hover:bg-[#fe5000] text-white p-3 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-90 disabled:opacity-50"
                       >
                         {isAssigning ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -194,7 +196,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
       {/* 📂 PRO ORDER DETAILS MODAL */}
       {selectedOrder && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in duration-300">
-          <div className="bg-gray-950 border border-gray-800 w-full max-w-3xl rounded-[3.5rem] p-10 relative shadow-[0_0_100px_rgba(255,107,107,0.1)] animate-in zoom-in-95 duration-300">
+          <div className="bg-gray-950 border border-gray-800 w-full max-w-3xl rounded-[3.5rem] p-10 relative shadow-[0_0_100px_rgba(44,163,203,0.1)] animate-in zoom-in-95 duration-300">
             <button
               onClick={() => setSelectedOrder(null)}
               className="absolute top-8 right-8 text-gray-600 hover:text-white bg-white/5 hover:bg-primary p-3 rounded-2xl transition-all"
@@ -216,7 +218,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                   </span>
                   <span className="text-[10px] text-gray-600 font-bold uppercase tracking-widest flex items-center gap-2">
                     <Calendar size={12} />{" "}
-                    {new Date(selectedOrder.createdAt).toLocaleString("en-IN")}
+                    {new Date(selectedOrder.createdAt).toLocaleString("en-ET")}
                   </span>
                 </div>
               </div>
@@ -243,14 +245,14 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                           {item.name}
                         </p>
                         <p className="text-[10px] text-primary font-black mt-1">
-                          ₹{item.price}{" "}
+                          Br{item.price}{" "}
                           <span className="text-gray-600 ml-1 font-bold">
                             × {item.qty}
                           </span>
                         </p>
                       </div>
                       <div className="text-sm font-black text-white italic">
-                        ₹{item.price * item.qty}
+                        Br{item.price * item.qty}
                       </div>
                     </div>
                   ))}
@@ -288,7 +290,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                     className={`flex items-center gap-4 p-5 rounded-[2rem] border transition-all ${
                       selectedOrder.isPaid
                         ? "bg-green-500/5 border-green-500/20 text-green-500"
-                        : "bg-red-500/5 border-red-500/20 text-red-500"
+                        : "bg-red-500/5 border-red-500/20 text-[#fe5000]"
                     }`}
                   >
                     <ShieldCheck size={24} />
@@ -313,7 +315,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                   Grand Total Paid
                 </span>
                 <div className="text-5xl font-black italic text-white tracking-tighter">
-                  ₹{selectedOrder.totalPrice.toLocaleString("en-IN")}
+                  Br{selectedOrder.totalPrice.toLocaleString("en-ET")}
                 </div>
               </div>
               <div className="bg-primary/5 px-6 py-3 rounded-2xl border border-primary/10 text-primary text-[9px] font-black uppercase tracking-[0.2em] italic">

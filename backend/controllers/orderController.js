@@ -46,8 +46,8 @@ export const addOrderItems = async (req, res) => {
         address: shippingAddress.address,
         city: shippingAddress.city,
         postalCode: shippingAddress.postalCode,
-        state: shippingAddress.state || "Rajasthan",
-        country: shippingAddress.country || "India",
+        state: shippingAddress.state || "Addis Ababa",
+        country: shippingAddress.country || "Ethiopia",
         phone: shippingAddress.phone,
         lat:
           typeof shippingAddress.lat === "number" ? shippingAddress.lat : null,

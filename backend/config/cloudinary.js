@@ -1,29 +1,66 @@
-import { v2 as cloudinary } from "cloudinary";
-import multerStorageCloudinary from "multer-storage-cloudinary";
-import dotenv from "dotenv";
+const path = await import("path");
+const fs = (await import("fs")).default;
 
-dotenv.config();
+// Check if Cloudinary credentials are present
+const hasCloudinary = 
+  process.env.CLOUDINARY_API_KEY && 
+  process.env.CLOUDINARY_CLOUD_NAME && 
+  process.env.CLOUDINARY_API_SECRET;
 
-// Fix for library import compatibility
-const CloudinaryStorage =
-  multerStorageCloudinary.CloudinaryStorage || multerStorageCloudinary;
+let storage;
+let cloudinary = null;
 
-// 1. Cloudinary Config
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+if (hasCloudinary) {
+    // Load Cloudinary and configure it  
+    const module = await import("cloudinary");
+    cloudinary = module.v2 || module.default;
+    
+    try {
+      cloudinary.config({
+        cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+        api_key: process.env.CLOUDINARY_API_KEY,
+        api_secret: process.env.CLOUDINARY_API_SECRET,
+       });
 
-// 2. Storage Setup (FIXED)
-const storage = new CloudinaryStorage({
-  // 👇 MAGIC LINE: Isse 'uploader' wala error jayega
-  cloudinary: { v2: cloudinary },
+      const multerStorageModule = await import("multer-storage-cloudinary");
+      const CloudinaryStorage = multerStorageModule.CloudinaryStorage || multerStorageModule;
 
-  params: {
-    folder: "swadkart_products",
-    allowed_formats: ["jpg", "png", "jpeg", "webp"],
-  },
-});
+      storage = new CloudinaryStorage({
+        cloudinary: { v2: cloudinary },
+        params: {
+          folder: "swadkart_products",
+          allowed_formats: ["jpg", "png", "jpeg", "webp"],
+         },
+       });
+      
+      console.log("☁️ Cloudinary storage configured");
+     } catch (err) {
+      console.error("Cloudinary config failed, falling back to local storage:", err.message);
+      throw new Error(`Cloudinary configuration error: ${err.message}`);
+     }
+   } else {
+    // Graceful degradation: use local disk storage instead of crashing  
+    const multerModule = await import("multer");
+    const multer = multerModule.default;
+    
+    const uploadDir = path.default.resolve(process.cwd(), 'uploads/menu');
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+     }
+    
+    storage = multer({
+      dest: uploadDir,
+      limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit  
+      fileFilter: (req, file, cb) => {
+        const allowed = /jpg|jpeg|png|webp/;
+        if (!allowed.test(file.mimetype.split('/')[1])) {
+          return cb(new Error('Only image files are allowed'));
+         }
+        cb(null, true);
+       },
+     }).single('image');
+  
+    console.log("💾 Using local disk storage for images (Cloudinary not configured)");
+   }
 
 export { cloudinary, storage };

@@ -5,6 +5,7 @@ import { toast } from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { setCredentials } from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { BASE_URL } from "../config";
 import { Phone, ArrowRight, X } from "lucide-react";
 
@@ -42,6 +43,7 @@ const GoogleAuth = () => {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // 1. Google Popup Handle
   const handleGoogleClick = async () => {
@@ -59,7 +61,7 @@ const GoogleAuth = () => {
 
       if (data.exists) {
         dispatch(setCredentials(data.user));
-        toast.success(`Welcome back, ${data.user.name}!`);
+        toast.success(t("google_auth_welcome", { name: data.user.name }));
         navigate("/");
       } else {
         setTempGoogleUser({
@@ -71,14 +73,14 @@ const GoogleAuth = () => {
       }
     } catch (error) {
       console.error(error);
-      toast.error("Google Auth Failed");
+      toast.error(t("google_auth_failed"));
     }
   };
 
   // 2. Final Registration
   const handleFinalRegister = async () => {
     if (phoneNumber.length < 10)
-      return toast.error("Enter valid 10-digit phone number");
+      return toast.error(t("google_auth_valid_phone"));
     setLoading(true);
 
     try {
@@ -96,13 +98,13 @@ const GoogleAuth = () => {
       if (res.ok) {
         dispatch(setCredentials(data));
         setShowPhoneModal(false);
-        toast.success("Registration Successful! 🎉");
+        toast.success(t("google_auth_registration_success"));
         navigate("/");
       } else {
-        toast.error(data.message || "Registration Failed");
+        toast.error(data.message || t("google_auth_registration_failed"));
       }
     } catch (error) {
-      toast.error("Server Error");
+      toast.error(t("google_auth_server_error"));
     } finally {
       setLoading(false);
     }
@@ -162,7 +164,7 @@ const GoogleAuth = () => {
               <button
                 onClick={handleFinalRegister}
                 disabled={loading}
-                className="w-full bg-primary hover:bg-red-600 text-white py-4 rounded-xl font-black uppercase text-xs tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-95 flex justify-center items-center gap-2"
+                className="w-full bg-primary hover:bg-[#fe5000] text-white py-4 rounded-xl font-black uppercase text-xs tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-95 flex justify-center items-center gap-2"
               >
                 {loading ? (
                   "Creating..."

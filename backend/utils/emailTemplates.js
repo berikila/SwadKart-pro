@@ -185,7 +185,7 @@ export const getOrderConfirmationTemplate = (order, isPaid) => {
           <div class="item-name">${item.name}</div>
           ${metaHtml ? `<div class="item-meta">${metaHtml}</div>` : ""}
         </td>
-        <td width="20%" class="item-price">₹${item.price * item.qty}</td>
+         <td width="20%" class="item-price">Br${item.price * item.qty}</td>
       </tr>
     `;
     })
@@ -207,7 +207,7 @@ export const getOrderConfirmationTemplate = (order, isPaid) => {
         ${itemsHtml}
         <tr class="total-row">
           <td colspan="2" style="text-align: left;">TOTAL</td>
-          <td style="text-align: right; color: ${BRAND_RED};">₹${
+           <td style="text-align: right; color: ${BRAND_RED};">Br${
     order.totalPrice
   }</td>
         </tr>
@@ -260,7 +260,7 @@ export const getAdminOrderAlertTemplate = (order) => {
     
     <div class="card" style="border-left: 4px solid #ef4444; margin-top: 20px;">
       <p><strong>Customer:</strong> ${order.user.name}</p>
-      <p><strong>Amount:</strong> ₹${order.totalPrice}</p>
+       <p><strong>Amount:</strong> Br${order.totalPrice}</p>
       <p><strong>Payment:</strong> ${order.paymentMethod}</p>
     </div>
 
@@ -309,7 +309,7 @@ export const getRestaurantOrderAlertTemplate = (order, restaurantName) => {
     <div class="card" style="border-left: 4px solid ${BRAND_RED};">
       <div style="display:flex; justify-content:space-between;">
         <div><strong>Customer</strong><br>${order.user.name}</div>
-        <div style="text-align:right;"><strong>Total</strong><br>₹${order.totalPrice}</div>
+         <div style="text-align:right;"><strong>Total</strong><br>Br${order.totalPrice}</div>
       </div>
     </div>
 
@@ -348,7 +348,7 @@ export const getDeliveryRequestTemplate = (order, partner) => {
         .toString()
         .slice(-6)
         .toUpperCase()}</p>
-      <p><strong>Payment:</strong> ${order.paymentMethod} (₹${
+      	<p><strong>Payment:</strong> ${order.paymentMethod} (Br${
     order.totalPrice
   })</p>
       <hr style="border: 0; border-top: 1px dashed #e5e7eb; margin: 10px 0;">

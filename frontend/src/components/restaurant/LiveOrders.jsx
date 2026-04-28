@@ -122,7 +122,7 @@ const LiveOrders = ({
                     onClick={() => handleStatusUpdate(order._id, "Preparing")}
                     className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
                   >
-                    <CookingPot size={18} /> Start Preparing
+                    <CookingPot size={18} /> {t("live_orders_start_preparing")}
                   </button>
                 )}
 
@@ -132,7 +132,7 @@ const LiveOrders = ({
                     onClick={() => handleStatusUpdate(order._id, "Ready")}
                     className="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all"
                   >
-                    <Check size={18} /> Mark Food Ready
+                    <Check size={18} /> {t("live_orders_mark_ready")}
                   </button>
                 )}
 
@@ -148,7 +148,7 @@ const LiveOrders = ({
                         })
                       }
                     >
-                      <option value="">Select Delivery Partner</option>
+                      <option value="">{t("live_orders_select_deliver_partner")}</option>
                       {deliveryPartners.map((p) => (
                         <option key={p._id} value={p._id}>
                           {p.name}
@@ -157,7 +157,7 @@ const LiveOrders = ({
                     </select>
                     <button
                       onClick={() => handleAssignPartner(order._id)}
-                      className="bg-primary hover:bg-red-600 text-white px-4 rounded-xl font-bold text-xs transition-all"
+                      className="bg-primary hover:bg-[#fe5000] text-white px-4 rounded-xl font-bold text-xs transition-all"
                     >
                       Assign
                     </button>

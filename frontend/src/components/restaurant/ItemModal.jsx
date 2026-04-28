@@ -170,8 +170,8 @@ const ItemModal = ({
                   setNewItem({ ...newItem, isVeg: e.target.value })
                 }
               >
-                <option value="true">🟢 Pure Veg</option>
-                <option value="false">🔴 Non-Veg</option>
+                <option value="true">🟢 🟢 {t("veg_only")}</option>
+                <option value="false">🔴 🔴 {t("non_veg")}</option>
               </select>
             </div>
           </div>

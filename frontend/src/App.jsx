@@ -1,4 +1,5 @@
 import React, { useEffect, useState, Suspense, lazy } from "react";
+import { useTranslation } from "react-i18next";
 import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-hot-toast";
@@ -58,6 +59,7 @@ const ScrollToTop = () => {
 function App() {
   const { userInfo } = useSelector((state) => state.user);
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   // 🔒 BIOMETRIC LOCK STATE (Industry Standard)
   const [isLocked, setIsLocked] = useState(false);
@@ -106,11 +108,11 @@ function App() {
         socket.on("orderUpdated", (order) => {
           import("./components/notificationHelper").then(({ sendNotification }) => {
             sendNotification(`SwadKart: Order Update! 🛵`, {
-              body: `Your Order #${order._id.slice(-6).toUpperCase()} is now "${order.orderStatus}".`,
+              body: `${t("app_order_update_body", { id: order._id.slice(-6).toUpperCase() })}`,
             });
           });
           const audio = new Audio("/notification.mp3");
-          audio.play().catch(() => console.log("Audio alert blocked"));
+          audio.play().catch(() => console.log(t("app_audio_blocked")));
         });
       });
     }
@@ -121,7 +123,7 @@ function App() {
         socket.disconnect();
       }
     };
-  }, [userInfo]);
+  }, [userInfo, t]);
 
   // 🔓 HANDLER: Unlock App (with retry counter)
   const handleUnlock = async () => {
@@ -132,18 +134,18 @@ function App() {
       if (success) {
         setIsLocked(false);
         setUnlockAttempts(0);
-        toast.success("Welcome back! 🔓", { duration: 2000 }); // ⚡ Faster dismiss
+        toast.success(t("app_unlocked_welcome"), { duration: 2000 }); // ⚡ Faster dismiss
       }
     } catch {
       const newAttempts = unlockAttempts + 1;
       setUnlockAttempts(newAttempts);
 
       if (newAttempts >= MAX_ATTEMPTS) {
-        toast.error("Too many failed attempts. Please login with password.");
+        toast.error(t("app_max_attempts"));
         handleEmergencyLogout();
       } else {
         toast.error(
-          `Biometric Failed. ${MAX_ATTEMPTS - newAttempts} attempts left.`,
+          t("app_biometric_failed", { attempts: MAX_ATTEMPTS - newAttempts }),
         );
       }
     }
@@ -155,7 +157,7 @@ function App() {
     dispatch(logout());
     setIsLocked(false);
     setUnlockAttempts(0);
-    toast("Logged out via Secure Lock", { icon: "🛡️" });
+    toast(t("app_emergency_logout"), { icon: "🛡️" });
   };
 
   // 🚀 MAIN APP RENDER & LOCK SCREEN HANDLER
@@ -179,7 +181,7 @@ function App() {
           {/* 💎 Glass Card */}
           <div className="z-10 relative bg-white/5 backdrop-blur-md border border-white/10 p-10 rounded-3xl shadow-2xl flex flex-col items-center gap-6 animate-fade-in-up max-w-sm w-full mx-4">
             {/* Logo/Icon */}
-            <div className="p-4 bg-primary/20 rounded-full ring-1 ring-primary/50 shadow-[0_0_30px_rgba(239,68,68,0.3)] mb-2">
+            <div className="p-4 bg-primary/20 rounded-full ring-1 ring-primary/50 shadow-[0_0_30px_rgba(44,163,203,0.3)] mb-2">
               <Lock size={32} className="text-primary" />
             </div>
 
@@ -188,7 +190,7 @@ function App() {
                 Swad<span className="text-primary">Kart</span>
               </h1>
               <p className="text-gray-400 text-xs uppercase tracking-[0.2em] font-medium">
-                Security Active
+                {t("app_security_active")}
               </p>
             </div>
 
@@ -205,12 +207,12 @@ function App() {
                 <div className="w-24 h-24 rounded-full bg-black/50 border border-primary/30 flex items-center justify-center relative z-10 group-active:scale-95 transition-transform duration-200">
                   <Fingerprint
                     size={48}
-                    className="text-primary drop-shadow-[0_0_10px_rgba(239,68,68,0.8)]"
+                    className="text-primary drop-shadow-[0_0_10px_rgba(44,163,203,0.3)]"
                   />
                 </div>
               </div>
               <span className="text-xs font-bold uppercase tracking-widest text-gray-300 group-hover:text-white transition-colors">
-                Tap to Authenticate
+                {t("app_tap_authenticate")}
               </span>
             </button>
           </div>
@@ -220,7 +222,7 @@ function App() {
             onClick={handleEmergencyLogout}
             className="absolute bottom-10 z-20 text-gray-500 hover:text-white text-xs uppercase font-bold tracking-widest flex items-center gap-2 transition-all hover:bg-white/5 px-4 py-2 rounded-full"
           >
-            <LogOut size={14} /> Use Password Instead
+            <LogOut size={14} /> {t("app_use_password")}
           </button>
         </div>
       ) : (

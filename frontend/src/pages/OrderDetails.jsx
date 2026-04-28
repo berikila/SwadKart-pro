@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import {
   ShoppingBag,
   MapPin,
@@ -30,18 +31,19 @@ import { toast } from "react-hot-toast";
 
 const OrderDetails = () => {
   const { id } = useParams();
+  const { t } = useTranslation();
   const { userInfo } = useSelector((state) => state.user);
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showReviewModal, setShowReviewModal] = useState(false);
 
   const statusSteps = [
-    "Placed",
-    "Preparing",
-    "Ready",
-    "Out for Delivery",
-    "Delivered",
-  ];
+     t("order_details_placed"),
+     t("order_details_preparing"),
+     t("order_details_ready"),
+     t("order_details_out_for_delivery"),
+     t("order_details_delivered"),
+   ];
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -53,10 +55,10 @@ const OrderDetails = () => {
         if (res.ok) {
           setOrder(data);
         } else {
-          toast.error(data.message || "Order not found");
-        }
-      } catch (err) {
-        toast.error("Network radar interference");
+          toast.error(data.message || t("order_details_not_found"));
+         }
+       } catch (err) {
+        toast.error(t("order_details_network_error"));
       } finally {
         setLoading(false);
       }
@@ -72,9 +74,9 @@ const OrderDetails = () => {
         socket.on("orderUpdated", (updatedOrder) => {
           if (updatedOrder._id === id) {
             setOrder(updatedOrder);
-            toast.success(`Protocol Update: ${updatedOrder.orderStatus}`, {
+            toast.success(t("order_details_update", { status: updatedOrder.orderStatus }), {
               icon: "🛵",
-            });
+             });
           }
         });
       });
@@ -93,24 +95,24 @@ const OrderDetails = () => {
       <div className="min-h-screen bg-black flex flex-col justify-center items-center gap-4">
         <Loader2 className="animate-spin text-primary" size={40} />
         <p className="text-gray-600 font-black uppercase text-[10px] tracking-[0.5em]">
-          Synchronizing Order Matrix...
-        </p>
+          {t("order_details_loading")}
+         </p>
       </div>
     );
 
   if (!order)
     return (
       <div className="min-h-screen bg-black text-white flex flex-col justify-center items-center gap-6">
-        <XCircle size={64} className="text-red-500 opacity-20" />
-        <h2 className="text-2xl font-black uppercase italic">
-          Order Signature Lost
-        </h2>
-        <Link
+        <XCircle size={64} className="text-[#fe5000] opacity-20" />
+         <h2 className="text-2xl font-black uppercase italic">
+          {t("order_details_order_signature_lost")}
+         </h2>
+         <Link
           to="/myorders"
           className="bg-white text-black px-8 py-3 rounded-2xl font-black text-xs uppercase tracking-widest"
-        >
-          Return to Base
-        </Link>
+         >
+          {t("order_details_return_to_base")}
+         </Link>
       </div>
     );
 
@@ -125,10 +127,10 @@ const OrderDetails = () => {
             size={16}
             className="group-hover:-translate-x-1 transition-transform"
           />{" "}
-          Back to Intelligence
-        </Link>
+           {t("order_details_back_to")}
+          </Link>
 
-        {/* 🏆 Header Section */}
+         {/* 🏆 Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
           <div className="space-y-2">
             <div className="flex items-center gap-3">
@@ -137,21 +139,21 @@ const OrderDetails = () => {
               </span>
               {order.isPaid && (
                 <span className="bg-green-500/10 text-green-400 border border-green-500/20 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5">
-                  <CheckCircle size={10} /> Payment Authorized
+                  <CheckCircle size={10} /> {t("order_details_payment_authorized")}
                 </span>
               )}
             </div>
             <h1 className="text-4xl md:text-6xl font-black italic tracking-tighter uppercase leading-none">
-              Track <span className="text-primary">Mission</span>
-            </h1>
-            <p className="flex items-center gap-2 text-gray-500 text-[10px] font-black uppercase tracking-[0.3em] pt-1">
-              <Calendar size={14} className="text-primary" /> Deployed on{" "}
-              {new Date(order.createdAt).toLocaleString("en-IN")}
+              {t("order_details_track")} <span className="text-primary">{t("order_details_mission")}</span>
+          </h1>
+             <p className="flex items-center gap-2 text-gray-500 text-[10px] font-black uppercase tracking-[0.3em] pt-1">
+               <Calendar size={14} className="text-primary" /> {t("order_details_deployed_on")}{" "}
+              {new Date(order.createdAt).toLocaleString("en-ET")}
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
-              Protocol Status
+              {t("order_details_protocol_status")}
             </span>
             <div className="bg-gray-900 border border-gray-800 px-8 py-3 rounded-2xl text-lg font-black italic text-white shadow-xl">
               {order.orderStatus}
@@ -188,11 +190,11 @@ const OrderDetails = () => {
         {order.orderStatus !== "Delivered" &&
           order.orderStatus !== "Cancelled" &&
           order.deliveryOTP && (
-            <div className="max-w-2xl mx-auto bg-gray-950 border-2 border-primary/30 p-10 rounded-[3rem] mb-16 text-center relative overflow-hidden group shadow-[0_0_50px_rgba(225,29,72,0.15)] animate-in zoom-in duration-500">
+            <div className="max-w-2xl mx-auto bg-gray-950 border-2 border-primary/30 p-10 rounded-[3rem] mb-16 text-center relative overflow-hidden group shadow-[0_0_50px_rgba(44,163,203,0.15)] animate-in zoom-in duration-500">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
               <Lock size={32} className="mx-auto text-primary mb-4" />
               <h3 className="text-white font-black uppercase italic tracking-widest text-xl mb-2">
-                Secure Handshake OTP
+                {t("order_details_secure_handshake_otp")}
               </h3>
               <p className="text-gray-500 font-bold uppercase tracking-[0.2em] text-[9px] mb-8">
                 Share this with the logistics pilot only at the time of delivery
@@ -285,17 +287,17 @@ const OrderDetails = () => {
               </h2>
               <div className="space-y-5">
                 <div className="flex justify-between text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
-                  <span>Manifest Value</span>
-                  <span className="text-white">₹{order.itemsPrice}</span>
+                  <span>{t("order_details_manifest_value")}</span>
+                  <span className="text-white">Br{order.itemsPrice}</span>
                 </div>
                 <div className="flex justify-between text-[10px] font-black uppercase tracking-[0.2em] text-gray-500">
-                  <span>Logistics Fee</span>
-                  <span className="text-white">₹{order.shippingPrice}</span>
+                  <span>{t("order_details_logistics_fee")}</span>
+                  <span className="text-white">Br{order.shippingPrice}</span>
                 </div>
                 {order.couponDiscount > 0 && (
                   <div className="flex justify-between text-[10px] font-black uppercase tracking-[0.2em] text-green-500">
-                    <span>Coupon Credits</span>
-                    <span>- ₹{order.couponDiscount}</span>
+                    <span>{t("order_details_coupon_credits")}</span>
+                    <span>- Br{order.couponDiscount}</span>
                   </div>
                 )}
                 <div className="h-[1px] bg-gray-900 my-2"></div>
@@ -304,7 +306,7 @@ const OrderDetails = () => {
                     Total Settled
                   </span>
                   <span className="text-4xl font-black italic text-white tracking-tighter">
-                    ₹{order.totalPrice}
+                    Br{order.totalPrice}
                   </span>
                 </div>
               </div>

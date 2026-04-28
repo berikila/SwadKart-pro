@@ -34,7 +34,7 @@ export const createRazorpayOrder = async (req, res) => {
 
     const options = {
       amount: Math.round(Number(amount) * 100), // Convert to Paisa
-      currency: "INR",
+      currency: "ETB",
       receipt: `swad_rcpt_${Date.now()}`,
     };
 

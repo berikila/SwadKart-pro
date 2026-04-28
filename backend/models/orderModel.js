@@ -51,7 +51,7 @@ const orderSchema = mongoose.Schema(
       address: { type: String, required: true },
       city: { type: String, required: true },
       postalCode: { type: String, required: true },
-      country: { type: String, required: true, default: "India" },
+      country: { type: String, required: true, default: "Ethiopia" },
       state: { type: String, required: true },
       phone: { type: String, required: true },
       // ✅ NEW: For Heatmap + LiveTracking

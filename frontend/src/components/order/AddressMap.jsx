@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from "react";
 import { Search, Loader2, Navigation, MapPin, Target } from "lucide-react";
 import {
@@ -25,6 +26,7 @@ L.Marker.prototype.options.icon = DefaultIcon;
 
 function ChangeView({ center }) {
   const map = useMap();
+  const { t } = useTranslation();
   React.useEffect(() => {
     map.setView(center, 16);
   }, [center, map]);
@@ -64,7 +66,7 @@ const AddressMap = ({
         </div>
         <input
           type="text"
-          placeholder="Search area (e.g. Mansarovar, Jaipur)"
+          placeholder={t("address_map_search_area__e_g__bole__addis_ababa" )}
           className="w-full bg-black/50 text-white pl-12 pr-28 py-4 rounded-xl border border-gray-800 focus:border-primary outline-none transition-all shadow-lg text-[11px] font-bold uppercase tracking-tight placeholder:text-gray-700"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}

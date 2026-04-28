@@ -8,7 +8,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { TrendingUp, IndianRupee, Loader2 } from "lucide-react";
+import { TrendingUp, DollarSign, Loader2 } from "lucide-react";
 import { BASE_URL } from "../../config";
 
 const RestaurantAnalytics = ({ token }) => {
@@ -81,7 +81,7 @@ const RestaurantAnalytics = ({ token }) => {
       <div className="h-[300px] w-full">
         {data.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-gray-500">
-            <IndianRupee size={48} className="mb-4 opacity-20" />
+            <DollarSign size={48} className="mb-4 opacity-20" />
             <p className="text-xs uppercase tracking-widest font-bold opacity-50">
               No Sales Data Recorded Yet
             </p>
@@ -113,7 +113,7 @@ const RestaurantAnalytics = ({ token }) => {
                 fontSize={10}
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(val) => `₹${val}`} // ✅ Adds Currency Symbol
+                tickFormatter={(val) => `Br${val}`} // ✅ Adds Currency Symbol
               />
               <Tooltip
                 contentStyle={{
@@ -126,7 +126,7 @@ const RestaurantAnalytics = ({ token }) => {
                   boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.5)",
                 }}
                 itemStyle={{ color: "#ef4444" }}
-                formatter={(value) => [`₹${value}`, "Revenue"]}
+                formatter={(value) => [`Br${value}`, "Revenue"]}
                 cursor={{ stroke: "#374151", strokeWidth: 1 }}
               />
               <Area

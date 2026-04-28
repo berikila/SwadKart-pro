@@ -16,7 +16,7 @@ const StatsCards = ({ stats }) => {
     },
     {
       label: "Total Revenue",
-      value: `₹${(data.revenue || 0).toLocaleString("en-IN")}`, // Formats 1000 to 1,000
+      value: `Br${(data.revenue || 0).toLocaleString("en-ET")}`, // Formats 1000 to 1,000
       icon: TrendingUp,
       color: "text-green-400",
       bg: "bg-green-400/10",

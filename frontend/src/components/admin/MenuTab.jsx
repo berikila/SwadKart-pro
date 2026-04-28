@@ -5,8 +5,10 @@ import { BASE_URL } from "../../config";
 import MenuHeader from "./MenuHeader";
 import MenuItemCard from "./MenuItemCard";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
+import { useTranslation } from "react-i18next";
 
 const MenuTab = ({ restaurants, userInfo }) => {
+  const { t } = useTranslation();
   const [selectedRestaurant, setSelectedRestaurant] = useState("");
   const [menuItems, setMenuItems] = useState([]);
   const [showItemModal, setShowItemModal] = useState(false);
@@ -50,7 +52,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
       const data = await res.json();
       setMenuItems(Array.isArray(data) ? data : []);
     } catch (e) {
-      toast.error("Sync error");
+      toast.error(t("admin_menu_sync_error"));
     }
   };
 
@@ -66,19 +68,19 @@ const MenuTab = ({ restaurants, userInfo }) => {
     );
     if (res.ok) {
       fetchMenu();
-      toast.success("Status Toggled");
+      toast.success(t("admin_menu_status_toggled"));
     }
   };
 
   const handleDeleteItem = async (id) => {
-    if (!window.confirm("Destroy this menu item?")) return;
+    if (!window.confirm(t("admin_menu_destroy_confirm"))) return;
     const res = await fetch(
       `${BASE_URL}/api/v1/products/${id}`,
       getFetchOptions("DELETE"),
     );
     if (res.ok) {
       fetchMenu();
-      toast.success("Item Deleted");
+      toast.success(t("admin_menu_items_deleted"));
     }
   };
 
@@ -110,11 +112,10 @@ const MenuTab = ({ restaurants, userInfo }) => {
     if (res.ok) {
       setShowItemModal(false);
       fetchMenu();
-      toast.success("Menu Synchronized! 🍔");
-    } else {
-      const err = await res.json();
-      // Error message example: "No Restaurant found for this owner"
-      toast.error(err.message || "Operation Failed");
+      toast.success(t("admin_menu_menu_synchronized"));
+     } else {
+       const err = await res.json();
+       toast.error(err.message || t("admin_menu_operation_failed"));
     }
   };
 
@@ -140,7 +141,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
         setSelectedRestaurant={setSelectedRestaurant}
         openAddItemModal={() => {
           if (!selectedRestaurant)
-            return toast.error("Select a merchant first!");
+            return toast.error(t("admin_menu_select_merchant_first"));
           setIsEditingItem(false);
           setNewItem({
             name: "",
@@ -179,14 +180,14 @@ const MenuTab = ({ restaurants, userInfo }) => {
           ))}
           {menuItems.length === 0 && (
             <div className="col-span-full text-center py-20 text-gray-500 font-bold uppercase tracking-widest bg-gray-900/20 rounded-3xl">
-              No items found for this merchant
+               {t("admin_menu_no_items_found")}
             </div>
           )}
         </div>
       ) : (
-        <div className="text-center py-32 bg-gray-950 rounded-[4rem] border-2 border-dashed border-gray-900 mt-10">
-          <p className="text-gray-700 font-black uppercase italic tracking-[0.4em]">
-            Initialize merchant to view inventory
+         <div className="text-center py-32 bg-gray-950 rounded-[4rem] border-2 border-dashed border-gray-900 mt-10">
+           <p className="text-gray-700 font-black uppercase italic tracking-[0.4em]">
+            {t("admin_menu_init_merchant")}
           </p>
         </div>
       )}
@@ -201,14 +202,13 @@ const MenuTab = ({ restaurants, userInfo }) => {
             >
               <X size={20} />
             </button>
-            <h2 className="text-2xl md:text-3xl font-black italic uppercase text-white mb-8 border-l-8 border-primary pl-6 leading-none">
-              {isEditingItem ? "Modify" : "Deploy"}{" "}
-              <span className="text-primary">Dish</span>
+             <h2 className="text-2xl md:text-3xl font-black italic uppercase text-white mb-8 border-l-8 border-primary pl-6 leading-none">
+              {isEditingItem ? t("admin_menu_modify_dish") : t("admin_menu_deploy_dish")}{t("admin_menu_dish_suffix")}
             </h2>
             <form onSubmit={handleSubmitItem} className="space-y-6">
               <input
                 type="text"
-                placeholder="Dish Name"
+                placeholder={t("admin_menu_dish_name_placeholder")}
                 className="w-full bg-black border border-gray-800 p-4 rounded-2xl text-white font-bold outline-none focus:border-primary transition-all"
                 value={newItem.name}
                 onChange={(e) =>
@@ -219,7 +219,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
               <div className="flex flex-col md:flex-row gap-4">
                 <input
                   type="number"
-                  placeholder="Base Price"
+                  placeholder={t("admin_menu_base_price_placeholder")}
                   className="flex-1 bg-black border border-gray-800 p-4 rounded-2xl text-white font-bold outline-none focus:border-primary transition-all"
                   value={newItem.price}
                   onChange={(e) =>
@@ -234,13 +234,13 @@ const MenuTab = ({ restaurants, userInfo }) => {
                     setNewItem({ ...newItem, isVeg: e.target.value })
                   }
                 >
-                  <option value="true">Veg Protocol</option>
-                  <option value="false">Non-Veg</option>
+                  <option value="true">{t("product_veg_label")}</option>
+                   <option value="false">{t("product_nonveg_label")}</option>
                 </select>
               </div>
               <input
                 type="text"
-                placeholder="Category (e.g. Burgers)"
+                placeholder={t("admin_menu_category_placeholder")}
                 className="w-full bg-black border border-gray-800 p-4 rounded-2xl text-white font-bold outline-none focus:border-primary transition-all"
                 value={newItem.category}
                 onChange={(e) =>
@@ -249,7 +249,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
                 required
               />
               <textarea
-                placeholder="Description..."
+                placeholder={t("admin_menu_description_placeholder")}
                 className="w-full bg-black border border-gray-800 p-4 rounded-2xl text-white font-medium outline-none focus:border-primary h-24 transition-all"
                 value={newItem.description}
                 onChange={(e) =>
@@ -259,7 +259,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
               />
               <input
                 type="text"
-                placeholder="Asset URL (Image)"
+                placeholder={t("admin_menu_asset_url_placeholder")}
                 className="w-full bg-black border border-gray-800 p-4 rounded-2xl text-white outline-none focus:border-primary transition-all"
                 value={newItem.image}
                 onChange={(e) =>
@@ -270,36 +270,36 @@ const MenuTab = ({ restaurants, userInfo }) => {
               {/* VARIANTS */}
               <div className="bg-black/50 p-6 rounded-3xl border border-gray-900 space-y-4">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-2">
-                    <Layers size={14} /> Variants (Sizes)
-                  </h3>
-                  <button
+                   <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-2">
+                     <Layers size={14} /> {t("admin_menu_variants_label")}
+                   </h3>
+                   <button
                     type="button"
                     onClick={addVariant}
                     className="text-primary font-black text-[10px] uppercase flex items-center gap-1 hover:underline transition-all"
-                  >
-                    <Plus size={14} /> Add Variant
-                  </button>
-                </div>
-                {newItem.variants.map((v, i) => (
-                  <div
+                   >
+                     <Plus size={14} /> {t("admin_menu_add_variant")}
+                   </button>
+                 </div>
+                 {newItem.variants.map((v, i) => (
+                   <div
                     key={i}
                     className="flex gap-2 animate-in slide-in-from-right-2 duration-300"
-                  >
-                    <input
+                   >
+                     <input
                       type="text"
-                      placeholder="Name (e.g. Small)"
+                      placeholder={t("admin_menu_variant_name_placeholder")}
                       className="flex-1 bg-gray-900 border border-gray-800 p-3 rounded-xl text-xs text-white outline-none focus:border-primary"
                       value={v.name}
                       onChange={(e) => {
                         let x = [...newItem.variants];
                         x[i].name = e.target.value;
                         setNewItem({ ...newItem, variants: x });
-                      }}
-                    />
-                    <input
+                       }}
+                     />
+                     <input
                       type="number"
-                      placeholder="Price"
+                      placeholder={t("admin_menu_addon_price_placeholder")}
                       className="w-24 bg-gray-900 border border-gray-800 p-3 rounded-xl text-xs text-white outline-none focus:border-primary"
                       value={v.price}
                       onChange={(e) => {
@@ -318,7 +318,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
                           ),
                         })
                       }
-                      className="text-red-500 p-2 hover:bg-red-500/10 rounded-lg transition-all"
+                      className="text-[#fe5000] p-2 hover:bg-red-500/10 rounded-lg transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -329,36 +329,36 @@ const MenuTab = ({ restaurants, userInfo }) => {
               {/* ADDONS */}
               <div className="bg-black/50 p-6 rounded-3xl border border-gray-900 space-y-4">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-2">
-                    <Tag size={14} /> Add-ons (Extras)
-                  </h3>
-                  <button
+                    <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-widest flex items-center gap-2">
+                      <Tag size={14} /> {t("admin_menu_addons_label")}
+                    </h3>
+                    <button
                     type="button"
                     onClick={addAddon}
                     className="text-primary font-black text-[10px] uppercase flex items-center gap-1 hover:underline transition-all"
-                  >
-                    <Plus size={14} /> Add Addon
-                  </button>
-                </div>
-                {newItem.addons.map((v, i) => (
-                  <div
+                    >
+                      <Plus size={14} /> {t("admin_menu_add_addon")}
+                    </button>
+                  </div>
+                  {newItem.addons.map((v, i) => (
+                    <div
                     key={i}
                     className="flex gap-2 animate-in slide-in-from-right-2 duration-300"
-                  >
-                    <input
+                    >
+                      <input
                       type="text"
-                      placeholder="Name (e.g. Cheese)"
+                      placeholder={t("admin_menu_addon_name_placeholder")}
                       className="flex-1 bg-gray-900 border border-gray-800 p-3 rounded-xl text-xs text-white outline-none focus:border-primary"
                       value={v.name}
                       onChange={(e) => {
                         let x = [...newItem.addons];
                         x[i].name = e.target.value;
                         setNewItem({ ...newItem, addons: x });
-                      }}
-                    />
-                    <input
+                        }}
+                      />
+                      <input
                       type="number"
-                      placeholder="Price"
+                      placeholder={t("admin_menu_addon_price_placeholder")}
                       className="w-24 bg-gray-900 border border-gray-800 p-3 rounded-xl text-xs text-white outline-none focus:border-primary"
                       value={v.price}
                       onChange={(e) => {
@@ -375,7 +375,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
                           addons: newItem.addons.filter((_, idx) => idx !== i),
                         })
                       }
-                      className="text-red-500 p-2 hover:bg-red-500/10 rounded-lg transition-all"
+                      className="text-[#fe5000] p-2 hover:bg-red-500/10 rounded-lg transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -383,11 +383,11 @@ const MenuTab = ({ restaurants, userInfo }) => {
                 ))}
               </div>
 
-              <button
+                <button
                 type="submit"
                 className="w-full bg-primary text-white font-black py-5 rounded-[1.5rem] uppercase text-xs tracking-[0.3em] shadow-2xl shadow-primary/30 active:scale-95 transition-all"
-              >
-                Commit to Inventory
+               >
+                {t("admin_menu_commit_inventory")}
               </button>
             </form>
           </div>

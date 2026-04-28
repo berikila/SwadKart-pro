@@ -31,8 +31,11 @@ const initialState = {
     : [],
 
   shippingAddress: localStorage.getItem("shippingAddress")
-    ? JSON.parse(localStorage.getItem("shippingAddress"))
-    : {},
+     ? JSON.parse(localStorage.getItem("shippingAddress"))
+     : {
+         country: "Ethiopia",
+         state: "Addis Ababa",
+        },
 
   paymentMethod: localStorage.getItem("paymentMethod")
     ? JSON.parse(localStorage.getItem("paymentMethod"))

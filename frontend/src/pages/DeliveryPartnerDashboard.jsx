@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
 import { io } from "socket.io-client";
 import {
@@ -24,6 +25,7 @@ const socket = io(BASE_URL);
 const DeliveryPartnerDashboard = () => {
   const { userInfo } = useSelector((state) => state.user);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // --- States ---
   const [activeTab, setActiveTab] = useState("tasks");
@@ -49,7 +51,7 @@ const DeliveryPartnerDashboard = () => {
         setTasks(sortedTasks);
       }
     } catch (error) {
-      toast.error("Radar Sync Failed: Could not load tasks");
+      toast.error(t("delivery_radar_sync_failed"));
     } finally {
       setLoading(false);
     }
@@ -63,7 +65,7 @@ const DeliveryPartnerDashboard = () => {
     socket.emit("joinOrder", userInfo._id);
 
     socket.on("orderAssigned", () => {
-      toast.success("🚀 NEW MISSION ASSIGNED!", {
+      toast.success(t("delivery_new_mission_assigned"), {
         duration: 5000,
         icon: "🛵",
         style: {
@@ -98,22 +100,22 @@ const DeliveryPartnerDashboard = () => {
 
       if (res.ok) {
         toast.success(
-          `Mission ${action === "accept" ? "Locked In" : "Declined"}`
-        );
+           `${t("delivery_mission")} ${action === "accept" ? t("delivery_locked_in") : t("delivery_declined")}`
+         );
         fetchMyDeliveries();
       } else {
         const error = await res.json();
-        toast.error(error.message || "Action Failed");
+        toast.error(t("delivery_action_failed"));
       }
     } catch (error) {
-      toast.error("Transmission Error");
+      toast.error(t("delivery_transmission_error"));
     }
   };
 
   const markAsDelivered = async (id) => {
     const otp = otpInputs[id];
     if (!otp || otp.toString().length !== 4)
-      return toast.error("Enter valid 4-digit OTP");
+      return toast.error(t("delivery_valid_otp_required"));
 
     try {
       const res = await fetch(`${BASE_URL}/api/v1/orders/${id}/deliver`, {
@@ -128,14 +130,14 @@ const DeliveryPartnerDashboard = () => {
       const data = await res.json();
 
       if (res.ok) {
-        toast.success("Target Reached: Order Delivered! 🏁");
+        toast.success(t("delivery_target_reached"));
         setOtpInputs((prev) => ({ ...prev, [id]: "" }));
         fetchMyDeliveries();
       } else {
-        toast.error(data.message || "OTP Invalid");
+        toast.error(data.message || t("delivery_otp_invalid"));
       }
     } catch (error) {
-      toast.error("Handshake Failed");
+      toast.error(t("delivery_handshake_failed"));
     }
   };
 
@@ -143,59 +145,59 @@ const DeliveryPartnerDashboard = () => {
     return (
       <div className="min-h-screen bg-black flex flex-col items-center justify-center gap-4">
         <Loader2 className="animate-spin text-blue-500" size={48} />
-        <p className="text-gray-500 font-extrabold uppercase text-[10px] tracking-[0.5em] animate-pulse">
-          Initializing Flight Systems...
-        </p>
+         <p className="text-gray-500 font-extrabold uppercase text-[10px] tracking-[0.5em] animate-pulse">
+          {t("delivery_initiating_flight_systems")}
+         </p>
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-black pt-24 pb-20 px-4 text-white font-sans">
-      <div className="max-w-4xl mx-auto">
-        {/* --- Header Section --- */}
-        <header className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
-          <div className="flex items-center gap-5">
-            <div className="relative group">
-              <div className="absolute inset-0 bg-blue-600 blur-2xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
-              <div className="relative p-5 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl transition-transform hover:scale-105">
-                <Truck size={36} className="text-blue-500" />
-              </div>
-            </div>
-            <div>
-              <h1 className="text-5xl font-extrabold uppercase italic tracking-tighter leading-none">
-                Pilot <span className="text-blue-500">Ops</span>
-              </h1>
-              <p className="text-[10px] text-gray-500 font-bold tracking-[0.4em] uppercase mt-3 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
-                Active Duty: {userInfo?.name}
-              </p>
-            </div>
-          </div>
+     <div className="min-h-screen bg-black pt-24 pb-20 px-4 text-white font-sans">
+       <div className="max-w-4xl mx-auto">
+         {/* --- Header Section --- */}
+         <header className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
+           <div className="flex items-center gap-5">
+             <div className="relative group">
+               <div className="absolute inset-0 bg-blue-600 blur-2xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+               <div className="relative p-5 bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl transition-transform hover:scale-105">
+                 <Truck size={36} className="text-blue-500" />
+               </div>
+             </div>
+             <div>
+               <h1 className="text-5xl font-extrabold uppercase italic tracking-tighter leading-none">
+                {t("delivery_pilot_ops")} <span className="text-blue-500">{t("delivery_ops")}</span>
+               </h1>
+               <p className="text-[10px] text-gray-500 font-bold tracking-[0.4em] uppercase mt-3 flex items-center gap-2">
+                 <span className="h-2 w-2 rounded-full bg-blue-500 animate-pulse"></span>
+                {t("delivery_active_duty")}: {userInfo?.name}
+               </p>
+             </div>
+           </div>
 
-          <div className="flex items-center gap-3 bg-gray-900 border border-gray-800 px-6 py-3 rounded-xl shadow-lg">
-            <Signal size={14} className="text-green-500 animate-pulse" />
-            <span className="text-[11px] font-extrabold text-white uppercase tracking-widest">
-              System Online
-            </span>
-          </div>
-        </header>
+           <div className="flex items-center gap-3 bg-gray-900 border border-gray-800 px-6 py-3 rounded-xl shadow-lg">
+             <Signal size={14} className="text-green-500 animate-pulse" />
+             <span className="text-[11px] font-extrabold text-white uppercase tracking-widest">
+              {t("delivery_system_online")}
+             </span>
+           </div>
+         </header>
 
         {/* --- Tab Navigation --- */}
         <div className="flex bg-gray-900/50 p-1.5 rounded-2xl mb-12 border border-gray-800 shadow-inner">
           {[
-            {
+         {
               id: "tasks",
-              label: "Missions",
+               label: t("delivery_missions"),
               icon: ListChecks,
-              activeBg: "bg-blue-600",
+             activeBg: "bg-blue-600",
             },
-            {
+           {
               id: "earnings",
-              label: "Earnings",
-              icon: DollarSign,
-              activeBg: "bg-green-600",
+              label: t("delivery_earnings_label"),
+             icon: DollarSign,
+             activeBg: "bg-green-600",
             },
-          ].map((tab) => (
+           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
@@ -215,12 +217,12 @@ const DeliveryPartnerDashboard = () => {
           {activeTab === "tasks" ? (
             <div className="space-y-10">
               <div className="flex items-center gap-4 px-2">
-                <h3 className="text-2xl font-extrabold uppercase italic tracking-tighter text-white">
-                  Current <span className="text-blue-500">Radar</span>
+                 <h3 className="text-2xl font-extrabold uppercase italic tracking-tighter text-white">
+                  {t("delivery_current")} <span className="text-blue-500">{t("delivery_radar")}</span>
                 </h3>
                 <div className="h-[1px] flex-1 bg-gray-800"></div>
                 <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest bg-gray-900 px-3 py-1 rounded-lg border border-gray-800">
-                  {tasks.filter((t) => !t.isDelivered).length} Pending
+                    {tasks.filter((t) => !t.isDelivered).length} {t("delivery_pending_label")}
                 </span>
               </div>
 
@@ -229,9 +231,9 @@ const DeliveryPartnerDashboard = () => {
                   <div className="w-20 h-20 bg-gray-900 border border-gray-800 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl">
                     <Package size={32} className="text-gray-700" />
                   </div>
-                  <p className="text-gray-500 font-extrabold uppercase text-[10px] tracking-[0.4em] italic">
-                    Radar Clear: Standing by for orders...
-                  </p>
+                   <p className="text-gray-500 font-extrabold uppercase text-[10px] tracking-[0.4em] italic">
+                    {t("delivery_radar_clear")}
+                   </p>
                 </div>
               ) : (
                 <div className="grid gap-8">

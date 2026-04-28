@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
+import "./i18n"; // Import i18n configuration first
 import "./index.css";
 // Leaflet CSS is now imported only in components that use maps (e.g., OrderDetails)
 import { Provider } from "react-redux";
