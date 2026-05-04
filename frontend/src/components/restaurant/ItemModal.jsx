@@ -8,6 +8,7 @@ import {
   Loader2,
   Link as LinkIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
 import { BASE_URL } from "../../config";
 import { useSelector } from "react-redux";
@@ -21,6 +22,7 @@ const ItemModal = ({
   handleSubmitItem,
 }) => {
   const { userInfo } = useSelector((state) => state.user);
+  const { t } = useTranslation();
   const [uploading, setUploading] = useState(false);
   const [imageMode, setImageMode] = useState("url"); // 'url' or 'upload'
 
@@ -61,12 +63,12 @@ const ItemModal = ({
 
       if (res.ok) {
         setNewItem({ ...newItem, image: data.image });
-        toast.success("Image uploaded to cloud! ☁️");
+    toast.success(t("item_modal_image_upload_success"));
       } else {
-        toast.error(data.message || "Upload failed");
+        toast.error(data.message || t("item_modal_upload_failed"));
       }
     } catch (error) {
-      toast.error("Network error during upload");
+      toast.error(t("item_modal_upload_error"));
     } finally {
       setUploading(false);
     }
@@ -121,7 +123,7 @@ const ItemModal = ({
         </button>
 
         <h2 className="text-3xl font-black italic uppercase tracking-tighter text-white mb-8 border-l-4 border-primary pl-4">
-          {isEditing ? "Edit Menu Item" : "Add New Dish"}
+          {isEditing ? t("itemmodal_edit_item") : t("itemmodal_add_new_dish")}
         </h2>
 
         <form onSubmit={handleSubmitItem} className="space-y-6">
@@ -133,7 +135,7 @@ const ItemModal = ({
             <input
               type="text"
               className="w-full bg-black border border-gray-800 rounded-2xl p-4 text-sm text-white focus:border-primary outline-none transition-all uppercase font-bold placeholder-gray-700"
-              placeholder="e.g. Maharajas Burger"
+              placeholder={t("input_placeholder_burger_name")}
               value={newItem.name}
               onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
               required
@@ -184,7 +186,7 @@ const ItemModal = ({
             <input
               type="text"
               className="w-full bg-black border border-gray-800 rounded-2xl p-4 text-sm text-white focus:border-primary outline-none transition-all uppercase font-bold placeholder-gray-700"
-              placeholder="e.g. Starters, Main Course"
+              placeholder={t("input_placeholder_menu_category")}
               value={newItem.category}
               onChange={(e) =>
                 setNewItem({ ...newItem, category: e.target.value })
@@ -263,7 +265,7 @@ const ItemModal = ({
                       ) : (
                         <Upload size={16} />
                       )}
-                      {newItem.image ? "Change File" : "Click to Upload"}
+                      {newItem.image ? t("itemmodal_change_file") : t("itemmodal_click_to_upload")}
                     </div>
                   </div>
                 )}
@@ -412,9 +414,9 @@ const ItemModal = ({
             }`}
           >
             {uploading
-              ? "Uploading Image..."
+              ? t("itemmodal_uploading_image")
               : isEditing
-              ? "Save Changes"
+              ? t("itemmodal_save_changes")
               : "Create Item"}
           </button>
         </form>

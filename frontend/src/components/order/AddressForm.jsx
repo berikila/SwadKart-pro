@@ -9,6 +9,7 @@ import {
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const AddressForm = ({
   formData,
@@ -17,7 +18,9 @@ const AddressForm = ({
   addressType,
   setAddressType,
 }) => {
+  const { t } = useTranslation();
   const handleChange = (e) => {
+
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -28,7 +31,7 @@ const AddressForm = ({
       <div className="flex items-center gap-2 mb-2">
         <ShieldCheck size={14} className="text-primary" />
         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
-          Receiver Credentials
+          {t("addressform_receiver_credentials")}
         </span>
       </div>
 
@@ -40,7 +43,7 @@ const AddressForm = ({
         <input
           name="fullName"
           type="text"
-          placeholder="Full Name (Receiver)"
+          placeholder={t("addressform_full_name")}
           value={formData.fullName}
           required
           onChange={handleChange}
@@ -56,7 +59,7 @@ const AddressForm = ({
         <input
           name="phone"
           type="tel"
-          placeholder="10-digit Phone Number"
+          placeholder={t("addressform_phone_number")}
           value={formData.phone}
           required
           maxLength={10}
@@ -77,7 +80,7 @@ const AddressForm = ({
         </div>
         <textarea
           name="address"
-          placeholder="House No / Flat / Area / Landmark"
+          placeholder={t("addressform_detailed_address")}
           value={formData.address}
           required
           onChange={handleChange}
@@ -91,7 +94,7 @@ const AddressForm = ({
         <input
           name="city"
           type="text"
-          placeholder="City"
+          placeholder={t("addressform_city")}
           value={formData.city}
           required
           onChange={handleChange}
@@ -100,7 +103,7 @@ const AddressForm = ({
         <input
           name="state"
           type="text"
-          placeholder="State"
+          placeholder={t("addressform_state")}
           value={formData.state}
           required
           onChange={handleChange}
@@ -118,7 +121,7 @@ const AddressForm = ({
           type="text"
           inputMode="numeric"
           maxLength={6}
-          placeholder="Pincode"
+          placeholder={t("addressform_pincode")}
           value={formData.postalCode}
           required
           onChange={(e) =>
@@ -133,19 +136,19 @@ const AddressForm = ({
 
       {/* 🏠 Address Type Selection */}
       <div className="flex gap-3 pt-2">
-        {["Home", "Work"].map((type) => (
+          {[t("addressform_home"), t("addressform_work")].map((labelType) => (
           <button
-            key={type}
+            key={labelType}
             type="button"
-            onClick={() => setAddressType(type)}
+            onClick={() => setAddressType(labelType)}
             className={`flex-1 py-4 rounded-xl flex items-center justify-center gap-2 border font-black text-[10px] uppercase tracking-[0.2em] transition-all italic ${
-              addressType === type
+              addressType === labelType
                 ? "bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.1)] scale-[1.02]"
                 : "bg-black/20 text-gray-600 border-gray-800 hover:border-gray-600"
             }`}
           >
-            {type === "Home" ? <Home size={14} /> : <Briefcase size={14} />}
-            {type}
+            {labelType === "HOME_LABEL" ? <Home size={14} /> : <Briefcase size={14} />}
+            {labelType}
           </button>
         ))}
       </div>
@@ -156,7 +159,7 @@ const AddressForm = ({
         className="w-full bg-primary hover:bg-red-600 text-white font-black uppercase text-xs tracking-[0.2em] py-5 rounded-2xl shadow-lg shadow-primary/20 mt-8 flex justify-center items-center gap-3 transition-all active:scale-95 group overflow-hidden relative"
       >
         <span className="relative z-10 flex items-center gap-2">
-          Proceed to Payment{" "}
+          {t("addressform_proceed_to_payment")}{" "}
           <ArrowRight
             size={18}
             className="group-hover:translate-x-1 transition-transform"

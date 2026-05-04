@@ -126,7 +126,7 @@ const Payment = () => {
             <div className="pt-6">
               <button
                 type="submit"
-                className="w-full bg-primary hover:bg-[#fe5000] text-white font-bold uppercase text-xs tracking-[0.2em] py-4 rounded-xl shadow-lg shadow-primary/25 flex justify-center items-center gap-2 transition-all active:scale-[0.98] group"
+                className="w-full bg-primary hover:bg-[#ff4d00] text-white font-bold uppercase text-xs tracking-[0.2em] py-4 rounded-xl shadow-lg shadow-primary/25 flex justify-center items-center gap-2 transition-all active:scale-[0.98] group"
                >
                 {t("payment_next_review_order")}{" "}
                  <ArrowRight

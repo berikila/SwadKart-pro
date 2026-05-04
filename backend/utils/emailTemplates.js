@@ -1,8 +1,8 @@
 // =================================================================
-// 🎨 SWADKART PROFESSIONAL EMAIL TEMPLATES (MODERN UI 2025)
+// 🎨 MAEDUS PROFESSIONAL EMAIL TEMPLATES (MODERN UI 2025)
 // =================================================================
 
-const BRAND_RED = "#ff4757"; // The Swad Color
+const BRAND_RED = "#ff4757"; // The Maed Color
 const BRAND_DARK = "#1f2937"; // Dark text
 const BRAND_GRAY = "#9ca3af"; // Light text
 const BG_COLOR = "#f3f4f6"; // Modern Light Grey Background
@@ -76,7 +76,7 @@ const wrapEmail = (content, title = "Notification") => {
     <div class="wrapper">
       <div class="main-container">
         <div class="header">
-          <div class="logo-text"><span class="swad">Swad</span><span class="kart">Kart</span></div>
+          <div class="logo-text"><span class="swad">Maed</span><span class="US">Kart</span></div>
         </div>
 
         <div class="body-content">
@@ -84,13 +84,12 @@ const wrapEmail = (content, title = "Notification") => {
         </div>
 
         <div class="footer">
-          <p>Delivered with ❤️ by SwadKart Team</p>
-          <p>© ${new Date().getFullYear()} SwadKart. All rights reserved.</p>
+          <p>Delivered with ❤️ by MeaduS Team</p>
+          <p>© ${new Date().getFullYear()} MeaduS. All rights reserved.</p>
           <p>
             <a href="${FRONTEND_URL}">Visit Website</a> • 
-            <a href="mailto:${
-              process.env.SMTP_MAIL || "support@swadkart.com"
-            }">Contact Support</a>
+            <a href="mailto:${process.env.SMTP_MAIL || "support@swadkart.com"
+    }">Contact Support</a>
           </p>
         </div>
       </div>
@@ -135,7 +134,7 @@ export const getWelcomeTemplate = (name) => {
       <p style="font-size: 14px;">Your taste journey begins here!</p>
     </div>
   `;
-  return wrapEmail(content, "Welcome to SwadKart");
+  return wrapEmail(content, "Welcome to MeadUS");
 };
 
 // Reset Password
@@ -196,9 +195,9 @@ export const getOrderConfirmationTemplate = (order, isPaid) => {
       <div style="display: inline-block; background-color: ${statusColor}; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">${statusText}</div>
       <h2 style="margin: 0;">Thanks for your order!</h2>
       <p style="color: #6b7280; font-size: 14px;">Order ID: #${order._id
-        .toString()
-        .slice(-6)
-        .toUpperCase()}</p>
+      .toString()
+      .slice(-6)
+      .toUpperCase()}</p>
     </div>
 
     <div class="card">
@@ -207,28 +206,23 @@ export const getOrderConfirmationTemplate = (order, isPaid) => {
         ${itemsHtml}
         <tr class="total-row">
           <td colspan="2" style="text-align: left;">TOTAL</td>
-           <td style="text-align: right; color: ${BRAND_RED};">Br${
-    order.totalPrice
-  }</td>
+           <td style="text-align: right; color: ${BRAND_RED};">Br${order.totalPrice
+    }</td>
         </tr>
       </table>
     </div>
 
     <div style="margin-top: 25px;">
       <h3 style="font-size: 16px;">📍 Delivering To:</h3>
-      <p style="margin-bottom: 5px; font-weight: bold; color: ${BRAND_DARK};">${
-    order.user.name
-  }</p>
-      <p style="font-size: 14px; margin-bottom: 5px;">${
-        order.shippingAddress.address
-      }</p>
-      <p style="font-size: 14px; color: #6b7280;">${
-        order.shippingAddress.city
-      } - ${order.shippingAddress.postalCode}</p>
+      <p style="margin-bottom: 5px; font-weight: bold; color: ${BRAND_DARK};">${order.user.name
+    }</p>
+      <p style="font-size: 14px; margin-bottom: 5px;">${order.shippingAddress.address
+    }</p>
+      <p style="font-size: 14px; color: #6b7280;">${order.shippingAddress.city
+    } - ${order.shippingAddress.postalCode}</p>
       <p style="font-size: 14px; color: ${BRAND_RED}; font-weight: bold;">
-        <a href="tel:${order.shippingAddress.phone}" class="phone-link">📞 ${
-    order.shippingAddress.phone
-  }</a>
+        <a href="tel:${order.shippingAddress.phone}" class="phone-link">📞 ${order.shippingAddress.phone
+    }</a>
       </p>
     </div>
 
@@ -338,19 +332,17 @@ export const getDeliveryRequestTemplate = (order, partner) => {
 
   const content = `
     <h2 style="text-align: center;">🛵 Delivery Request</h2>
-    <p style="text-align: center;">Hi <strong>${
-      partner.name
+    <p style="text-align: center;">Hi <strong>${partner.name
     }</strong>, a new order is available for pickup.</p>
     
     <div class="card">
       <h3 style="margin-bottom: 10px; font-size: 14px; color: #6b7280; text-transform: uppercase;">Order Details</h3>
       <p><strong>ID:</strong> #${order._id
-        .toString()
-        .slice(-6)
-        .toUpperCase()}</p>
-      	<p><strong>Payment:</strong> ${order.paymentMethod} (Br${
-    order.totalPrice
-  })</p>
+      .toString()
+      .slice(-6)
+      .toUpperCase()}</p>
+      	<p><strong>Payment:</strong> ${order.paymentMethod} (Br${order.totalPrice
+    })</p>
       <hr style="border: 0; border-top: 1px dashed #e5e7eb; margin: 10px 0;">
       <ul style="padding-left: 20px; margin: 0;">${itemsHtml}</ul>
     </div>
@@ -358,13 +350,11 @@ export const getDeliveryRequestTemplate = (order, partner) => {
     <div style="background: #ecfdf5; border: 1px solid #10b981; padding: 15px; border-radius: 8px; margin-top: 20px;">
       <h3 style="margin: 0 0 5px 0; color: #047857;">📍 Drop Location</h3>
       <p style="margin: 0; font-weight: bold;">${order.user.name}</p>
-      <p style="margin: 5px 0 0 0; font-size: 14px;">${
-        order.shippingAddress.address
-      }, ${order.shippingAddress.city}</p>
+      <p style="margin: 5px 0 0 0; font-size: 14px;">${order.shippingAddress.address
+    }, ${order.shippingAddress.city}</p>
       <p style="margin-top: 5px; font-weight: bold; color: ${BRAND_RED};">
-        <a href="tel:${order.shippingAddress.phone}" class="phone-link">📞 ${
-    order.shippingAddress.phone
-  }</a>
+        <a href="tel:${order.shippingAddress.phone}" class="phone-link">📞 ${order.shippingAddress.phone
+    }</a>
       </p>
     </div>
 
@@ -404,9 +394,9 @@ export const getOrderCancelledTemplate = (order, reason) => {
     <div style="text-align: center;">
       <h2 style="color: #ef4444;">Order Cancelled 🚫</h2>
       <p>Order <strong>#${order._id
-        .toString()
-        .slice(-6)
-        .toUpperCase()}</strong> has been cancelled.</p>
+      .toString()
+      .slice(-6)
+      .toUpperCase()}</strong> has been cancelled.</p>
       
       <div class="card" style="background-color: #fef2f2; border-color: #fecaca; color: #991b1b; text-align: left;">
         <p><strong>Reason:</strong> ${reason || "Changed my mind"}</p>

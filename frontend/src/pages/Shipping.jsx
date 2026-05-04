@@ -29,7 +29,7 @@ const Shipping = () => {
     phone: shippingAddress?.phone || "",
   });
   const [addressType, setAddressType] = useState(
-    shippingAddress?.addressType || "Home"
+    shippingAddress?.addressType || t("shipping_default_address_type")
   );
   const [mapCenter, setMapCenter] = useState([
     shippingAddress?.lat || 26.9124,
@@ -53,7 +53,7 @@ const Shipping = () => {
         setFormData((prev) => ({
            ...prev,
           address: `${addr.address || ""} ${addr.neighborhood || ""}`,
-          city: addr.city || "Addis Ababa",
+          city: addr.city || t("shipping_addis_ababa"),
           postalCode: addr.postcode || "",
           state: addr.state || "Addis Ababa",
           threeWords: addr.threeWords || "",
@@ -123,7 +123,7 @@ const Shipping = () => {
     dispatch(
       saveShippingAddress({
         ...formData,
-        country: "Ethiopia",
+        country: t("shipping_country"),
         addressType,
         lat: mapCenter[0],
         lng: mapCenter[1],

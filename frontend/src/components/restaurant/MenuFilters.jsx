@@ -1,5 +1,6 @@
 import React from "react";
 import { Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const MenuFilters = ({
   searchTerm,

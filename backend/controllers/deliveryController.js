@@ -102,7 +102,7 @@ export const updateDeliveryAction = async (req, res) => {
         try {
           await sendEmail({
             email: user.email,
-            subject: `🛵 Your SwadKart order is Out for Delivery!`,
+            subject: `🛵 Your MaedUS order is Out for Delivery!`,
             html: getUserDriverAssignedTemplate(
               order,
               req.user,

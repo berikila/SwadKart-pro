@@ -10,17 +10,17 @@ const W3W_API_KEY = process.env.W3W_API_KEY || "";
 async function reverse(lat, lng) {
   try {
     const res = await axios.get(
-        "https://nominatim.openstreetmap.org/reverse",
-        {
+      "https://nominatim.openstreetmap.org/reverse",
+      {
         params: {
           lat: parseFloat(lat),
           lon: parseFloat(lng),
           format: "json",
           addressdetails: 1,
-          },
-        headers: { "User-Agent": "SwadKart Ethiopia/1.0" },
-        }
-      );
+        },
+        headers: { "User-Agent": "MaedUS Ethiopia/1.0" },
+      }
+    );
 
     const data = res.data;
     const addr = data.address || {};
@@ -37,11 +37,11 @@ async function reverse(lat, lng) {
       lat: parseFloat(lat),
       lng: parseFloat(lng),
       displayName: data.display_name || "",
-      };
-    } catch (err) {
+    };
+  } catch (err) {
     console.error("[Service] OSM reverse geocode failed:", err.message);
     return null;
-    }
+  }
 }
 
 /**
@@ -51,17 +51,17 @@ async function reverse(lat, lng) {
 async function search(query) {
   try {
     const res = await axios.get(
-        "https://nominatim.openstreetmap.org/search",
-        {
+      "https://nominatim.openstreetmap.org/search",
+      {
         params: {
           q: `${query}, Addis Ababa, Ethiopia`,
           format: "json",
           limit: 5,
           countrycodes: "et",
-          },
-        headers: { "User-Agent": "SwadKart Ethiopia/1.0" },
-        }
-      );
+        },
+        headers: { "User-Agent": "MaedUS Ethiopia/1.0" },
+      }
+    );
 
     return res.data.map((place) => ({
       id: place.place_id,
@@ -71,11 +71,11 @@ async function search(query) {
       threeWords: "", // W3W word only available via paid API
       address: place.address?.road || "",
       city: place.address?.city || place.address?.town || "Addis Ababa",
-      }));
-    } catch (err) {
+    }));
+  } catch (err) {
     console.error("[Service] OSM forward search failed:", err.message);
     return [];
-    }
+  }
 }
 
 export default { reverse, search };

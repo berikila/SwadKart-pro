@@ -126,7 +126,7 @@ export const verifyEmailAPI = async (req, res, next) => {
         // 1. User ko Welcome Email
         await sendEmail({
           email: user.email,
-          subject: "Welcome to the SwadKart Family! 🍕",
+          subject: "Welcome to the MaedUS Family! 🍕",
           html: getWelcomeTemplate(user.name),
         });
 
@@ -208,9 +208,8 @@ export const forgotPassword = async (req, res, next) => {
     }
     const resetToken = user.getResetPasswordToken();
     await user.save({ validateBeforeSave: false });
-    const resetUrl = `${
-      process.env.FRONTEND_URL || "https://swadkart.vercel.app"
-    }/password/reset/${resetToken}`;
+    const resetUrl = `${process.env.FRONTEND_URL || "https://swadkart.vercel.app"
+      }/password/reset/${resetToken}`;
     await sendEmail({
       email: user.email,
       subject: "Password Reset",

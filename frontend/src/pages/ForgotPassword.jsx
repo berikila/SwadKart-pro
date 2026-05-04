@@ -105,7 +105,7 @@ const ForgotPassword = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-primary hover:bg-[#fe5000] text-white font-extrabold py-4 rounded-xl transition-all duration-300 flex justify-center items-center gap-3 shadow-lg shadow-primary/25 uppercase tracking-widest text-xs disabled:opacity-50 active:scale-95"
+                className="w-full bg-primary hover:bg-[#ff4d00] text-white font-extrabold py-4 rounded-xl transition-all duration-300 flex justify-center items-center gap-3 shadow-lg shadow-primary/25 uppercase tracking-widest text-xs disabled:opacity-50 active:scale-95"
                 >
                   {loading ? (
                     <Loader className="animate-spin" size={20} />

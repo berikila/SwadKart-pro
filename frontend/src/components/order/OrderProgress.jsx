@@ -37,7 +37,7 @@ const OrderProgress = ({ currentStatus, statusSteps }) => {
                 className={`w-16 h-16 rounded-3xl flex items-center justify-center transition-all duration-700 border-2 
                 ${
                   isCompleted
-                    ? "bg-primary border-primary shadow-[0_0_25px_rgba(44,163,203,0.3)] text-white"
+                    ? "bg-primary border-primary shadow-[0_0_25px_rgba(255,116,0,0.4)]] text-white"
                     : "bg-gray-900 border-gray-800 text-gray-700"
                 }
                 ${isCurrent ? "animate-pulse scale-110" : ""}`}

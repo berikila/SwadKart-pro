@@ -29,7 +29,7 @@ function ChangeView({ center }) {
 }
 
 const LiveTrackingMap = ({ orderId, restaurantCoords, userCoords }) => {
-   const { t } = useTranslation();
+  const { t } = useTranslation();
   // Default position if signal lost (Addis Ababa example)
   const [driverPos, setDriverPos] = useState(
     restaurantCoords || [9.02, 38.75]
@@ -67,14 +67,14 @@ const LiveTrackingMap = ({ orderId, restaurantCoords, userCoords }) => {
       >
         <TileLayer
           url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" // 🌑 Pro Dark Theme Map
-          attribution="&copy; SwadKart Intelligence"
+          attribution="&copy; Ma'edus Intelligence"
         />
 
         <ChangeView center={driverPos} />
 
         {/* 🛵 Driver Position */}
         <Marker position={driverPos} icon={driverIcon}>
-           <Popup className="font-black">{t("map_driver_popup")}</Popup>
+          <Popup className="font-black">{t("map_driver_popup")}</Popup>
         </Marker>
 
         {/* 🏠 Customer/User Home */}

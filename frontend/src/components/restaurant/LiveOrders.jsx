@@ -10,6 +10,7 @@ import {
   Printer,
   ChefHat,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { generateInvoice } from "../../utils/invoiceGenerator";
 
 const LiveOrders = ({
@@ -20,6 +21,7 @@ const LiveOrders = ({
   handleAssignPartner,
   handleStatusUpdate,
 }) => {
+  const { t } = useTranslation();
   // 🛡️ CRASH FIX: Check if orders is an array before filtering
   const safeOrders = Array.isArray(orders) ? orders : [];
 
@@ -60,7 +62,7 @@ const LiveOrders = ({
               <button
                 onClick={() => generateInvoice(order)}
                 className="absolute top-0 left-0 bg-gray-800/50 hover:bg-white hover:text-black text-gray-400 p-2 rounded-br-2xl transition-all"
-                title="Print Receipt"
+                title={t("liveorders_print_receipt")}
               >
                 <Printer size={16} />
               </button>
@@ -157,7 +159,7 @@ const LiveOrders = ({
                     </select>
                     <button
                       onClick={() => handleAssignPartner(order._id)}
-                      className="bg-primary hover:bg-[#fe5000] text-white px-4 rounded-xl font-bold text-xs transition-all"
+                      className="bg-primary hover:bg-[#ff4d00] text-white px-4 rounded-xl font-bold text-xs transition-all"
                     >
                       Assign
                     </button>

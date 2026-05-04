@@ -59,9 +59,9 @@ export default defineConfig(({ mode }) => {
         },
         // 📱 MANIFEST: App Identity
         manifest: {
-          name: "SwadKart - Taste Delivered",
-          short_name: "SwadKart",
-          description: "Order premium food online with SwadKart Pro",
+          name: "MaedUS - Taste Delivered",
+          short_name: "MaedUS",
+          description: "Order premium food online with MaedUS Pro",
           theme_color: "#ff6b6b", // Neon Red (Signature Color)
           background_color: "#030712", // Pure Black (Dark Mode)
           display: "standalone",

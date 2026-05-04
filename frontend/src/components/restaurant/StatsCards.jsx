@@ -1,13 +1,15 @@
 import React from "react";
 import { Clock, TrendingUp, ClipboardList } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const StatsCards = ({ stats }) => {
   // 🛡️ Safety: Ensure stats object exists
+  const { t } = useTranslation();
   const data = stats || {};
 
   const cards = [
     {
-      label: "Pending Orders",
+      label: t("stats_pending_orders"),
       value: data.pending || 0,
       icon: Clock,
       color: "text-yellow-400",
@@ -15,7 +17,7 @@ const StatsCards = ({ stats }) => {
       border: "border-yellow-400/20",
     },
     {
-      label: "Total Revenue",
+      label: t("stats_total_revenue"),
       value: `Br${(data.revenue || 0).toLocaleString("en-ET")}`, // Formats 1000 to 1,000
       icon: TrendingUp,
       color: "text-green-400",
@@ -23,7 +25,7 @@ const StatsCards = ({ stats }) => {
       border: "border-green-400/20",
     },
     {
-      label: "Completed Orders",
+      label: t("stats_completed_orders"),
       value: data.delivered || 0,
       icon: ClipboardList,
       color: "text-blue-400",

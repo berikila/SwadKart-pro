@@ -15,7 +15,7 @@ export const generateInvoice = (order) => {
   // --- HEADER ---
   doc.setFontSize(16);
   doc.setFont("helvetica", "bold");
-  doc.text("SWADKART", pageWidth / 2, yPos, { align: "center" });
+  doc.text("MAEDUS", pageWidth / 2, yPos, { align: "center" });
   yPos += 6;
 
   doc.setFontSize(8);

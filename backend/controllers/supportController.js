@@ -20,7 +20,7 @@ export const contactSupport = async (req, res, next) => {
     if (adminEmail) {
       await sendEmail({
         email: adminEmail,
-        subject: `📩 SwadKart Support: ${subject}`,
+        subject: `📩 MaedUS Support: ${subject}`,
         html: `
           <div style="font-family: sans-serif; border: 1px solid #ddd; padding: 25px; border-radius: 10px; background-color: #fdfdfd;">
             <h2 style="color: #ef4444; border-bottom: 2px solid #ef4444; padding-bottom: 10px;">New Support Inquiry</h2>
@@ -29,7 +29,7 @@ export const contactSupport = async (req, res, next) => {
             <div style="background: #fff; padding: 15px; border: 1px solid #eee; border-radius: 5px; margin-top: 10px;">
               <p style="white-space: pre-wrap;">${message}</p>
             </div>
-            <p style="font-size: 12px; color: #777; margin-top: 20px;">Sent via SwadKart Contact Form</p>
+            <p style="font-size: 12px; color: #777; margin-top: 20px;">Sent via MaedUS Contact Form</p>
           </div>
         `,
       });

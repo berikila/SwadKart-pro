@@ -101,7 +101,7 @@ export const addOrderItems = async (req, res) => {
       try {
         await sendEmail({
           email: req.user.email,
-          subject: `SwadKart: Order Confirmed! ✅ #${createdOrder._id
+          subject: `MaedUS: Order Confirmed! ✅ #${createdOrder._id
             .toString()
             .slice(-6)}`,
           html: getOrderConfirmationTemplate(createdOrder, false),
@@ -287,7 +287,7 @@ export const getMyRestaurantOrders = async (req, res) => {
       .populate("user", "name email")
       .populate("deliveryPartner", "name phone")
       .sort({ createdAt: -1 });
-      console.log(`📦 Orders Found: ${orders.length}`);
+    console.log(`📦 Orders Found: ${orders.length}`);
 
     res.json(orders);
   } catch (error) {

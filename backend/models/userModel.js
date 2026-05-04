@@ -118,7 +118,7 @@ userSchema.post("save", function (doc) {
 
         await sendEmail({
           email: adminMail, // ✅ Using Secure Variable
-          subject: "🆕 New User Registration Alert - SwadKart",
+          subject: "🆕 New User Registration Alert - MaedUS",
           html: `
             <div style="font-family: sans-serif; border: 2px solid #ef4444; padding: 25px; border-radius: 15px; background-color: #000; color: #fff; max-width: 600px;">
               <h1 style="color: #ef4444; text-align: center;">New Entry Detected! 🚀</h1>

@@ -246,7 +246,7 @@ export const createDummyRestaurant = async (req, res, next) => {
       name: name || "New Dummy Shop",
       email: `${(name || "dummy")
         .toLowerCase()
-        .replace(/\s+/g, "")}_${uniqueTime}@dummy.swadkart`,
+        .replace(/\s+/g, "")}_${uniqueTime}@dummy.MaedUS`,
       password: `Dummy@${uniqueTime}`,
       role: "restaurant_owner",
       image:
@@ -339,11 +339,11 @@ export const subscribeToNewsletter = async (req, res) => {
       html: `
         <div style="font-family: sans-serif; border: 1px solid #ddd; padding: 20px; border-radius: 10px; max-width: 600px; background-color: #f9f9f9;">
           <h2 style="color: #ef4444;">New Subscriber Alert! 🚀</h2>
-          <p>Hi Admin, a new user subscribed to the SwadKart newsletter.</p>
+          <p>Hi Admin, a new user subscribed to the MeadUS newsletter.</p>
           <div style="background: #fff; padding: 15px; border-radius: 5px; border-left: 4px solid #ef4444; font-weight: bold;">
               Email: <a href="mailto:${email}" style="color: #ef4444;">${email}</a>
           </div>
-          <p style="margin-top: 20px; font-size: 12px; color: #777;">Sent by SwadKart Automated System.</p>
+          <p style="margin-top: 20px; font-size: 12px; color: #777;">Sent by MaedUS Automated System.</p>
         </div>
       `,
     });

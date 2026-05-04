@@ -103,7 +103,7 @@ const OrderDetails = () => {
   if (!order)
     return (
       <div className="min-h-screen bg-black text-white flex flex-col justify-center items-center gap-6">
-        <XCircle size={64} className="text-[#fe5000] opacity-20" />
+        <XCircle size={64} className="text-[#ff4d00] opacity-20" />
          <h2 className="text-2xl font-black uppercase italic">
           {t("order_details_order_signature_lost")}
          </h2>
@@ -190,7 +190,7 @@ const OrderDetails = () => {
         {order.orderStatus !== "Delivered" &&
           order.orderStatus !== "Cancelled" &&
           order.deliveryOTP && (
-            <div className="max-w-2xl mx-auto bg-gray-950 border-2 border-primary/30 p-10 rounded-[3rem] mb-16 text-center relative overflow-hidden group shadow-[0_0_50px_rgba(44,163,203,0.15)] animate-in zoom-in duration-500">
+            <div className="max-w-2xl mx-auto bg-gray-950 border-2 border-primary/30 p-10 rounded-[3rem] mb-16 text-center relative overflow-hidden group shadow-[0_0_50px_rgba(255,116,0,0.4)]] animate-in zoom-in duration-500">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
               <Lock size={32} className="mx-auto text-primary mb-4" />
               <h3 className="text-white font-black uppercase italic tracking-widest text-xl mb-2">
@@ -316,7 +316,7 @@ const OrderDetails = () => {
                 </p>
                 <p className="text-xs font-black text-blue-400 uppercase italic tracking-widest mt-1">
                   {order.paymentMethod === "Online"
-                    ? "Digital Encryption"
+                    ? t("order_details_digital_encryption")
                     : "Cash Manifest"}
                 </p>
               </div>

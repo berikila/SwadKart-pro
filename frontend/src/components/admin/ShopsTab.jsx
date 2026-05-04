@@ -19,7 +19,7 @@ import { io } from "socket.io-client";
 import { optimizeImageUrl } from "../../utils/imageOptimizer";
 
 const ShopsTab = ({ restaurants, userInfo, fetchAllData }) => {
-const { t } = useTranslation();
+  const { t } = useTranslation();
   const [showAddShopModal, setShowAddShopModal] = useState(false);
   const [showShopModal, setShowShopModal] = useState(false);
   const [showDummyModal, setShowDummyModal] = useState(false);
@@ -36,7 +36,7 @@ const { t } = useTranslation();
   const [dummyShopData, setDummyShopData] = useState({ name: "", image: "" });
 
   const PLACEHOLDER_IMG =
-    "https://placehold.co/600x400/1f2937/white?text=No+Image";
+    "https://unsplash.com/photos/a-table-topped-with-lots-of-plates-of-food-hatqfX3b9Vo";
 
   // --- 🔌 Socket Listener ---
   useEffect(() => {
@@ -82,7 +82,7 @@ const { t } = useTranslation();
       }
     } catch (err) {
       console.error(err);
-        toast.error(data.message || t("shops_handshake_failed"));
+      toast.error(data.message || t("shops_handshake_failed"));
     } finally {
       setIsProcessing(false);
     }
@@ -110,7 +110,7 @@ const { t } = useTranslation();
         toast.error(err.message || t("shops_delete_failed"));
       }
     } catch (error) {
-        toast.error(t("shops_destruction_failed"));
+      toast.error(t("shops_destruction_failed"));
     }
   };
 
@@ -133,7 +133,7 @@ const { t } = useTranslation();
         toast.error(err.message || t("shops_create_failed"));
       }
     } catch (error) {
-       toast.error(t("shops_network_error"));
+      toast.error(t("shops_network_error"));
     }
   };
 
@@ -156,10 +156,10 @@ const { t } = useTranslation();
         toast.success(t("shops_parameters_updated"));
       } else {
         const errData = await res.json();
-         toast.error(errData.message || t("shops_update_failed"));
+        toast.error(errData.message || t("shops_update_failed"));
       }
     } catch (error) {
-       toast.error(t("shops_server_unreachable"));
+      toast.error(t("shops_server_unreachable"));
     }
   };
 
@@ -181,10 +181,10 @@ const { t } = useTranslation();
         if (fetchAllData) fetchAllData();
         toast.success(t("shops_mock_deployed"));
       } else {
-         toast.error(t("shops_mock_create_failed"));
+        toast.error(t("shops_mock_create_failed"));
       }
     } catch (error) {
-         toast.error(t("shops_mock_create_failed"));
+      toast.error(t("shops_mock_create_failed"));
     }
   };
 
@@ -224,7 +224,7 @@ const { t } = useTranslation();
           </button>
           <button
             onClick={() => setShowAddShopModal(true)}
-            className="bg-primary hover:bg-[#fe5000] text-white font-black py-4 px-10 rounded-2xl flex items-center gap-3 transition-all active:scale-95 text-[10px] uppercase tracking-widest shadow-2xl shadow-primary/20"
+            className="bg-primary hover:bg-[#ff4d00] text-white font-black py-4 px-10 rounded-2xl flex items-center gap-3 transition-all active:scale-95 text-[10px] uppercase tracking-widest shadow-2xl shadow-primary/20"
           >
             <Plus size={20} /> {t("shops_tab_deploy_partner")}
           </button>
@@ -265,7 +265,7 @@ const { t } = useTranslation();
                 <button
                   onClick={() => handleApprove(shop._id)}
                   disabled={isProcessing}
-                  className="bg-primary hover:bg-[#fe5000] text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-primary/10 flex items-center gap-2 active:scale-90 disabled:opacity-50"
+                  className="bg-primary hover:bg-[#ff4d00] text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-primary/10 flex items-center gap-2 active:scale-90 disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -348,7 +348,7 @@ const { t } = useTranslation();
       {/* MODALS */}
       {showAddShopModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(255,116,0,0.4)]]">
             <button
               onClick={() => setShowAddShopModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -361,7 +361,7 @@ const { t } = useTranslation();
             <form onSubmit={handleAddShop} className="space-y-5">
               <input
                 type="text"
-                placeholder={t("shops_tab_establishment_name" )}
+                placeholder={t("shops_tab_establishment_name")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.name}
                 onChange={(e) =>
@@ -371,7 +371,7 @@ const { t } = useTranslation();
               />
               <input
                 type="email"
-                placeholder={t("shops_tab_login_email" )}
+                placeholder={t("shops_tab_login_email")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.email}
                 onChange={(e) =>
@@ -381,7 +381,7 @@ const { t } = useTranslation();
               />
               <input
                 type="password"
-                placeholder={t("shops_tab_secure_password" )}
+                placeholder={t("shops_tab_secure_password")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={newShop.password}
                 onChange={(e) =>
@@ -402,7 +402,7 @@ const { t } = useTranslation();
 
       {showShopModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(255,116,0,0.4)]]">
             <button
               onClick={() => setShowShopModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -424,7 +424,7 @@ const { t } = useTranslation();
               />
               <input
                 type="text"
-                placeholder={t("shops_tab_visual_asset_url" )}
+                placeholder={t("shops_tab_visual_asset_url")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={editingShop?.image || ""}
                 onChange={(e) =>
@@ -444,7 +444,7 @@ const { t } = useTranslation();
 
       {showDummyModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in zoom-in-95 duration-300">
-          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(44,163,203,0.15)]">
+          <div className="bg-gray-950 p-12 rounded-[4rem] w-full max-w-lg relative border border-gray-900 shadow-[0_0_100px_rgba(255,116,0,0.4)]]">
             <button
               onClick={() => setShowDummyModal(false)}
               className="absolute top-10 right-10 text-gray-700 hover:text-white transition-all bg-gray-900 p-3 rounded-full"
@@ -457,7 +457,7 @@ const { t } = useTranslation();
             <form onSubmit={handleCreateDummyShop} className="space-y-5">
               <input
                 type="text"
-                placeholder={t("shops_tab_synthetic_shop_name" )}
+                placeholder={t("shops_tab_synthetic_shop_name")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={dummyShopData.name}
                 onChange={(e) =>
@@ -467,7 +467,7 @@ const { t } = useTranslation();
               />
               <input
                 type="text"
-                placeholder={t("shops_tab_visual_placeholder_url" )}
+                placeholder={t("shops_tab_visual_placeholder_url")}
                 className="w-full bg-black border border-gray-800 p-5 rounded-2xl text-white font-bold outline-none focus:border-primary"
                 value={dummyShopData.image}
                 onChange={(e) =>

@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Star, X, CheckCircle, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { BASE_URL } from "../config";
 import { toast } from "react-hot-toast";
 import { useSelector } from "react-redux";
 
 const ReviewModal = ({ isOpen, onClose, orderItems }) => {
+  const { t } = useTranslation();
   const { userInfo } = useSelector((state) => state.user);
 
   // --- States ---
@@ -157,7 +159,7 @@ const ReviewModal = ({ isOpen, onClose, orderItems }) => {
             <button
               disabled={isSubmitting || !rating || !comment}
               onClick={handleSubmitReview}
-              className="w-full bg-primary hover:bg-[#fe5000] disabled:opacity-20 text-white font-black py-5 rounded-[1.5rem] mt-8 transition-all shadow-xl shadow-primary/20 uppercase tracking-widest text-xs flex items-center justify-center gap-2"
+              className="w-full bg-primary hover:bg-[#ff4d00] disabled:opacity-20 text-white font-black py-5 rounded-[1.5rem] mt-8 transition-all shadow-xl shadow-primary/20 uppercase tracking-widest text-xs flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <div className="h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -181,7 +183,7 @@ const ReviewModal = ({ isOpen, onClose, orderItems }) => {
               Awesome!
             </h2>
             <p className="text-gray-500 font-bold text-sm uppercase tracking-widest px-6 leading-relaxed">
-              Your feedback helps SwadKart improve every single day.
+              Your feedback helps Ma'edus improve every single day.
             </p>
             <button
               onClick={onClose}

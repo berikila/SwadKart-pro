@@ -41,7 +41,7 @@ const CouponSection = ({
           {discount > 0 && (
             <button
               onClick={removeHandler}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#fe5000] transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#ff4d00] transition-colors"
               title={t("coupon_remove")}
             >
               <X size={18} />

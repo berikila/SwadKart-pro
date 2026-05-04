@@ -134,7 +134,7 @@ const Home = () => {
                {/* Search Button */}
                <button
                 aria-label={t("home_search_btn_label")}
-                className="bg-primary hover:bg-[#fe5000] text-white p-3 md:px-6 md:py-3 rounded-full font-bold transition-all flex items-center justify-center gap-2 shrink-0 shadow-md"
+                className="bg-primary hover:bg-[#ff4d00] text-white p-3 md:px-6 md:py-3 rounded-full font-bold transition-all flex items-center justify-center gap-2 shrink-0 shadow-md"
                >
                  <Search size={20} />
                  <span className="hidden md:block">{t("home_search_btn")}</span>

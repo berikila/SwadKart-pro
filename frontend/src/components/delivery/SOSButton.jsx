@@ -79,7 +79,7 @@ const SOSButton = () => {
 
                   <AlertTriangle
                     size={60}
-                    className="mx-auto text-[#fe5000] mb-6 animate-bounce"
+                    className="mx-auto text-[#ff4d00] mb-6 animate-bounce"
                     />
                   <h2 className="text-3xl font-black text-white uppercase italic mb-2">
                      {t("sos_emergency_title")}

@@ -34,7 +34,7 @@ export const chatWithGenie = async (req, res) => {
     const menuContext = products
       .map(
         (p) =>
-          `- ${p.name} (${p.category}) from ${p.restaurant?.name || "SwadKart"}: Br${p.price} [${p.isVeg ? "Veg" : "Non-Veg"}]`,
+          `- ${p.name} (${p.category}) from ${p.restaurant?.name || "MaedUS"}: Br${p.price} [${p.isVeg ? "Veg" : "Non-Veg"}]`,
       )
       .join("\n");
 
@@ -56,7 +56,7 @@ export const chatWithGenie = async (req, res) => {
 
     // 🧠 System Prompt (Instructions)
     const systemPrompt = `
-        You are 'SwadKart Genie' 🧞‍♂️, a funny, witty, and helpful food assistant for Ethiopia.
+        You are 'MeadUS Genie' 🧞♂️, a funny, witty, and helpful food assistant for Ethiopia.
         
         🛑 CONTEXT DATA:
         [USER'S LAST ORDER]: ${orderContext}

@@ -107,7 +107,7 @@ function App() {
         socket.emit("joinOrder", userInfo._id);
         socket.on("orderUpdated", (order) => {
           import("./components/notificationHelper").then(({ sendNotification }) => {
-            sendNotification(`SwadKart: Order Update! 🛵`, {
+            sendNotification(`Ma'edus: Order Update! 🛵`, {
               body: `${t("app_order_update_body", { id: order._id.slice(-6).toUpperCase() })}`,
             });
           });
@@ -181,13 +181,13 @@ function App() {
           {/* 💎 Glass Card */}
           <div className="z-10 relative bg-white/5 backdrop-blur-md border border-white/10 p-10 rounded-3xl shadow-2xl flex flex-col items-center gap-6 animate-fade-in-up max-w-sm w-full mx-4">
             {/* Logo/Icon */}
-            <div className="p-4 bg-primary/20 rounded-full ring-1 ring-primary/50 shadow-[0_0_30px_rgba(44,163,203,0.3)] mb-2">
+            <div className="p-4 bg-primary/20 rounded-full ring-1 ring-primary/50 shadow-[0_0_30px_rgba(255,116,0,0.4)]] mb-2">
               <Lock size={32} className="text-primary" />
             </div>
 
             <div className="text-center space-y-1">
               <h1 className="text-3xl font-black italic tracking-tighter">
-                Swad<span className="text-primary">Kart</span>
+                Maed<span className="text-primary">US</span>
               </h1>
               <p className="text-gray-400 text-xs uppercase tracking-[0.2em] font-medium">
                 {t("app_security_active")}
@@ -207,7 +207,7 @@ function App() {
                 <div className="w-24 h-24 rounded-full bg-black/50 border border-primary/30 flex items-center justify-center relative z-10 group-active:scale-95 transition-transform duration-200">
                   <Fingerprint
                     size={48}
-                    className="text-primary drop-shadow-[0_0_10px_rgba(44,163,203,0.3)]"
+                    className="text-primary drop-shadow-[0_0_10px_rgba(255,116,0,0.4)]]"
                   />
                 </div>
               </div>

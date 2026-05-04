@@ -122,8 +122,8 @@ const PlaceOrder = () => {
         handleOrderSuccess(dbOrderId, response.razorpay_payment_id);
       } else {
         toast.error(t("place_order_payment_verification_failed"));
-       }
-     } catch (error) {
+      }
+    } catch (error) {
       toast.error(t("place_order_verification_failed"));
     }
   };
@@ -163,8 +163,8 @@ const PlaceOrder = () => {
       // 3. Format Address
       const finalShippingAddress = {
         ...cart.shippingAddress,
-        state: cart.shippingAddress.state || "Addis Ababa",
-        country: "Ethiopia",
+        state: cart.shippingAddress.state || t("shipping_addis_ababa_default"),
+        country: t("shipping_country"),
       };
 
       // 4. Create Order in Database
@@ -219,8 +219,8 @@ const PlaceOrder = () => {
           key,
           amount: razorpayOrder.amount,
           currency: razorpayOrder.currency,
-          name: "SwadKart Pro",
-          description: "Food Delivery Mission",
+          name: "Maedus Pro",
+          description: t("placeorder_food_delivery_mission"),
           order_id: razorpayOrder.id,
           handler: (res) => verifyPayment(res, dbData._id),
           prefill: {
@@ -274,7 +274,7 @@ const PlaceOrder = () => {
               <div className="flex items-center gap-3 mt-4">
                 <div className="flex items-center gap-2 bg-green-500/10 text-green-500 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-green-500/20">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>{" "}
-                 {t("place_order_verified")}: {cart.shippingAddress.phone}
+                  {t("place_order_verified")}: {cart.shippingAddress.phone}
                 </div>
               </div>
             </div>
@@ -291,14 +291,14 @@ const PlaceOrder = () => {
                 <ShieldCheck size={28} className="text-blue-500" />
               </div>
               <div>
-                 <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
-                   {cart.paymentMethod === "Online"
-                     ? t("place_order_secure_digital")
-                     : t("place_order_manual_cash")}
-                  </p>
-                 <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
+                <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
+                  {cart.paymentMethod === "Online"
+                    ? t("place_order_secure_digital")
+                    : t("place_order_manual_cash")}
+                </p>
+                <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
                   {t("place_order_encrypted_e2e")}
-                 </p>
+                </p>
               </div>
             </div>
           </PlaceOrderSection>
@@ -309,9 +309,9 @@ const PlaceOrder = () => {
               <div className="p-3 bg-orange-500/10 rounded-xl text-orange-500 border border-orange-500/20">
                 <ShoppingBag size={24} />
               </div>
-               <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
+              <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
                 {t("place_order_order")} <span className="text-orange-500">{t("place_order_review")}</span>
-               </h2>
+              </h2>
             </div>
 
             <div className="space-y-4 max-h-[500px] overflow-y-auto no-scrollbar pr-2">

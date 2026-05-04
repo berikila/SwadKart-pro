@@ -12,6 +12,7 @@ import {
   AlertCircle,
   ShoppingBag,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { BASE_URL } from "../config";
 import { toast } from "react-hot-toast";
 
@@ -26,6 +27,7 @@ const RestaurantMenu = () => {
   const { userInfo } = useSelector((state) => state.user);
 
   const [restaurant, setRestaurant] = useState(null);
+  const { t } = useTranslation();
   const [menu, setMenu] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
@@ -52,7 +54,7 @@ const RestaurantMenu = () => {
         setRestaurant(resData.data || resData);
         setMenu(Array.isArray(menuData) ? menuData : menuData.products || []);
       } catch (error) {
-        toast.error("Error loading menu");
+        toast.error(t("restaurantmenu_load_error"));
       } finally {
         setLoading(false);
       }
@@ -128,7 +130,7 @@ const RestaurantMenu = () => {
       })
     );
     setShowModal(false);
-    toast.success("Customized dish added! 🛒");
+    toast.success(t("restaurant_menu_customized_added"));
   };
 
   if (loading)
@@ -198,7 +200,7 @@ const RestaurantMenu = () => {
                             : "bg-red-950/80 text-red-400 border-red-500/30 backdrop-blur-md"
                         }`}
                       >
-                        {item.isVeg ? "VEG" : "NON-VEG"}
+                        {item.isVeg ? t('main_veg') : t('main_non_veg')}
                       </span>
                     </div>
                     <div className="p-6 flex flex-col flex-1 bg-gray-900">
@@ -223,7 +225,7 @@ const RestaurantMenu = () => {
                         }`}
                       >
                         {item.countInStock === 0 ? (
-                          "Unavailable"
+                          t('item_unavailable')
                         ) : item.variants?.length > 0 ? (
                           <>
                             Customize <ChevronRight size={14} />

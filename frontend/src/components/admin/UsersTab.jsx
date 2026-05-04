@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from "react";
-import { DollarSign, ShieldCheck, User, Search, Mail, ShieldAlert, Loader2, ChevronDown } from "lucide-react";
+import { DollarSign, ShieldCheck, User, Search, Mail, ShieldAlert, Loader2, ChevronDown, Trash } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { BASE_URL } from "../../config";
 
@@ -61,7 +61,7 @@ const { t } = useTranslation();
   // ✅ FIX 2: URL corrected for Delete
   const handleDelete = async (id) => {
     if (
-      !window.confirm("WARNING: Permanent deletion of this identity. Proceed?")
+      !window.confirm(t("admin_users_delete_confirm"))
     )
       return;
     try {
@@ -169,7 +169,7 @@ const { t } = useTranslation();
                   <td className="p-8">
                     <div className="flex flex-col items-center gap-3">
                       {user.role === "admin" ? (
-                        <div className="flex items-center gap-2 px-6 py-2 rounded-2xl text-[9px] font-black uppercase italic border-2 bg-red-500/10 text-[#fe5000] border-red-500/20 shadow-lg shadow-red-500/10">
+                        <div className="flex items-center gap-2 px-6 py-2 rounded-2xl text-[9px] font-black uppercase italic border-2 bg-red-500/10 text-[#ff4d00] border-red-500/20 shadow-lg shadow-red-500/10">
                           <ShieldCheck size={14} /> {t("users_tab_system_command")}
                         </div>
                       ) : (
@@ -198,9 +198,9 @@ const { t } = useTranslation();
                       {user.role !== "admin" ? (
                         <button
                           onClick={() => handleDelete(user._id)}
-                          className="p-5 bg-red-500/5 text-[#fe5000]/40 hover:bg-red-500 hover:text-white rounded-[1.5rem] border border-red-500/10 hover:border-red-500 transition-all shadow-xl active:scale-90 group/del"
+                          className="p-5 bg-red-500/5 text-[#ff4d00]/40 hover:bg-red-500 hover:text-white rounded-[1.5rem] border border-red-500/10 hover:border-red-500 transition-all shadow-xl active:scale-90 group/del"
                         >
-                          <Trash2
+                          <Trash
                             size={20}
                             className="group-hover/del:animate-bounce"
                           />

@@ -68,7 +68,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
       Delivered: "bg-green-500/10 text-green-500 border-green-500/20",
       "Out for Delivery":
         "bg-blue-500/10 text-blue-500 border-blue-500/20 animate-pulse",
-      Cancelled: "bg-red-500/10 text-[#fe5000] border-red-500/20",
+      Cancelled: "bg-red-500/10 text-[#ff4d00] border-red-500/20",
       default:
         "bg-yellow-500/10 text-yellow-500 border-yellow-500/20 animate-pulse",
     };
@@ -87,7 +87,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
       <span
         className={`${currentStyle} px-4 py-1.5 rounded-full text-[9px] font-black uppercase flex items-center gap-2 w-fit italic tracking-widest border`}
       >
-        <Icon size={12} /> {order.orderStatus || "Processing"}
+        <Icon size={12} /> {order.orderStatus || t("admin_order_status_default")}
       </span>
     );
   };
@@ -98,12 +98,12 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
         <table className="w-full text-left border-collapse">
           <thead className="bg-gray-900/80 backdrop-blur-md text-gray-500 uppercase font-black text-[10px] tracking-[0.3em] border-b border-gray-800">
             <tr>
-              <th className="p-8">Order Tracker</th>
-              <th className="p-8">Destination</th>
-              <th className="p-8">Bill Value</th>
-              <th className="p-8">Status</th>
-              <th className="p-8">Logistics</th>
-              <th className="p-8 text-center">Preview</th>
+              <th className="p-8">{t("admin_order_tracker")}</th>
+              <th className="p-8">{t("admin_destination_col")}</th>
+              <th className="p-8">{t("admin_bill_value")}</th>
+              <th className="p-8">{t("admin_status_label")}</th>
+              <th className="p-8">{t("admin_logistics")}</th>
+              <th className="p-8 text-center">{t("admin_preview_col")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-900/50">
@@ -163,7 +163,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                       <button
                         onClick={() => handleAssignPartner(o._id)}
                         disabled={isAssigning}
-                        className="bg-primary hover:bg-[#fe5000] text-white p-3 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-90 disabled:opacity-50"
+                        className="bg-primary hover:bg-[#ff4d00] text-white p-3 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-90 disabled:opacity-50"
                       >
                         {isAssigning ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -196,7 +196,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
       {/* 📂 PRO ORDER DETAILS MODAL */}
       {selectedOrder && (
         <div className="fixed inset-0 bg-black/90 backdrop-blur-2xl flex justify-center items-center z-[9999] p-6 animate-in fade-in duration-300">
-          <div className="bg-gray-950 border border-gray-800 w-full max-w-3xl rounded-[3.5rem] p-10 relative shadow-[0_0_100px_rgba(44,163,203,0.1)] animate-in zoom-in-95 duration-300">
+          <div className="bg-gray-950 border border-gray-800 w-full max-w-3xl rounded-[3.5rem] p-10 relative shadow-[0_0_100px_rgba(255,116,0,0.4)]] animate-in zoom-in-95 duration-300">
             <button
               onClick={() => setSelectedOrder(null)}
               className="absolute top-8 right-8 text-gray-600 hover:text-white bg-white/5 hover:bg-primary p-3 rounded-2xl transition-all"
@@ -210,7 +210,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
               </div>
               <div>
                 <h2 className="text-4xl font-black italic text-white uppercase tracking-tighter">
-                  Review <span className="text-primary">Order</span>
+                  {t("admin_review_order")}
                 </h2>
                 <div className="flex items-center gap-4 mt-2">
                   <span className="text-[10px] bg-gray-900 text-gray-500 font-black px-3 py-1 rounded-lg uppercase tracking-widest border border-gray-800">
@@ -290,7 +290,7 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                     className={`flex items-center gap-4 p-5 rounded-[2rem] border transition-all ${
                       selectedOrder.isPaid
                         ? "bg-green-500/5 border-green-500/20 text-green-500"
-                        : "bg-red-500/5 border-red-500/20 text-[#fe5000]"
+                        : "bg-red-500/5 border-red-500/20 text-[#ff4d00]"
                     }`}
                   >
                     <ShieldCheck size={24} />
@@ -300,8 +300,8 @@ const OrdersTab = ({ orders, deliveryPartners, userInfo, fetchAllData }) => {
                       </p>
                       <p className="text-xs font-black italic tracking-widest">
                         {selectedOrder.isPaid
-                          ? "PAYMENT VERIFIED"
-                          : "PAYMENT PENDING"}
+                          ? t("admin_payment_verified")
+                          : t("admin_payment_pending")}
                       </p>
                     </div>
                   </div>

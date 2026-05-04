@@ -60,7 +60,7 @@ const { t } = useTranslation();
         </div>
         <button
           onClick={() => dispatch(removeFromCart(item._id))}
-          className="bg-red-500/10 p-2.5 rounded-lg text-[#fe5000] hover:bg-red-500 hover:text-white transition-all shadow-lg shadow-red-500/5"
+          className="bg-red-500/10 p-2.5 rounded-lg text-[#ff4d00] hover:bg-red-500 hover:text-white transition-all shadow-lg shadow-red-500/5"
         >
           <Trash2 size={18} />
         </button>

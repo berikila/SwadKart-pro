@@ -25,7 +25,7 @@ const Footer = () => {
   // Using a fallback here ensures it looks professional immediately.
   const SUPPORT_EMAIL =
     import.meta.env.VITE_SUPPORT_EMAIL || "support@swadkart.com";
-  const SUPPORT_PHONE = "+91 98765 43210";
+  const SUPPORT_PHONE = "+251717171717";
 
   const socialLinks = [
     {
@@ -95,7 +95,7 @@ const Footer = () => {
           <div className="text-center max-w-2xl mb-10">
             <h3 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-4 leading-tight">
               {t("footer_subscribe_start")}{" "}
-              <span className="text-primary">SWAD</span>{" "}
+              <span className="text-primary">Maed</span>{" "}
               {t("footer_subscribe_end")} 📰
             </h3>
             <p className="text-gray-400 text-sm font-medium">
@@ -117,7 +117,7 @@ const Footer = () => {
             <button
               type="submit"
               disabled={loading}
-              className="bg-[#ef4444] hover:bg-[#fe5000] text-white font-bold px-4 py-3 h-full transition-all shrink-0 disabled:opacity-50"
+              className="bg-[#ef4444] hover:bg-[#ff4d00] text-white font-bold px-4 py-3 h-full transition-all shrink-0 disabled:opacity-50"
             >
               {loading ? "..." : t("footer_subscribe_btn")}
             </button>
@@ -132,9 +132,9 @@ const Footer = () => {
               to="/"
               className="text-4xl font-black tracking-tighter text-primary flex items-center gap-1 group w-fit"
             >
-              Swad
+              Maed
               <span className="text-white group-hover:text-gray-300 transition-colors">
-                Kart
+                US
               </span>
               <span className="w-2.5 h-2.5 rounded-full bg-primary mt-4 animate-bounce"></span>
             </Link>
@@ -274,8 +274,8 @@ const Footer = () => {
           <p className="text-center md:text-left hover:text-gray-400 transition-colors cursor-default flex items-center gap-1">
             © {new Date().getFullYear()}{" "}
             <span className="font-extrabold tracking-tighter ml-1">
-              <span className="text-primary">Swad</span>
-              <span className="text-white">Kart</span>
+              <span className="text-primary">Maed</span>
+              <span className="text-white">US</span>
             </span>{" "}
             . {t("footer_rights_reserved")}
           </p>
@@ -284,7 +284,7 @@ const Footer = () => {
             {t("footer_made_with")}
             <Heart
               size={12}
-              className="text-[#fe5000] fill-[#fe5000] animate-pulse group-hover:scale-125 transition-transform"
+              className="text-[#ff4d00] fill-[#ff4d00] animate-pulse group-hover:scale-125 transition-transform"
             />
             {t("footer_by")}{" "}
             Berikila & Hermes

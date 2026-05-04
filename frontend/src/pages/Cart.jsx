@@ -24,6 +24,7 @@ const Cart = () => {
   // 1. Get Cart & User Info from Redux
   const cart = useSelector((state) => state.cart);
   const { userInfo } = useSelector((state) => state.user);
+  const { t } = useTranslation();
   const { cartItems } = cart;
 
   // 2. Local State
@@ -143,7 +144,7 @@ const Cart = () => {
       }
     } catch (error) {
       console.error(error);
-      toast.error("Something went wrong validating coupon");
+      toast.error(t("cart_validation_error"));
     } finally {
       setLoading(false);
     }

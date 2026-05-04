@@ -50,7 +50,7 @@ const DashboardHeader = ({
       <header className="flex flex-col md:flex-row justify-between items-center gap-6">
         {/* Logo & Title */}
         <h1 className="text-4xl font-black italic uppercase tracking-tighter flex items-center gap-3">
-          <ChefHat className="text-primary h-12 w-12" /> SwadKart{" "}
+          <ChefHat className="text-primary h-12 w-12" /> Maedus{" "}
           <span className="text-primary">Kitchen</span>
         </h1>
 
@@ -59,29 +59,26 @@ const DashboardHeader = ({
           {/* ⚙️ Settings Toggle */}
           <button
             onClick={() => setShowSettings(!showSettings)}
-            className={`p-3 rounded-2xl border transition-all ${
-              showSettings
+            className={`p-3 rounded-2xl border transition-all ${showSettings
                 ? "bg-primary text-white border-primary"
                 : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white"
-            }`}
+              }`}
             title={t("restaurant_settings")}
           >
             <Settings
               size={22}
-              className={`transition-transform duration-500 ${
-                showSettings ? "rotate-90" : ""
-              }`}
+              className={`transition-transform duration-500 ${showSettings ? "rotate-90" : ""
+                }`}
             />
           </button>
 
           {/* 🔔 Sound Toggle */}
           <button
             onClick={() => setIsSoundEnabled(!isSoundEnabled)}
-            className={`p-3 rounded-2xl border transition-all ${
-              isSoundEnabled
+            className={`p-3 rounded-2xl border transition-all ${isSoundEnabled
                 ? "bg-primary/10 border-primary text-primary"
                 : "bg-gray-900 border-gray-800 text-gray-500 hover:text-white"
-            }`}
+              }`}
             title={isSoundEnabled ? t("sound_mute_alerts") : t("sound_enable_alerts")}
           >
             {isSoundEnabled ? (
@@ -93,15 +90,14 @@ const DashboardHeader = ({
 
           {/* 📊 Tab Switcher (Analytics / Menu) */}
           <div className="flex bg-gray-900 rounded-full p-1 border border-gray-800 shadow-2xl">
-            {[{ id: "overview", label: t("tab_analytics") },{ id: "menu", label: t("tab_menu_lab") }].map((tab) => (
+            {[{ id: "overview", label: t("tab_analytics") }, { id: "menu", label: t("tab_menu_lab") }].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-6 md:px-10 py-2 rounded-full font-black uppercase text-[10px] md:text-xs tracking-widest transition-all ${
-                  activeTab === tab.id
+                className={`px-6 md:px-10 py-2 rounded-full font-black uppercase text-[10px] md:text-xs tracking-widest transition-all ${activeTab === tab.id
                     ? "bg-primary text-white shadow-lg"
                     : "text-gray-500 hover:text-white"
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>

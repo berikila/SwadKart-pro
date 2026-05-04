@@ -1,7 +1,9 @@
 import React from "react";
 import { Lock } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const OTPSection = ({ orderId, otpValue, setOtpInputs, onVerify }) => (
+const { t } = useTranslation();
   <div className="bg-black/30 p-4 rounded-xl border border-gray-700 mt-4">
     <p className="text-[10px] text-gray-400 font-bold uppercase mb-2 flex items-center gap-1">
       <Lock size={10} /> {t("otp_section_otp_required")}

@@ -361,7 +361,7 @@ const CouponsTab = ({ userInfo }) => {
                      <h4 className="text-2xl font-black text-white italic uppercase tracking-tighter flex items-center gap-3">
                        {coupon.code}
                        {!coupon.isActive && (
-                         <span className="text-[8px] bg-red-500/10 text-[#fe5000] px-3 py-1 rounded-full border border-red-500/20 tracking-widest font-black">
+                         <span className="text-[8px] bg-red-500/10 text-[#ff4d00] px-3 py-1 rounded-full border border-red-500/20 tracking-widest font-black">
                           {t("admin_coupons_disabled")}
                          </span>
                        )}

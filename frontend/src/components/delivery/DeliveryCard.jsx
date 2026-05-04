@@ -90,13 +90,13 @@ const DeliveryCard = ({ order, onAction, onVerify, otpValue, setOtpValue }) => {
            <div className="flex gap-2">
              <button
               onClick={() => onAction(order._id, "reject")}
-              className="flex-1 px-4 py-3 bg-red-500/10 text-[#fe5000] rounded-xl font-black text-[10px] uppercase hover:bg-red-500 hover:text-white transition-all"
+              className="flex-1 px-4 py-3 bg-red-500/10 text-[#ff4d00] rounded-xl font-black text-[10px] uppercase hover:bg-red-500 hover:text-white transition-all"
              >
               {t("delivery_card_reject")}
              </button>
              <button
               onClick={() => onAction(order._id, "accept")}
-              className="flex-[2] px-6 py-3 bg-primary text-white rounded-xl font-black text-[10px] uppercase flex items-center justify-center gap-2 hover:bg-[#fe5000] transition-all shadow-lg shadow-primary/20"
+              className="flex-[2] px-6 py-3 bg-primary text-white rounded-xl font-black text-[10px] uppercase flex items-center justify-center gap-2 hover:bg-[#ff4d00] transition-all shadow-lg shadow-primary/20"
              >
               {t("delivery_card_accept")} <ArrowRight size={14} />
              </button>

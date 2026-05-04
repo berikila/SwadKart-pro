@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 import {
   User,
   Mail,
@@ -36,6 +37,8 @@ const Profile = () => {
     (state) => state.user,
   );
 
+  const { t } = useTranslation();
+
   // 🔍 Check Device Capability + Fetch Server Status
   useEffect(() => {
     const checkBiometricCapability = async () => {
@@ -59,7 +62,7 @@ const Profile = () => {
             config
           );
           setBioEnabled(data.isBiometricEnabled);
-          
+
           // Also sync to localStorage for app lock
           if (data.isBiometricEnabled && data.hasCredentials) {
             localStorage.setItem("isBiometricEnabled", "true");
@@ -165,11 +168,10 @@ const Profile = () => {
         {/* 👇 Messages Display Area */}
         {localMsg && (
           <div
-            className={`p-4 rounded-lg mb-6 border ${
-              localMsg.includes("Success") || localMsg.includes("Registered")
+            className={`p-4 rounded-lg mb-6 border ${localMsg.includes("Success") || localMsg.includes("Registered")
                 ? "bg-green-500/20 text-green-400 border-green-500/50"
                 : "bg-red-500/20 text-red-400 border-red-500/50"
-            }`}
+              }`}
           >
             {localMsg}
           </div>
@@ -314,8 +316,8 @@ const Profile = () => {
               </p>
               <span className="bg-blue-500/10 text-blue-400 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-blue-500/20">
                 {userInfo?.role === "restaurant_owner"
-                  ? "Restaurant Partner"
-                  : "Swad Club Member"}
+                  ? t("profile_restaurant_partner")
+                  : "Maed Club Member"}
               </span>
             </div>
 
@@ -327,9 +329,9 @@ const Profile = () => {
                     <Fingerprint size={24} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">App Lock</h3>
+                    <h3 className="font-bold text-white"> {t("profile_app_lock")} </h3>
                     <p className="text-xs text-gray-500">
-                      {isBiometricSupported ? "Biometric Login" : "Not Available"}
+                      {isBiometricSupported ? t("profile_biometric_login") : t("profile_not_available")}
                     </p>
                   </div>
                 </div>
@@ -339,20 +341,18 @@ const Profile = () => {
                   <button
                     onClick={handleBiometricToggle}
                     disabled={bioLoading}
-                    className={`w-14 h-8 flex items-center rounded-full p-1 cursor-pointer transition-colors ${
-                      bioLoading ? "opacity-50 cursor-wait" : ""
-                    } ${bioEnabled ? "bg-primary" : "bg-gray-700"}`}
+                    className={`w-14 h-8 flex items-center rounded-full p-1 cursor-pointer transition-colors ${bioLoading ? "opacity-50 cursor-wait" : ""
+                      } ${bioEnabled ? "bg-primary" : "bg-gray-700"}`}
                   >
                     <div
-                      className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform ${
-                        bioEnabled ? "translate-x-6" : "translate-x-0"
-                      }`}
+                      className={`bg-white w-6 h-6 rounded-full shadow-md transform transition-transform ${bioEnabled ? "translate-x-6" : "translate-x-0"
+                        }`}
                     ></div>
                   </button>
                 ) : (
                   <div className="flex items-center gap-1 text-gray-600">
                     <AlertTriangle size={14} />
-                    <span className="text-[10px] font-bold uppercase">Unsupported</span>
+                    <span className="text-[10px] font-bold uppercase"> {t("profile_unsupported")} </span>
                   </div>
                 )}
               </div>
@@ -365,14 +365,14 @@ const Profile = () => {
               </p>
             </div>
 
-            {/* 💳 SWAD WALLET */}
+            {/* 💳 Maed WALLET */}
             <div className="bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-[2.5rem] p-8 shadow-2xl relative overflow-hidden group">
               <div className="absolute -right-10 -top-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all"></div>
 
               <div className="flex justify-between items-start mb-6 relative z-10">
                 <div>
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] mb-1">
-                    Swad Balance
+                    Maed Balance
                   </p>
                   <h3 className="text-4xl font-black text-white italic tracking-tighter">
                     ₹{userInfo?.walletBalance || 0}
@@ -389,7 +389,7 @@ const Profile = () => {
                   Recent Activity
                 </p>
                 {userInfo?.walletTransactions &&
-                userInfo.walletTransactions.length > 0 ? (
+                  userInfo.walletTransactions.length > 0 ? (
                   userInfo.walletTransactions.slice(0, 3).map((txn, index) => (
                     <div
                       key={index}

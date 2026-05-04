@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 
 const Contact = () => {
   const { t } = useTranslation();
-    // ✅ Environment variables for Email & Phone
+  // ✅ Environment variables for Email & Phone
   const supportEmail =
     import.meta.env.VITE_SUPPORT_EMAIL || "support@swadkart.com";
-  const supportPhone = "+91 98765 43210";
+  const supportPhone = "+251717171717";
 
   // 📝 Form State
   const [formData, setFormData] = useState({
@@ -123,7 +123,7 @@ const Contact = () => {
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
                     {t("contact_service_hours")}
                   </p>
-                   <p className="text-sm font-bold text-gray-300">
+                  <p className="text-sm font-bold text-gray-300">
                     {t("contact_hours") || "10:00 AM - 11:00 PM"}
                   </p>
                 </div>
@@ -138,9 +138,9 @@ const Contact = () => {
                   <p className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">
                     {t("contact_hq_label")}
                   </p>
-                   <p className="text-sm font-bold text-gray-300">
+                  <p className="text-sm font-bold text-gray-300">
                     {t("contact_hq_address", "Addis Ababa, Ethiopia")}
-                   </p>
+                  </p>
                 </div>
               </div>
             </div>
@@ -205,16 +205,15 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="group w-full bg-primary hover:bg-[#fe5000] text-white py-4 rounded-xl font-extrabold text-xs uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 shadow-lg shadow-primary/20 transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group w-full bg-primary hover:bg-[#ff4d00] text-white py-4 rounded-xl font-extrabold text-xs uppercase tracking-[0.3em] transition-all duration-500 flex items-center justify-center gap-3 shadow-lg shadow-primary/20 transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? t("contact_dispatching") : t("contact_send_btn")}
                 <Send
                   size={18}
-                  className={`${
-                    loading
-                      ? "hidden"
-                      : "group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform"
-                  }`}
+                  className={`${loading
+                    ? "hidden"
+                    : "group-hover:translate-x-2 group-hover:-translate-y-1 transition-transform"
+                    }`}
                 />
               </button>
             </form>

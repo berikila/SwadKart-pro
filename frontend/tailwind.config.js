@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         // 🔥 Your Signature Colors
-        primary: "#2ca3cb", // SwadKart Teal
+        primary: "#ff7400", // MaedUS Teal
         secondary: "#1a1a1a", // Deep Dark
-        accent: "#fe5000", // Warm Orange (for ratings/badges/hover highlights)
+        accent: "#ff4d00", // Warm Orange (for ratings/badges/hover highlights)
 
         // 🌑 Neutral Palette for Professional Dark Mode
         dark: {

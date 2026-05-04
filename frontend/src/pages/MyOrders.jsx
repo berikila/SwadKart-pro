@@ -14,11 +14,13 @@ import {
 import { BASE_URL } from "../config";
 import { addToCart } from "../redux/cartSlice";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const MyOrders = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { userInfo } = useSelector((state) => state.user);
+  const { t } = useTranslation();
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -39,7 +41,7 @@ const MyOrders = () => {
           );
           setLoading(false);
         } catch (error) {
-          toast.error("Failed to load orders");
+          toast.error(t("myorders_failed_to_load"));
           setLoading(false);
         }
       };
@@ -63,10 +65,10 @@ const MyOrders = () => {
           })
         );
       });
-      toast.success("Order items added to cart! 🎉");
+      toast.success(t("myorders_added_to_cart"));
       navigate("/cart");
     } catch (err) {
-      toast.error("Failed to re-order");
+      toast.error(t("myorders_failed_reorder"));
     }
   };
 

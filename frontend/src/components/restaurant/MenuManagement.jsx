@@ -8,6 +8,7 @@ import {
   Trash2,
   Power,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const MenuManagement = ({
   menuItems,
@@ -17,6 +18,8 @@ const MenuManagement = ({
   handleReorder,
   handleToggleStock,
 }) => {
+  const { t } = useTranslation();
+
   // 🛡️ Ensure menuItems is an array to prevent crash
   const items = Array.isArray(menuItems) ? menuItems : [];
 
@@ -30,7 +33,7 @@ const MenuManagement = ({
         </h2>
         <button
           onClick={openAddModal}
-          className="bg-primary hover:bg-[#fe5000] text-white font-bold py-2 px-6 rounded-full flex items-center gap-2 shadow-lg transition-all active:scale-95"
+          className="bg-primary hover:bg-[#ff4d00] text-white font-bold py-2 px-6 rounded-full flex items-center gap-2 shadow-lg transition-all active:scale-95"
         >
           <PlusCircle size={20} /> {t("menu_management_add_item")}
         </button>
@@ -57,7 +60,7 @@ const MenuManagement = ({
                 className={`absolute bottom-2 left-2 p-2 rounded-lg flex items-center gap-2 text-[10px] font-black border z-10 transition-all shadow-lg backdrop-blur-sm ${
                   item.countInStock > 0
                     ? "bg-green-500/20 text-green-400 border-green-500/50"
-                    : "bg-red-500/20 text-[#fe5000] border-red-500/50"
+                    : "bg-red-500/20 text-[#ff4d00] border-red-500/50"
                 }`}
               >
                 <Power size={12} />{" "}
@@ -108,7 +111,7 @@ const MenuManagement = ({
                 </button>
                 <button
                   onClick={() => handleDeleteItem(item._id)}
-                  className="flex-1 bg-gray-800 hover:bg-[#fe5000] text-gray-300 hover:text-white py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all"
+                  className="flex-1 bg-gray-800 hover:bg-[#ff4d00] text-gray-300 hover:text-white py-2.5 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all"
                 >
                   <Trash2 size={14} /> Delete
                 </button>

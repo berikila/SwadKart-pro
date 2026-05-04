@@ -105,7 +105,7 @@ export const verifyPayment = async (req, res) => {
         // User Receipt
         sendEmail({
           email: order.user.email,
-          subject: `SwadKart: Payment Received! ✅ Order #${order._id
+          subject: `MaedUS: Payment Received! ✅ Order #${order._id
             .toString()
             .slice(-6)}`,
           html: getOrderConfirmationTemplate(updatedOrder, true),

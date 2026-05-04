@@ -46,7 +46,7 @@ const MenuItemCard = ({ item, onToggleStock, onEdit, onDelete }) => {
               className={`text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest border ${
                 item.isVeg
                     ? "bg-green-500/10 text-green-500 border-green-500/20"
-                    : "bg-red-500/10 text-[#fe5000] border-red-500/20"
+                    : "bg-red-500/10 text-[#ff4d00] border-red-500/20"
                }`}
              >
                {item.isVeg ? t("product_veg_label") : t("product_nonveg_label")}
@@ -78,7 +78,7 @@ const MenuItemCard = ({ item, onToggleStock, onEdit, onDelete }) => {
              </button>
              <button
               onClick={() => onDelete(item._id)}
-              className="flex-1 bg-gray-900 hover:bg-[#fe5000]/20 hover:text-[#fe5000] text-gray-500 p-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest"
+              className="flex-1 bg-gray-900 hover:bg-[#ff4d00]/20 hover:text-[#ff4d00] text-gray-500 p-2.5 rounded-xl transition-all flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest"
              >
                <Trash2 size={14} /> {t("menu_item_delete_btn")}
              </button>

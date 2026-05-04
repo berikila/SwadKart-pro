@@ -4,7 +4,7 @@ import { Check, Copy } from "lucide-react";
 import confetti from "canvas-confetti"; // 👈 Import Confetti
 
 const SuccessScreen = ({ countdown, paymentDetails, totalPrice }) => {
-const { t } = useTranslation();
+  const { t } = useTranslation();
   useEffect(() => {
     // 🎉 Confetti Animation Logic
     const duration = 3 * 1000;
@@ -39,7 +39,7 @@ const { t } = useTranslation();
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(paymentDetails.id);
-    alert("Payment ID Copied!");
+    alert(t("success_screen_payment_copied"));
   };
 
   return (
@@ -69,14 +69,14 @@ const { t } = useTranslation();
       {/* Bottom Receipt Card */}
       <div className="w-full max-w-sm bg-white rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.2)] text-gray-800 transform transition-all hover:scale-[1.02]">
         <div className="flex justify-between items-center mb-1 font-black text-xl text-black border-b border-gray-100 pb-4">
-          <span className="tracking-tighter italic">SWADKART</span>
+          <span className="tracking-tighter italic">Maedus</span>
           <span className="text-primary">Br{totalPrice}</span>
         </div>
 
         <div className="py-4 space-y-3">
           <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
             <span>{t("success_status_label")}</span>
-            <span className="text-green-600">Paid & Confirmed</span>
+            <span className="text-green-600">{t("success_paid_confirmed")}</span>
           </div>
           <div className="flex justify-between text-xs font-bold text-gray-400 uppercase tracking-widest">
             <span>{t("success_date_label")}</span>

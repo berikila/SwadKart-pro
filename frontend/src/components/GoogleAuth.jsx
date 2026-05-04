@@ -3,9 +3,9 @@ import { auth, googleProvider } from "../utils/firebaseConfig";
 import { signInWithPopup } from "firebase/auth";
 import { toast } from "react-hot-toast";
 import { useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { setCredentials } from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import { BASE_URL } from "../config";
 import { Phone, ArrowRight, X } from "lucide-react";
 
@@ -151,7 +151,7 @@ const GoogleAuth = () => {
                 />
                 <input
                   type="tel"
-                  placeholder="98765 43210"
+                  placeholder={t("google_auth_code_placeholder")}
                   maxLength={10}
                   className="w-full bg-black border border-gray-800 p-4 pl-12 rounded-xl text-white outline-none focus:border-primary font-bold tracking-widest transition-all"
                   value={phoneNumber}
@@ -164,7 +164,7 @@ const GoogleAuth = () => {
               <button
                 onClick={handleFinalRegister}
                 disabled={loading}
-                className="w-full bg-primary hover:bg-[#fe5000] text-white py-4 rounded-xl font-black uppercase text-xs tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-95 flex justify-center items-center gap-2"
+                className="w-full bg-primary hover:bg-[#ff4d00] text-white py-4 rounded-xl font-black uppercase text-xs tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-95 flex justify-center items-center gap-2"
               >
                 {loading ? (
                   "Creating..."

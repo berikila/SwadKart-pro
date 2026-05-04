@@ -150,7 +150,7 @@ const ChatBot = () => {
             <button
               onClick={handleSend}
               disabled={loading || !input.trim()}
-              className="bg-primary hover:bg-[#fe5000] text-white p-3.5 rounded-2xl transition-all disabled:opacity-50 disabled:grayscale shadow-xl shadow-primary/20 active:scale-90 hover:-translate-y-1"
+              className="bg-primary hover:bg-[#ff4d00] text-white p-3.5 rounded-2xl transition-all disabled:opacity-50 disabled:grayscale shadow-xl shadow-primary/20 active:scale-90 hover:-translate-y-1"
             >
               <Send size={20} />
             </button>
@@ -160,7 +160,7 @@ const ChatBot = () => {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-primary hover:bg-[#fe5000] text-white p-5 rounded-[1.8rem] shadow-2xl shadow-primary/40 transition-all hover:scale-110 active:scale-95 group relative z-50 hover:rotate-3"
+        className="bg-primary hover:bg-[#ff4d00] text-white p-5 rounded-[1.8rem] shadow-2xl shadow-primary/40 transition-all hover:scale-110 active:scale-95 group relative z-50 hover:rotate-3"
       >
         {isOpen ? (
           <X size={28} />

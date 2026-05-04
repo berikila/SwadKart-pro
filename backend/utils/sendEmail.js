@@ -27,16 +27,15 @@ const sendEmail = async (options) => {
     const htmlContent = options.html
       ? options.html
       : `<html><body style="font-family: Arial, sans-serif; line-height: 1.6;">
-          <p>${
-            options.message
-              ? options.message.replace(/\n/g, "<br>")
-              : "No message content."
-          }</p>
+          <p>${options.message
+        ? options.message.replace(/\n/g, "<br>")
+        : "No message content."
+      }</p>
         </body></html>`;
 
     const data = {
       sender: {
-        name: "SwadKart Support",
+        name: "MaedUS Support",
         email: senderEmail, // ✅ Sirf .env se lega (Perfect!)
       },
       to: [
@@ -45,7 +44,7 @@ const sendEmail = async (options) => {
           name: options.email ? options.email.split("@")[0] : "User",
         },
       ],
-      subject: options.subject || "SwadKart Notification",
+      subject: options.subject || "MaedUS Notification",
       htmlContent: htmlContent,
     };
 

@@ -44,6 +44,7 @@ const AddressMap = ({
   handleCurrentLocation,
   loadingLocation,
 }) => {
+  const { t } = useTranslation();
   const LocationMarker = () => {
     useMapEvents({
       click(e) {
@@ -66,7 +67,7 @@ const AddressMap = ({
         </div>
         <input
           type="text"
-          placeholder={t("address_map_search_area__e_g__bole__addis_ababa" )}
+          placeholder={t("address_map_search_area__e_g__bole__addis_ababa")}
           className="w-full bg-black/50 text-white pl-12 pr-28 py-4 rounded-xl border border-gray-800 focus:border-primary outline-none transition-all shadow-lg text-[11px] font-bold uppercase tracking-tight placeholder:text-gray-700"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -104,7 +105,7 @@ const AddressMap = ({
           {/* TileLayer with Dark Filter via CSS below */}
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution="&copy; SwadKart Maps"
+            attribution="&copy; Ma'edus Maps"
           />
           <ChangeView center={mapCenter} />
           <LocationMarker />
@@ -137,7 +138,7 @@ const AddressMap = ({
           <Navigation size={18} className="group-hover:animate-bounce" />
         )}
         <span>
-          {loadingLocation ? "Scanning Grid..." : "Use My Current Location"}
+          {loadingLocation ? t("addressmap_scanning_grid") : t("addressmap_use_current_location")}
         </span>
       </button>
     </div>

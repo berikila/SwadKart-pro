@@ -34,7 +34,7 @@ const ProductCard = ({ product }) => {
         {/* 🚫 SOLD OUT OVERLAY */}
         {product.countInStock === 0 && (
           <div className="absolute inset-0 bg-black/60 flex items-center justify-center z-10">
-            <span className="text-[#fe5000] font-black text-xl border-4 border-red-500 px-4 py-1 -rotate-12 uppercase tracking-widest shadow-xl backdrop-blur-sm">
+            <span className="text-[#ff4d00] font-black text-xl border-4 border-red-500 px-4 py-1 -rotate-12 uppercase tracking-widest shadow-xl backdrop-blur-sm">
               {t("product_card_sold_out")}
             </span>
           </div>

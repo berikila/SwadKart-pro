@@ -99,7 +99,7 @@ const OrderSummary = ({
                   <button
                    onClick={placeOrderHandler}
                    disabled={isProcessing}
-                   className="w-full bg-primary hover:bg-[#fe5000] text-white py-5 rounded-xl font-extrabold uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 transition-all shadow-lg shadow-primary/25 active:scale-95 disabled:opacity-50 disabled:grayscale group"
+                   className="w-full bg-primary hover:bg-[#ff4d00] text-white py-5 rounded-xl font-extrabold uppercase text-xs tracking-[0.2em] flex items-center justify-center gap-3 transition-all shadow-lg shadow-primary/25 active:scale-95 disabled:opacity-50 disabled:grayscale group"
                    >
                     {isProcessing ? (
                          <div className="flex items-center gap-2">

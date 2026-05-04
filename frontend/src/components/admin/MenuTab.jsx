@@ -318,7 +318,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
                           ),
                         })
                       }
-                      className="text-[#fe5000] p-2 hover:bg-red-500/10 rounded-lg transition-all"
+                      className="text-[#ff4d00] p-2 hover:bg-red-500/10 rounded-lg transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -375,7 +375,7 @@ const MenuTab = ({ restaurants, userInfo }) => {
                           addons: newItem.addons.filter((_, idx) => idx !== i),
                         })
                       }
-                      className="text-[#fe5000] p-2 hover:bg-red-500/10 rounded-lg transition-all"
+                      className="text-[#ff4d00] p-2 hover:bg-red-500/10 rounded-lg transition-all"
                     >
                       <Trash2 size={16} />
                     </button>
