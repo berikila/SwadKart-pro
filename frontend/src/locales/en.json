@@ -850,5 +850,13 @@
     "profile_password_confirm_placeholder": "Confirm new password",
     "google_auth_code_placeholder": "98765 43210",
     "payment_chapa_online": "Chapa Online Payment",
-    "place_order_secure_chapa": "Chapa • Telebirr • CBE • Cards"
+    "place_order_secure_chapa": "Chapa • Telebirr • CBE • Cards",
+    "payment_verifying": "Verifying Payment",
+    "payment_verifying_desc": "Please wait while we confirm your transaction...",
+    "payment_success": "Payment Successful!",
+    "payment_success_desc": "Your order has been confirmed.",
+    "payment_redirecting_orders": "Redirecting to your orders...",
+    "payment_failed": "Payment Failed",
+    "payment_failed_desc": "Your payment could not be processed.",
+    "payment_redirecting_cart": "Redirecting back to cart..."
 }

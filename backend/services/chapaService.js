@@ -1,79 +1,84 @@
-import { Chapa } from "chapa-nodejs";
+import axios from "axios";
+import { v4 as uuidv4 } from "uuid";
 
-const chapa = new Chapa({
-  secretKey: process.env.CHAPA_SECRET_KEY,
-});
+const CHAPA_BASE_URL = process.env.CHAPA_BASE_URL || "https://api.chapa.co/v1";
 
 /**
- * Initialize a Chapa transaction and return the checkout URL.
- * @param {object} params
- * @param {string} params.firstName
- * @param {string} params.lastName
- * @param {string} params.email
- * @param {string} [params.phoneNumber] - Ethiopian format: 09XXXXXXXX or 07XXXXXXXX
- * @param {string} params.amount - Total amount in ETB
- * @param {string} params.txRef - Unique transaction reference
- * @param {string} params.callbackUrl - URL for webhook/callback after payment
- * @param {string} params.returnUrl - URL user is redirected to after payment
- * @param {string} [params.description] - Order description shown on checkout
- * @returns {Promise<{ checkoutUrl: string }>}
+ * Initialize a Chapa transaction.
+ * Returns { checkoutUrl, txRef }
  */
 const initializeTransaction = async (params) => {
   try {
-    const response = await chapa.initialize({
+    const tx_ref = `swadkart-${uuidv4()}`;
+
+    const payload = {
+      amount: String(params.amount), // Chapa expects string
+      currency: "ETB",
+      email: params.email,
       first_name: params.firstName,
       last_name: params.lastName,
-      email: params.email,
-      phone_number: params.phoneNumber || null,
-      currency: "ETB",
-      amount: params.amount,
-      tx_ref: params.txRef,
-      callback_url: params.callbackUrl,
-      return_url: params.returnUrl,
+      phone_number: params.phoneNumber || null, // format: 09xxxxxxxx
+      tx_ref,
+      callback_url: `${process.env.SERVER_URL || process.env.FRONTEND_URL || "http://localhost:5000"}/api/v1/payment/chapa/callback`,
+      return_url: `${process.env.FRONTEND_URL || "http://localhost:5173"}/payment/verify?tx_ref=${tx_ref}`,
       customization: {
-        title: "MaedUS - Food Delivery",
-        description: params.description || "Order payment",
-      },
-    });
+        title: "SwadKart Food Delivery",
+        description: params.description || "Pay for your food order",
+       },
+     };
 
-    if (response?.data?.checkout_url) {
-      return { checkoutUrl: response.data.checkout_url };
-    }
+    const { data } = await axios.post(
+      `${CHAPA_BASE_URL}/transaction/initialize`,
+      payload,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.CHAPA_SECRET_KEY}`,
+          "Content-Type": "application/json",
+          },
+        }
+      );
 
-    throw new Error("Chapa did not return a checkout URL");
-  } catch (error) {
-    console.error("[Chapa] Initialize error:", error.message);
+    return {
+      checkoutUrl: data.data.checkout_url,
+      txRef: tx_ref,
+      };
+   } catch (error) {
+    console.error("[Chapa] Initialize error:", error.response?.data || error.message);
     throw error;
-  }
+   }
 };
 
 /**
  * Verify a Chapa transaction by tx_ref.
- * @param {string} txRef - Transaction reference
- * @returns {Promise<object>} - Transaction details including status
+ * Returns { success, status, data }
  */
 const verifyTransaction = async (txRef) => {
   try {
-    const response = await chapa.verify({ tx_ref: txRef });
+    const { data } = await axios.get(
+      `${CHAPA_BASE_URL}/transaction/verify/${txRef}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.CHAPA_SECRET_KEY}`,
+          },
+        }
+      );
 
-    if (response?.data) {
-      return {
-        success: response.data.status === "successful",
-        data: response.data,
+    const chapaStatus = data.data.status; // 'success' | 'failed'
+    return {
+      success: chapaStatus === "success",
+      status: chapaStatus,
+      data: data.data,
       };
-    }
-
-    throw new Error("Chapa verification returned no data");
-  } catch (error) {
-    console.error("[Chapa] Verify error:", error.message);
+   } catch (error) {
+    console.error("[Chapa] Verify error:", error.response?.data || error.message);
     throw error;
-  }
+   }
 };
 
 /**
  * Verify webhook signature to ensure the request is from Chapa.
  * @param {string} payload - Raw request body (string)
- * @param {string} signature - X-Chapa-Token or X-Chapa-Signature header value
+ * @param {string} signature - X-Chapa-Signature header value
  * @param {string} secret - CHAPA_WEBHOOK_SECRET env var
  * @returns {boolean}
  */
@@ -82,14 +87,14 @@ const verifyWebhookSignature = (payload, signature, secret) => {
 
   const crypto = await import("crypto");
   const expected = crypto.default
-    .createHmac("sha256", secret)
-    .update(payload)
-    .digest("hex");
+      .createHmac("sha256", secret)
+      .update(payload)
+      .digest("hex");
 
   return crypto.default.timingSafeEqual(
     Buffer.from(signature, "hex"),
     Buffer.from(expected, "hex")
-  );
+    );
 };
 
-export { chapa, initializeTransaction, verifyTransaction, verifyWebhookSignature };
+export { initializeTransaction, verifyTransaction, verifyWebhookSignature };

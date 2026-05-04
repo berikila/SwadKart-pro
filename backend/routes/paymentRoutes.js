@@ -9,6 +9,7 @@ import {
   createChapaOrder,
   verifyChapaPayment,
   getChapaKey,
+  chapaCallback,
   chapaWebhook,
 } from "../controllers/paymentController.js";
 
@@ -16,7 +17,7 @@ import {
 import { protect } from "../middleware/authMiddleware.js";
 
 // ============================================================
-// 💳 RAZORPAY PAYMENT PROTOCOLS
+// 💳 RAZORPAY PAYMENT PROTOCOLS (Fallback)
 // ============================================================
 
 /**
@@ -53,20 +54,27 @@ router.route("/chapa/key").get(protect, getChapaKey);
 
 /**
  * @desc    Initialize Chapa transaction & get checkout URL
- * @route   POST /api/v1/payment/chapa/create-order
+ * @route   POST /api/v1/payment/chapa/initialize
  * @access  Private
  */
-router.route("/chapa/create-order").post(protect, createChapaOrder);
+router.route("/chapa/initialize").post(protect, createChapaOrder);
 
 /**
- * @desc    Verify Chapa payment after redirect/callback
- * @route   POST /api/v1/payment/chapa/verify
+ * @desc    Verify Chapa payment by tx_ref (frontend verify page)
+ * @route   GET /api/v1/payment/chapa/verify/:tx_ref
  * @access  Private
  */
-router.route("/chapa/verify").post(protect, verifyChapaPayment);
+router.route("/chapa/verify/:tx_ref").get(protect, verifyChapaPayment);
 
 /**
- * @desc    Chapa Webhook endpoint (no auth — verified via webhook secret)
+ * @desc    Chapa callback (GET — Chapa calls after payment)
+ * @route   GET /api/v1/payment/chapa/callback
+ * @access  Public (Chapa callback)
+ */
+router.route("/chapa/callback").get(chapaCallback);
+
+/**
+ * @desc    Chapa Webhook (POST — async payment confirmations)
  * @route   POST /api/v1/payment/chapa/webhook
  * @access  Public (webhook)
  */

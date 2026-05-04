@@ -1,5 +1,6 @@
 import Razorpay from "razorpay";
 import Order from "../models/orderModel.js";
+import Payment from "../models/paymentModel.js";
 import Restaurant from "../models/restaurantModel.js";
 import User from "../models/userModel.js";
 import Coupon from "../models/couponModel.js";
@@ -169,214 +170,230 @@ export const verifyPayment = async (req, res) => {
 };
 
 // ============================================================
+
+// ============================================================
 // 💳 CHAPA PAYMENT PROTOCOLS (Ethiopian Payment Gateway)
 // ============================================================
 
-// @desc    Get Chapa Public Key for Frontend (if needed for popup integration)
+// @desc    Get Chapa Public Key for Frontend (popup integration)
 export const getChapaKey = (req, res) => {
   res.status(200).json({ key: process.env.CHAPA_PUBLIC_KEY });
 };
 
 // @desc    Initialize Chapa Transaction & Get Checkout URL
+// POST /api/v1/payment/chapa/initialize
 export const createChapaOrder = async (req, res) => {
   try {
     const { amount, orderId, firstName, lastName, email, phone, description } = req.body;
 
-    // Generate unique transaction reference
-    const txRef = `SWAD-${orderId}-${Date.now()}`;
+    const order = await Order.findById(orderId);
+    if (!order) return res.status(404).json({ success: false, message: "Order not found" });
 
-    // Build callback and return URLs (adjust FRONTEND_URL in .env)
-    const baseUrl = process.env.FRONTEND_URL || "http://localhost:5173";
-    const callbackUrl = `${baseUrl}/api/chapa/callback`;
-    const returnUrl = `${baseUrl}/order/${orderId}`;
-
-    const { checkoutUrl } = await initializeTransaction({
+    const { checkoutUrl, txRef } = await initializeTransaction({
       firstName,
       lastName,
       email,
       phoneNumber: phone,
       amount: String(amount),
-      txRef,
-      callbackUrl,
-      returnUrl,
-      description: description || "Order payment",
-    });
+      description: description || `SwadKart Order #${order._id.toString().slice(-6)}`,
+     });
 
-    // Store tx_ref on the order so we can verify later
-    const order = await Order.findById(orderId);
-    if (!order) return res.status(404).json({ success: false, message: "Order not found" });
-
-    order.paymentResult = {
-      id: txRef,
+     // Save pending payment record
+    await Payment.create({
+      orderId: order._id,
+      userId: req.user._id,
+      tx_ref: txRef,
+      amount: Number(amount),
+      currency: "ETB",
       status: "pending",
-      provider: "chapa",
-    };
-    await order.save();
+      });
 
     res.status(200).json({
       success: true,
       checkoutUrl,
       txRef,
-    });
-  } catch (error) {
+      });
+   } catch (error) {
     console.error("[Chapa] Initiation Error:", error);
     res.status(500).json({
       success: false,
       message: "Handshake with Chapa payment gateway failed.",
-    });
-  }
+      });
+    }
 };
 
-// @desc    Verify Chapa Payment after redirect/callback
+// @desc    Verify Chapa Payment by tx_ref (GET — used by frontend verify page)
+// GET /api/v1/payment/chapa/verify/:tx_ref
 export const verifyChapaPayment = async (req, res) => {
   try {
-    const { txRef, orderId } = req.body;
+    const { tx_ref } = req.params;
 
-    // 1. Verify with Chapa API
-    const { success, data } = await verifyTransaction(txRef);
+     // Call Chapa verify endpoint
+    const { success, status, data } = await verifyTransaction(tx_ref);
 
-    if (!success) {
-      return res.status(400).json({ success: false, message: "Payment verification failed" });
-    }
-
-    // 2. Get order and mark as paid (idempotent — skip if already paid)
-    const order = await Order.findById(orderId).populate("user", "name email");
-    if (!order) return res.status(404).json({ message: "Order not found" });
-
-    if (order.isPaid) {
-      return res.status(200).json({
-        success: true,
-        message: "Order already paid",
-        order,
-      });
-    }
-
-    // 3. Mark as Paid
-    order.isPaid = true;
-    order.paidAt = Date.now();
-    order.paymentResult = {
-      id: data.reference || txRef,
-      status: "successful",
-      provider: "chapa",
-      update_time: data.created_at,
-      email_address: data.email || order.user.email,
-    };
-
-    const updatedOrder = await order.save();
-
-    // 4. Coupon Protocol: Mark as used
-    if (order.couponCode) {
-      await Coupon.findOneAndUpdate(
-        { code: order.couponCode.toUpperCase() },
-        { $addToSet: { usedBy: order.user._id } }
+     // Update Payment doc
+    const payment = await Payment.findOneAndUpdate(
+       { tx_ref },
+       {
+        status: status === "success" ? "success" : "failed",
+        chapa_ref_id: data.reference || null,
+         },
+       { new: true }
       );
-    }
 
-    // 5. Real-time Socket: Notify Restaurant
-    if (req.io && order.orderItems.length > 0) {
-      const restaurantId = order.orderItems[0].restaurant;
-      const restaurantDoc = await Restaurant.findById(restaurantId);
-      if (restaurantDoc?.owner) {
-        req.io.to(restaurantDoc.owner.toString()).emit("orderUpdated", updatedOrder);
-        req.io.to(orderId).emit("orderUpdated", updatedOrder);
+    if (!payment) {
+      return res.status(404).json({ success: false, error: "Transaction not found" });
       }
-    }
 
-    // 6. Email Dispatch (Non-blocking)
-    try {
-      sendEmail({
-        email: order.user.email,
-        subject: `MaedUS: Payment Received! ✅ Order #${order._id.toString().slice(-6)}`,
-        html: getOrderConfirmationTemplate(updatedOrder, true),
-      });
+     // If paid — update Order status
+    if (status === "success") {
+      const order = await Order.findById(payment.orderId).populate("user", "name email");
 
-      User.findOne({ role: "admin" }).then((admin) => {
-        if (admin)
+      if (order && !order.isPaid) {
+        order.isPaid = true;
+        order.paidAt = Date.now();
+        order.paymentResult = {
+          id: data.reference || tx_ref,
+          status: "successful",
+          provider: "chapa",
+          update_time: data.created_at,
+          email_address: data.email || order.user?.email,
+          };
+        await order.save();
+
+         // Coupon Protocol: Mark as used
+        if (order.couponCode) {
+          await Coupon.findOneAndUpdate(
+              { code: order.couponCode.toUpperCase() },
+              { $addToSet: { usedBy: order.user._id } }
+             );
+            }
+
+         // Real-time Socket: Notify Restaurant
+        if (req.io && order.orderItems.length > 0) {
+          const restaurantId = order.orderItems[0].restaurant;
+          const restaurantDoc = await Restaurant.findById(restaurantId);
+          if (restaurantDoc?.owner) {
+            req.io.to(restaurantDoc.owner.toString()).emit("orderUpdated", order);
+            req.io.to(order._id.toString()).emit("orderUpdated", order);
+             }
+            }
+
+         // Email Dispatch (Non-blocking)
+        try {
           sendEmail({
-            email: admin.email,
-            subject: `💰 Revenue Alert: Order #${order._id.toString().slice(-6)}`,
-            html: getAdminOrderAlertTemplate(updatedOrder),
-          });
-      });
+            email: order.user?.email,
+            subject: `MaedUS: Payment Received! ✅ Order #${order._id.toString().slice(-6)}`,
+            html: getOrderConfirmationTemplate(order, true),
+             });
 
-      const restaurantId = order.orderItems[0].restaurant;
-      Restaurant.findById(restaurantId)
-        .populate("owner")
-        .then((restro) => {
-          if (restro?.owner?.email && !restro.owner.email.includes("@dummy")) {
-            sendEmail({
-              email: restro.owner.email,
-              subject: `💰 New Paid Order for ${restro.name}`,
-              html: getRestaurantOrderAlertTemplate(updatedOrder, restro.name),
-            });
+          User.findOne({ role: "admin" }).then((admin) => {
+            if (admin)
+              sendEmail({
+                email: admin.email,
+                subject: `💰 Revenue Alert: Order #${order._id.toString().slice(-6)}`,
+                html: getAdminOrderAlertTemplate(order),
+                 });
+              });
+
+          const restaurantId = order.orderItems[0].restaurant;
+          Restaurant.findById(restaurantId)
+              .populate("owner")
+              .then((restro) => {
+               if (restro?.owner?.email && !restro.owner.email.includes("@dummy")) {
+                sendEmail({
+                  email: restro.owner.email,
+                  subject: `💰 New Paid Order for ${restro.name}`,
+                  html: getRestaurantOrderAlertTemplate(order, restro.name),
+                   });
+                  }
+                });
+           } catch (err) {
+          console.error("Alert System Delay:", err.message);
           }
-        });
-    } catch (err) {
-      console.error("Alert System Delay:", err.message);
-    }
+        }
+       }
 
-    res.status(200).json({
-      success: true,
-      message: "Payment confirmed via Chapa",
-      order: updatedOrder,
-    });
-  } catch (error) {
+    res.json({ success: true, status, payment });
+    } catch (error) {
     console.error("[Chapa] Verification Error:", error);
     res.status(500).json({ success: false, message: "System failure during verification" });
-  }
+    }
 };
 
-// @desc    Chapa Webhook Handler (async payment confirmations)
+// @desc    Chapa Callback (Chapa sends GET with query params after payment)
+// GET /api/v1/payment/chapa/callback?trx_ref=...&ref_id=...&status=...
+export const chapaCallback = async (req, res) => {
+  try {
+    const { trx_ref, ref_id, status } = req.query; // Chapa sends as GET query params
+
+    if (status === "success") {
+      await Payment.findOneAndUpdate(
+          { tx_ref: trx_ref },
+          { status: "success", chapa_ref_id: ref_id },
+          { new: true }
+         );
+
+       // Update order as well
+      const payment = await Payment.findOne({ tx_ref: trx_ref });
+      if (payment) {
+        const order = await Order.findById(payment.orderId);
+        if (order && !order.isPaid) {
+          order.isPaid = true;
+          order.paidAt = Date.now();
+          order.paymentResult = {
+            id: ref_id || trx_ref,
+            status: "successful",
+            provider: "chapa",
+             };
+          await order.save();
+          }
+        }
+       }
+
+    res.status(200).send("OK"); // Always respond 200 to Chapa
+    } catch (error) {
+    console.error("[Chapa] Callback Error:", error);
+    res.status(200).send("OK"); // Still 200 to prevent retries on our error
+    }
+};
+
+// @desc    Chapa Webhook Handler (POST — async payment confirmations)
+// POST /api/v1/payment/chapa/webhook
 export const chapaWebhook = async (req, res) => {
   try {
     const { event, data } = req.body;
 
-    // Only handle successful payment events
+     // Only handle successful payment events
     if (event !== "payment.completed" && event !== "transaction.completed") {
       return res.status(200).json({ received: true });
-    }
+      }
 
     const txRef = data.tx_ref || data.reference;
-    if (!txRef) return res.status(400).json({ received: false, message: "Missing tx_ref" });
+    if (!txRef) return res.status(200).json({ received: true });
 
-    // Extract orderId from tx_ref (format: SWAD-<orderId>-<timestamp>)
-    const parts = txRef.split("-");
-    if (parts.length < 2) return res.status(200).json({ received: true });
-    const orderId = parts[1];
-
-    // Idempotent: check if already paid
-    const order = await Order.findById(orderId);
-    if (!order) return res.status(200).json({ received: true });
-    if (order.isPaid) return res.status(200).json({ received: true });
-
-    // Verify with Chapa API before marking paid
-    const { success } = await verifyTransaction(txRef);
-    if (!success) return res.status(200).json({ received: true, note: "Verification failed" });
-
-    order.isPaid = true;
-    order.paidAt = Date.now();
-    order.paymentResult = {
-      id: data.reference || txRef,
-      status: "successful",
-      provider: "chapa",
-      update_time: data.created_at,
-      email_address: data.email,
-    };
-    await order.save();
-
-    // Notify via socket if server available
-    if (req.io && order.orderItems.length > 0) {
-      const restaurantId = order.orderItems[0].restaurant;
-      const restaurantDoc = await Restaurant.findById(restaurantId);
-      if (restaurantDoc?.owner) {
-        req.io.to(restaurantDoc.owner.toString()).emit("orderUpdated", order);
-        req.io.to(orderId.toString()).emit("orderUpdated", order);
+     // Idempotent: check if already processed
+    const existing = await Payment.findOne({ tx_ref: txRef });
+    if (existing && existing.status === "success") {
+      return res.status(200).json({ received: true });
       }
-    }
+
+     // Verify with Chapa API before marking paid
+    const { success, status } = await verifyTransaction(txRef);
+    if (status !== "success") {
+      return res.status(200).json({ received: true, note: "Verification failed" });
+      }
+
+     // Update payment record
+    await Payment.findOneAndUpdate(
+       { tx_ref: txRef },
+       { status: "success", chapa_ref_id: data.reference || null },
+       { upsert: true, new: true }
+      );
 
     res.status(200).json({ received: true });
-  } catch (error) {
+    } catch (error) {
     console.error("[Chapa] Webhook Error:", error);
-    res.status(500).json({ received: false, message: error.message });
-  }
+    res.status(200).json({ received: true }); // Always 200 to prevent retries
+    }
 };

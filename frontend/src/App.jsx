@@ -28,6 +28,7 @@ const DeliveryPartnerDashboard = lazy(
 );
 const InfoPage = lazy(() => import("./pages/InfoPage"));
 const Contact = lazy(() => import("./pages/Contact"));
+const PaymentVerify = lazy(() => import("./pages/PaymentVerify"));
 
 // Components
 import Navbar from "./components/Navbar";
@@ -248,6 +249,9 @@ function App() {
                 />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/page/:type" element={<InfoPage />} />
+
+                  {/* Payment Verify (public — Chapa redirect lands here) */}
+                  <Route path="/payment/verify" element={<PaymentVerify />} />
 
                 {/* User Protected Routes */}
                 <Route element={<PrivateRoute />}>

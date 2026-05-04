@@ -850,5 +850,13 @@
     "profile_password_confirm_placeholder": "አዲሱን ይለፍ ቃል ያረጋግጡ",
     "google_auth_code_placeholder": "98765 43210",
     "payment_chapa_online": "ክፃ አስክሬ ማስፈጽሚያ ክፍያ",
-    "place_order_secure_chapa": "ክፃ • ቲልቢር • ኬቢኢ • ካርዶች"
+    "place_order_secure_chapa": "ክፃ • ቲልቢር • ኬቢኢ • ካርዶች",
+    "payment_verifying": "ክፍያ እየተረጋገጠ ነው",
+    "payment_verifying_desc": "እባክዎ ይጠብቁ...",
+    "payment_success": "ክፍያ ተሳክቷል!",
+    "payment_success_desc": "ኦርደርዎ ተረጋግጧል።",
+    "payment_redirecting_orders": "ወደ ኦርደሮችዎ እየተዛወርን ነው...",
+    "payment_failed": "ክፍያ አልተሳካም",
+    "payment_failed_desc": "ክፍያዎን ማቀናብር አልተሳካም።",
+    "payment_redirecting_cart": "ወደ ካርት እየተዛወርን ነው..."
 }
