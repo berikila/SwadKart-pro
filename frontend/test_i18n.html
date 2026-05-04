@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18n Test Page</title>
+    <script src="https://unpkg.com/i18next@26.0.8/i18next.min.js"></script>
+    <script src="https://unpkg.com/react-i18next@17.0.6/dist/react-i18next.umd.min.js"></script>
+</head>
+<body>
+    <h1>i18n Language Toggle Test</h1>
+    <div id="root"></div>
+    
+    <script type="module">
+        // Simplified test to check if i18n can toggle languages
+        console.log('Testing i18n...');
+        
+        // Load test data
+        const en = {
+            test: "Hello"
+        };
+        
+        const am = {
+            test: "ሰላም"
+        };
+        
+        // Initialize i18n
+        i18next.init({
+            resources: {
+                en: { translation: en },
+                am: { translation: am }
+            },
+            lng: 'en',
+            fallbackLng: 'en'
+        });
+        
+        console.log('Initial language:', i18next.language);
+        console.log('Translation (en):', i18next.t('test'));
+        
+        // Change language
+        i18next.changeLanguage('am');
+        
+        console.log('After change language:', i18next.language);
+        console.log('Translation (am):', i18next.t('test'));
+        
+        // Test again
+        i18next.changeLanguage('en');
+        console.log('After change back:', i18next.language);
+        console.log('Translation (en again):', i18next.t('test'));
+        
+        alert('Check console for i18n test results!');
+    </script>
+</body>
+</html>

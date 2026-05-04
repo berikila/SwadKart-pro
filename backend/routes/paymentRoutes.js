@@ -6,6 +6,10 @@ import {
   createRazorpayOrder,
   verifyPayment,
   getRazorpayKey,
+  createChapaOrder,
+  verifyChapaPayment,
+  getChapaKey,
+  chapaWebhook,
 } from "../controllers/paymentController.js";
 
 // 🛡️ Auth Middleware
@@ -35,6 +39,38 @@ router.route("/create-order").post(protect, createRazorpayOrder);
  * @access  Private
  */
 router.route("/verify").post(protect, verifyPayment);
+
+// ============================================================
+// 💳 CHAPA PAYMENT PROTOCOLS (Ethiopian Payment Gateway)
+// ============================================================
+
+/**
+ * @desc    Fetch Chapa Public Key for Frontend
+ * @route   GET /api/v1/payment/chapa/key
+ * @access  Private
+ */
+router.route("/chapa/key").get(protect, getChapaKey);
+
+/**
+ * @desc    Initialize Chapa transaction & get checkout URL
+ * @route   POST /api/v1/payment/chapa/create-order
+ * @access  Private
+ */
+router.route("/chapa/create-order").post(protect, createChapaOrder);
+
+/**
+ * @desc    Verify Chapa payment after redirect/callback
+ * @route   POST /api/v1/payment/chapa/verify
+ * @access  Private
+ */
+router.route("/chapa/verify").post(protect, verifyChapaPayment);
+
+/**
+ * @desc    Chapa Webhook endpoint (no auth — verified via webhook secret)
+ * @route   POST /api/v1/payment/chapa/webhook
+ * @access  Public (webhook)
+ */
+router.route("/chapa/webhook").post(chapaWebhook);
 
 // 🚀 Export for Server.js
 export default router;

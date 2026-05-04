@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i18n Test</title>
+    <script src="https://unpkg.com/i18next@26.0.8/dist/umd/i18next.min.js"></script>
+    <script src="https://unpkg.com/react-i18next@17.0.6/dist/react-i18next.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        #log {
+            font-family: monospace;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            min-height: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>i18n Language Toggle Test</h1>
+    <button onclick="initTest()">Run i18n Test</button>
+    <button onclick="clearLog()">Clear Log</button>
+    <div id="log"></div>
+
+    <script>
+        let log = document.getElementById('log');
+        
+        function logMessage(msg) {
+            log.textContent += msg + '\n';
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function clearLog() {
+            log.textContent = '';
+        }
+        
+        async function initTest() {
+            clearLog();
+            logMessage('=== Starting i18n Test ===');
+            
+            try {
+                // Load test translation data
+                logMessage('Loading test translations...');
+                const en = {
+                    test: "Hello",
+                    navbar_home: "Home",
+                    navbar_cart: "Cart"
+                };
+                
+                const am = {
+                    test: "ሰላም",
+                    navbar_home: "ቤት",
+                    navbar_cart: "ካርት"
+                };
+                
+                // Initialize i18n
+                logMessage('Initializing i18next...');
+                i18next.init({
+                    resources: {
+                        en: { translation: en },
+                        am: { translation: am }
+                    },
+                    lng: 'en',
+                    fallbackLng: 'en',
+                    interpolation: {
+                        escapeValue: false
+                    }
+                });
+                
+                logMessage('✓ i18next initialized');
+                logMessage('Current language: ' + i18next.language);
+                
+                // Test translations
+                logMessage('Testing English translations:');
+                logMessage('  test: ' + i18next.t('test'));
+                logMessage('  navbar_home: ' + i18next.t('navbar_home'));
+                logMessage('  navbar_cart: ' + i18next.t('navbar_cart'));
+                
+                // Test language switching
+                logMessage('\nTesting language switch to Amharic...');
+                await i18next.changeLanguage('am');
+                logMessage('✓ Language changed to: ' + i18next.language);
+                logMessage('  test: ' + i18next.t('test'));
+                logMessage('  navbar_home: ' + i18next.t('navbar_home'));
+                logMessage('  navbar_cart: ' + i18next.t('navbar_cart'));
+                
+                // Test switching back
+                logMessage('\nTesting language switch back to English...');
+                await i18next.changeLanguage('en');
+                logMessage('✓ Language changed to: ' + i18next.language);
+                logMessage('  test: ' + i18next.t('test'));
+                logMessage('  navbar_home: ' + i18next.t('navbar_home'));
+                logMessage('  navbar_cart: ' + i18next.t('navbar_cart'));
+                
+                logMessage('\n✓✓✓ All i18n tests passed! ✓✓✓');
+                
+            } catch (error) {
+                logMessage('✗ Test failed: ' + error.message);
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>

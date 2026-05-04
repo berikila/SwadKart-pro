@@ -30,35 +30,35 @@ const PlaceOrder = () => {
   const [countdown, setCountdown] = useState(4);
   const [paymentDetails, setPaymentDetails] = useState({ id: "", date: "" });
 
-  // --- Calculations ---
+   // --- Calculations ---
   const itemsPrice = cart.cartItems.reduce(
-    (acc, item) => acc + item.price * item.qty,
-    0
-  );
+     (acc, item) => acc + item.price * item.qty,
+     0
+   );
   const shippingPrice = itemsPrice > 50 ? 0 : 10; // ETB threshold and rate
   const taxPrice = Number((0.05 * itemsPrice).toFixed(2));
   const couponDiscount = Number(localStorage.getItem("couponDiscount")) || 0;
   const appliedCouponCode =
     JSON.parse(localStorage.getItem("appliedCoupon")) || "";
 
-  // Calculate Total
+   // Calculate Total
   const totalPrice = (
     itemsPrice +
     shippingPrice +
     taxPrice -
     couponDiscount
-  ).toFixed(2);
+   ).toFixed(2);
 
-  // --- Redirect if missing data ---
+   // --- Redirect if missing data ---
   useEffect(() => {
     if (!cart.shippingAddress.address) {
       navigate("/shipping");
-    } else if (!cart.paymentMethod) {
+     } else if (!cart.paymentMethod) {
       navigate("/payment");
-    }
-  }, [cart, navigate]);
+     }
+   }, [cart, navigate]);
 
-  // --- Razorpay SDK Loader ---
+   // --- Razorpay SDK Loader ---
   const loadRazorpay = () => {
     return new Promise((resolve) => {
       const script = document.createElement("script");
@@ -66,10 +66,47 @@ const PlaceOrder = () => {
       script.onload = () => resolve(true);
       script.onerror = () => resolve(false);
       document.body.appendChild(script);
-    });
-  };
+     });
+   };
 
-  // --- Success Logic ---
+   // --- Chapa Return Handler (user redirected back after payment) ---
+   // Check URL for tx_ref and orderId from Chapa return URL
+  const handleChapaReturn = async () => {
+    const params = new URLSearchParams(window.location.search);
+    const txRef = params.get("tx_ref");
+    const orderId = params.get("orderId");
+
+    if (txRef && orderId) {
+       // Clean URL
+      window.history.replaceState({}, document.title, window.location.pathname);
+
+      try {
+        const res = await fetch(`${BASE_URL}/api/v1/payment/chapa/verify`, {
+          method: "POST",
+          headers: {
+             "Content-Type": "application/json",
+            Authorization: `Bearer ${userInfo.token}`,
+             },
+          body: JSON.stringify({ txRef, orderId }),
+           });
+
+        const data = await res.json();
+        if (data.success) {
+          handleOrderSuccess(orderId, data.order?.paymentResult?.id || txRef);
+          return true;
+           } else {
+          toast.error(t("place_order_payment_verification_failed"));
+          return false;
+           }
+         } catch (error) {
+        toast.error(t("place_order_verification_failed"));
+        return false;
+         }
+       }
+    return false;
+     };
+
+   // --- Success Logic ---
   const handleOrderSuccess = (dbOrderId, paymentId) => {
     setPaymentDetails({
       id: paymentId,
@@ -79,16 +116,16 @@ const PlaceOrder = () => {
         year: "numeric",
         hour: "2-digit",
         minute: "2-digit",
-      }),
-    });
+       }),
+     });
     setIsProcessing(false);
     setShowSuccessScreen(true);
 
-    // Clear Local Storage Coupons
+     // Clear Local Storage Coupons
     localStorage.removeItem("couponDiscount");
     localStorage.removeItem("appliedCoupon");
 
-    // Countdown and Redirect
+     // Countdown and Redirect
     let timer = 4;
     const interval = setInterval(() => {
       timer -= 1;
@@ -97,57 +134,57 @@ const PlaceOrder = () => {
         clearInterval(interval);
         dispatch(clearCart());
         navigate(`/order/${dbOrderId}`);
-      }
-    }, 1000);
-  };
+       }
+     }, 1000);
+   };
 
-  // --- Verify Online Payment ---
+   // --- Verify Online Payment (Razorpay) ---
   const verifyPayment = async (response, dbOrderId) => {
     try {
       const res = await fetch(`${BASE_URL}/api/v1/payment/verify`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+           "Content-Type": "application/json",
           Authorization: `Bearer ${userInfo.token}`,
-        },
+         },
         body: JSON.stringify({
           razorpay_payment_id: response.razorpay_payment_id,
           razorpay_order_id: response.razorpay_order_id,
           razorpay_signature: response.razorpay_signature,
           orderId: dbOrderId,
-        }),
-      });
+         }),
+       });
       const data = await res.json();
       if (data.success) {
         handleOrderSuccess(dbOrderId, response.razorpay_payment_id);
-      } else {
+       } else {
         toast.error(t("place_order_payment_verification_failed"));
-      }
-    } catch (error) {
+       }
+     } catch (error) {
       toast.error(t("place_order_verification_failed"));
-    }
-  };
+     }
+   };
 
-  // --- Main Order Handler ---
+   // --- Main Order Handler ---
   const placeOrderHandler = async () => {
     try {
       setIsProcessing(true);
 
-      // 1. Check Gateway for Online Payment
+       // 1. Check Gateway for Online Payment (Razorpay only needs SDK)
       if (cart.paymentMethod === "Online") {
         const sdkLoaded = await loadRazorpay();
         if (!sdkLoaded) {
           toast.error(t("place_order_gateway_offline"));
           setIsProcessing(false);
           return;
-        }
-      }
+         }
+       }
 
-      // 2. Format Items (CRITICAL: Ensuring Restaurant ID is Passed)
+       // 2. Format Items (CRITICAL: Ensuring Restaurant ID is Passed)
       const formattedItems = cart.cartItems.map((item) => {
         if (!item.restaurant) {
           console.warn("⚠️ Warning: Item missing Restaurant ID", item);
-        }
+         }
         return {
           name: item.name,
           qty: Number(item.qty),
@@ -157,23 +194,23 @@ const PlaceOrder = () => {
           restaurant: item.restaurant, // 👈 Must match what we saved in cartSlice
           selectedVariant: item.selectedVariant || null,
           selectedAddons: item.selectedAddons || [],
-        };
-      });
+         };
+       });
 
-      // 3. Format Address
+       // 3. Format Address
       const finalShippingAddress = {
-        ...cart.shippingAddress,
+         ...cart.shippingAddress,
         state: cart.shippingAddress.state || t("shipping_addis_ababa_default"),
         country: t("shipping_country"),
-      };
+       };
 
-      // 4. Create Order in Database
+       // 4. Create Order in Database
       const res = await fetch(`${BASE_URL}/api/v1/orders`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+           "Content-Type": "application/json",
           Authorization: `Bearer ${userInfo.token}`,
-        },
+         },
         body: JSON.stringify({
           orderItems: formattedItems,
           shippingAddress: finalShippingAddress,
@@ -184,35 +221,75 @@ const PlaceOrder = () => {
           totalPrice,
           couponCode: appliedCouponCode,
           couponDiscount,
-        }),
-      });
+         }),
+       });
 
       const dbData = await res.json();
       if (!res.ok) throw new Error(dbData.message);
 
-      // 5. Handle Payment Flow
+       // 5. Handle Payment Flow
       if (cart.paymentMethod === "COD") {
         handleOrderSuccess(
           dbData._id,
-          "COD-" + dbData._id.slice(-6).toUpperCase()
-        );
-      } else {
+           "COD-" + dbData._id.slice(-6).toUpperCase()
+         );
+       } else if (cart.paymentMethod === "Chapa") {
+        // ============================================
+        // CHAPA FLOW — Redirect to Chapa checkout page
+        // ============================================
         const orderRes = await fetch(
-          `${BASE_URL}/api/v1/payment/create-order`,
-          {
+           `${BASE_URL}/api/v1/payment/chapa/create-order`,
+           {
             method: "POST",
             headers: {
-              "Content-Type": "application/json",
+               "Content-Type": "application/json",
               Authorization: `Bearer ${userInfo.token}`,
-            },
-            body: JSON.stringify({ amount: totalPrice }),
+             },
+            body: JSON.stringify({
+              amount: totalPrice,
+              orderId: dbData._id,
+              firstName: userInfo.name.split(" ")[0],
+              lastName: userInfo.name.split(" ").slice(1).join(" ") || "",
+              email: userInfo.email,
+              phone: cart.shippingAddress.phone,
+              description: `MaedUS Order #${dbData._id.slice(-6)}`,
+              }),
+           }
+         );
+
+        const chapaData = await orderRes.json();
+        if (!chapaData.success) {
+          toast.error(chapaData.message || "Chapa initialization failed");
+          setIsProcessing(false);
+          return;
           }
-        );
+
+         // Open Chapa checkout in new window (redirect-based)
+        window.open(chapaData.checkoutUrl, "_blank");
+        setIsProcessing(false);
+
+         // Show message to user
+        toast.success("Complete payment on Chapa to confirm your order");
+       } else {
+        // ============================================
+        // RAZORPAY FLOW — Popup checkout
+        // ============================================
+        const orderRes = await fetch(
+           `${BASE_URL}/api/v1/payment/create-order`,
+           {
+            method: "POST",
+            headers: {
+               "Content-Type": "application/json",
+              Authorization: `Bearer ${userInfo.token}`,
+             },
+            body: JSON.stringify({ amount: totalPrice }),
+           }
+         );
         const { order: razorpayOrder } = await orderRes.json();
 
         const keyRes = await fetch(`${BASE_URL}/api/v1/payment/key`, {
           headers: { Authorization: `Bearer ${userInfo.token}` },
-        });
+         });
         const { key } = await keyRes.json();
 
         const options = {
@@ -227,117 +304,121 @@ const PlaceOrder = () => {
             name: userInfo.name,
             email: userInfo.email,
             contact: cart.shippingAddress.phone,
-          },
+           },
           theme: { color: "#ef4444" },
-        };
+         };
         const rzp = new window.Razorpay(options);
         rzp.open();
         setIsProcessing(false);
-      }
-    } catch (error) {
+       }
+     } catch (error) {
       setIsProcessing(false);
       console.error(error);
       toast.error(error.message || t("place_order_mission_failed"));
-    }
-  };
+     }
+   };
 
   if (showSuccessScreen)
     return (
-      <SuccessScreen
+       <SuccessScreen
         countdown={countdown}
         paymentDetails={paymentDetails}
         totalPrice={totalPrice}
-      />
-    );
+       />
+     );
 
   return (
-    <div className="min-h-screen bg-black text-white pt-24 px-4 md:px-10 pb-20 font-sans">
-      <CheckoutSteps step1 step2 step3 step4 />
+     <div className="min-h-screen bg-black text-white pt-24 px-4 md:px-10 pb-20 font-sans">
+       <CheckoutSteps step1 step2 step3 step4 />
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 mt-12 items-start">
-        {/* 📝 LEFT COLUMN (8 Units) */}
-        <div className="lg:col-span-8 space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
-          {/* Delivery Section */}
-          <PlaceOrderSection
+       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 mt-12 items-start">
+         {/* 📝 LEFT COLUMN (8 Units) */}
+         <div className="lg:col-span-8 space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+           {/* Delivery Section */}
+           <PlaceOrderSection
             icon={<MapPin size={24} className="text-primary" />}
             title={t("place_order_delivery")}
             label={t("place_order_to")}
-          >
-            <div className="space-y-1 bg-gray-900/50 p-6 rounded-2xl border border-gray-800 shadow-sm">
-              <p className="font-extrabold uppercase text-lg tracking-tight italic text-white">
-                {cart.shippingAddress.fullName}
-              </p>
-              <p className="text-sm text-gray-400 font-medium italic leading-relaxed">
-                {cart.shippingAddress.address}, {cart.shippingAddress.city} -{" "}
-                {cart.shippingAddress.postalCode}
-              </p>
-              <div className="flex items-center gap-3 mt-4">
-                <div className="flex items-center gap-2 bg-green-500/10 text-green-500 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-green-500/20">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>{" "}
-                  {t("place_order_verified")}: {cart.shippingAddress.phone}
-                </div>
-              </div>
-            </div>
-          </PlaceOrderSection>
+           >
+             <div className="space-y-1 bg-gray-900/50 p-6 rounded-2xl border border-gray-800 shadow-sm">
+               <p className="font-extrabold uppercase text-lg tracking-tight italic text-white">
+                 {cart.shippingAddress.fullName}
+               </p>
+               <p className="text-sm text-gray-400 font-medium italic leading-relaxed">
+                 {cart.shippingAddress.address}, {cart.shippingAddress.city} -{" "}
+                 {cart.shippingAddress.postalCode}
+               </p>
+               <div className="flex items-center gap-3 mt-4">
+                 <div className="flex items-center gap-2 bg-green-500/10 text-green-500 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border border-green-500/20">
+                   <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>{" "}
+                   {t("place_order_verified")}: {cart.shippingAddress.phone}
+                 </div>
+               </div>
+             </div>
+           </PlaceOrderSection>
 
-          {/* Payment Section */}
-          <PlaceOrderSection
+           {/* Payment Section */}
+           <PlaceOrderSection
             icon={<Wallet size={24} className="text-primary" />}
             title={t("place_order_payment")}
             label={t("place_order_method")}
-          >
-            <div className="flex items-center gap-4 bg-gray-900 border border-gray-800 p-6 rounded-2xl shadow-sm">
-              <div className="bg-blue-500/10 p-3 rounded-xl border border-blue-500/20">
-                <ShieldCheck size={28} className="text-blue-500" />
-              </div>
-              <div>
-                <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
-                  {cart.paymentMethod === "Online"
-                    ? t("place_order_secure_digital")
-                    : t("place_order_manual_cash")}
-                </p>
-                <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
-                  {t("place_order_encrypted_e2e")}
-                </p>
-              </div>
-            </div>
-          </PlaceOrderSection>
+           >
+             <div className="flex items-center gap-4 bg-gray-900 border border-gray-800 p-6 rounded-2xl shadow-sm">
+               <div className="bg-blue-500/10 p-3 rounded-xl border border-blue-500/20">
+                 <ShieldCheck size={28} className="text-blue-500" />
+               </div>
+               <div>
+                 <p className="text-xs font-extrabold text-blue-400 uppercase tracking-[0.2em] italic">
+                   {cart.paymentMethod === "Chapa"
+                     ? t("place_order_secure_chapa")
+                     : cart.paymentMethod === "Online"
+                       ? t("place_order_secure_digital")
+                       : t("place_order_manual_cash")}
+                 </p>
+                 <p className="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">
+                   {cart.paymentMethod === "Chapa"
+                     ? "Chapa • Telebirr • CBE • Cards"
+                     : t("place_order_encrypted_e2e")}
+                 </p>
+               </div>
+             </div>
+           </PlaceOrderSection>
 
-          {/* Review Section */}
-          <div className="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-2xl relative">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="p-3 bg-orange-500/10 rounded-xl text-orange-500 border border-orange-500/20">
-                <ShoppingBag size={24} />
-              </div>
-              <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
-                {t("place_order_order")} <span className="text-orange-500">{t("place_order_review")}</span>
-              </h2>
-            </div>
+           {/* Review Section */}
+           <div className="bg-gray-900 p-8 rounded-2xl border border-gray-800 shadow-2xl relative">
+             <div className="flex items-center gap-4 mb-8">
+               <div className="p-3 bg-orange-500/10 rounded-xl text-orange-500 border border-orange-500/20">
+                 <ShoppingBag size={24} />
+               </div>
+               <h2 className="text-2xl font-extrabold italic uppercase tracking-tighter text-white">
+                 {t("place_order_order")} <span className="text-orange-500">{t("place_order_review")}</span>
+               </h2>
+             </div>
 
-            <div className="space-y-4 max-h-[500px] overflow-y-auto no-scrollbar pr-2">
-              {cart.cartItems.map((item, i) => (
-                <div
+             <div className="space-y-4 max-h-[500px] overflow-y-auto no-scrollbar pr-2">
+               {cart.cartItems.map((item, i) => (
+                 <div
                   key={i}
                   className="bg-black/50 border border-gray-800 rounded-xl p-2"
-                >
-                  <OrderItemCard item={item} />
-                </div>
-              ))}
-            </div>
+                 >
+                   <OrderItemCard item={item} />
+                 </div>
+               ))}
+             </div>
 
-            <Link
+             <Link
               to="/cart"
               className="mt-8 inline-flex items-center gap-2 text-[10px] font-extrabold text-gray-500 hover:text-primary uppercase tracking-[0.3em] transition-all italic border-b border-gray-800 pb-1"
-            >
-              <ArrowLeft size={12} /> Modify Selection
-            </Link>
-          </div>
-        </div>
+             >
+               <ArrowLeft size={12} /> Modify Selection
+             </Link>
+           </div>
+         </div>
 
-        {/* 💰 RIGHT COLUMN (4 Units) */}
-        <div className="lg:col-span-4 sticky top-28 animate-in fade-in slide-in-from-right-8 duration-700">
-          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-1 shadow-2xl overflow-hidden">
-            <OrderSummary
+         {/* 💰 RIGHT COLUMN (4 Units) */}
+         <div className="lg:col-span-4 sticky top-28 animate-in fade-in slide-in-from-right-8 duration-700">
+           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-1 shadow-2xl overflow-hidden">
+             <OrderSummary
               isPlaceOrder={true}
               itemsPrice={itemsPrice}
               taxPrice={taxPrice}
@@ -347,12 +428,12 @@ const PlaceOrder = () => {
               totalPrice={totalPrice}
               isProcessing={isProcessing}
               placeOrderHandler={placeOrderHandler}
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+             />
+           </div>
+         </div>
+       </div>
+     </div>
+   );
 };
 
 export default PlaceOrder;
